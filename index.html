@@ -60,6 +60,10 @@
     @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
     @keyframes confettiFall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
     @keyframes scoreFly { 0%{opacity:0;transform:translate(-50%,0) scale(.8)} 20%{opacity:1} 100%{opacity:0;transform:translate(-50%,-70px) scale(1.1)} }
+    @keyframes bounceIn { 0%{transform:scale(.4);opacity:0} 60%{transform:scale(1.12)} 100%{transform:scale(1);opacity:1} }
+    @keyframes wiggle { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-12deg)} 75%{transform:rotate(12deg)} }
+    @keyframes glowPulse { 0%,100%{box-shadow:0 0 0 0 rgba(212,160,23,.35)} 50%{box-shadow:0 0 0 10px rgba(212,160,23,0)} }
+    @keyframes bannerIn { 0%{transform:translate(-50%,-120%) scale(.9);opacity:0} 20%{opacity:1;transform:translate(-50%,0) scale(1)} 80%{opacity:1} 100%{opacity:0;transform:translate(-50%,-20%) scale(.96)} }
 
     .hero {
       position: relative; min-height: min(76vh, 700px); display: grid; align-content: end; gap: 14px;
@@ -78,8 +82,76 @@
       position: absolute; right: 8%; top: 12%; z-index: 1; width: 88px; height: 88px; border-radius: 50%;
       display: grid; place-items: center; font-size: 2.6rem; background: rgba(255,255,255,.14);
       border: 2px solid rgba(255,255,255,.28); animation: floaty 4.5s ease-in-out infinite;
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px); cursor: pointer; user-select: none;
     }
+    .mascot.happy { animation: bounceIn .45s ease, floaty 4.5s ease-in-out .45s infinite; }
+    .mascot.hype { animation: wiggle .45s ease, floaty 4.5s ease-in-out .45s infinite; }
+    .mascot.sad { animation: shake .35s ease, floaty 4.5s ease-in-out .35s infinite; }
+    .mascot-tip {
+      position: absolute; right: 6%; top: calc(12% + 96px); z-index: 2; max-width: 13em;
+      padding: 8px 12px; border-radius: 12px; font-size: .82rem; line-height: 1.45; font-weight: 700;
+      background: rgba(255,253,247,.94); color: var(--ink); border: 1px solid rgba(255,255,255,.5);
+      box-shadow: 0 8px 20px rgba(0,0,0,.16); display: none;
+    }
+    .mascot-tip.show { display: block; animation: pop .3s ease; }
+    .fun-panel {
+      position: relative; z-index: 1; display: grid; gap: 10px;
+      grid-template-columns: 1.1fr 1fr; margin-top: 4px;
+    }
+    @media (max-width: 640px) { .fun-panel { grid-template-columns: 1fr; } }
+    .fun-card {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.24);
+      border-radius: 16px; padding: 12px 14px; backdrop-filter: blur(4px);
+    }
+    .fun-card h3 { margin: 0 0 6px; font-size: .95rem; font-weight: 900; letter-spacing: .04em; }
+    .buddy-row { display: flex; align-items: center; gap: 12px; }
+    .buddy-face {
+      width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 1.8rem; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3);
+      flex-shrink: 0;
+    }
+    .buddy-face.glow { animation: glowPulse 1.4s ease infinite; }
+    .buddy-meta { min-width: 0; }
+    .buddy-meta .name { font-weight: 900; font-size: 1.02rem; }
+    .buddy-meta .desc { opacity: .82; font-size: .82rem; line-height: 1.4; margin-top: 2px; }
+    .buddy-bar {
+      margin-top: 8px; height: 8px; border-radius: 999px; background: rgba(0,0,0,.22); overflow: hidden;
+    }
+    .buddy-bar > i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg,#ffe7a0,#d4a017); transition: width .35s ease; }
+    .quest-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .quest-list li {
+      display: flex; justify-content: space-between; gap: 8px; align-items: center;
+      font-size: .86rem; opacity: .92;
+    }
+    .quest-list li.done { opacity: 1; }
+    .quest-list li.done::before { content: "✅ "; }
+    .quest-list li:not(.done)::before { content: "🎯 "; }
+    .quest-list .qmark { font-weight: 800; white-space: nowrap; }
+    .daily-tip {
+      position: relative; z-index: 1; margin: 2px 0 0; padding: 8px 12px; border-radius: 12px;
+      background: rgba(255,231,160,.18); border: 1px dashed rgba(255,231,160,.45);
+      font-size: .9rem; font-weight: 700; width: fit-content; max-width: 100%;
+    }
+    .combo-banner {
+      position: fixed; left: 50%; top: 14%; z-index: 70; transform: translate(-50%,-120%);
+      padding: 12px 22px; border-radius: 999px; font-weight: 900; font-size: clamp(1.1rem,4vw,1.45rem);
+      letter-spacing: .08em; color: #5c4200; background: linear-gradient(135deg,#ffe7a0,#f0c14b);
+      box-shadow: 0 12px 32px rgba(0,0,0,.22); pointer-events: none; opacity: 0;
+    }
+    .combo-banner.show { animation: bannerIn 1.35s ease forwards; }
+    .play-buddy {
+      position: absolute; left: 10px; bottom: 10px; z-index: 3; width: 48px; height: 48px;
+      border-radius: 50%; display: grid; place-items: center; font-size: 1.45rem;
+      background: #fffdf7; border: 2px solid rgba(31,122,92,.35); box-shadow: 0 6px 16px rgba(19,38,31,.12);
+      transition: transform .2s ease;
+    }
+    .play-buddy.happy { animation: bounceIn .4s ease; }
+    .play-buddy.hype { animation: wiggle .4s ease; }
+    .lucky-tag {
+      display: none; margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: .78rem; font-weight: 900;
+      background: #fff4d6; color: #7a5a00; border: 1px solid rgba(212,160,23,.45);
+    }
+    .lucky-tag.show { display: inline-block; animation: pulse 1s ease infinite; }
     .brand { position: relative; z-index: 1; margin: 0; font-size: clamp(3.6rem, 13vw, 6.8rem); line-height: .92; letter-spacing: .06em; font-weight: 900; text-shadow: 0 8px 28px rgba(0,0,0,.28); }
     .hero h2 { position: relative; z-index: 1; margin: 0; max-width: 16em; font-size: clamp(1.15rem, 3vw, 1.65rem); font-weight: 800; line-height: 1.35; }
     .hero p { position: relative; z-index: 1; margin: 0; max-width: 30em; opacity: .88; line-height: 1.6; }
@@ -342,14 +414,34 @@
 </head>
 <body>
   <div class="fx" id="fx"></div>
+  <div class="combo-banner" id="comboBanner">连击！</div>
   <div class="app">
     <section id="screen-home" class="screen active">
       <div class="hero">
-        <div class="mascot" id="mascot">🧮</div>
+        <div class="mascot" id="mascot" title="点我有惊喜">🧮</div>
+        <div class="mascot-tip" id="mascotTip"></div>
         <h1 class="brand">大九九</h1>
         <h2>闯关练乘法，翻牌记口诀</h2>
         <p>先选大九九或小九九，再选玩法。翻牌配对记结果，地图闯关逐段攻克！</p>
         <div class="best-pill">历史最高分 <strong id="bestScore">0</strong> · 最长连对 <strong id="bestStreak">0</strong> · 称号 <strong id="bestTitle">初学者</strong></div>
+        <div class="daily-tip" id="dailyTip">今日口诀加载中…</div>
+        <div class="fun-panel">
+          <div class="fun-card">
+            <h3>伙伴养成</h3>
+            <div class="buddy-row">
+              <div class="buddy-face" id="buddyFace">🥚</div>
+              <div class="buddy-meta">
+                <div class="name" id="buddyName">九九蛋</div>
+                <div class="desc" id="buddyDesc">答对题目喂养它长大</div>
+              </div>
+            </div>
+            <div class="buddy-bar"><i id="buddyBar"></i></div>
+          </div>
+          <div class="fun-card">
+            <h3>今日任务</h3>
+            <ul class="quest-list" id="questList"></ul>
+          </div>
+        </div>
         <div class="settings" id="homeSettings">
           <label>范围
             <select id="tableStyle">
@@ -392,11 +484,13 @@
     <section id="screen-play" class="screen">
       <div class="play-shell">
         <div class="stamp" id="stamp">正确</div>
+        <div class="play-buddy" id="playBuddy" title="九九伙伴">🥚</div>
         <div class="topbar">
           <div>
             <div class="mode-name" id="modeTitle">乘法</div>
             <span class="range-badge" id="rangeBadge">大九九</span>
             <span class="combo-tag" id="comboTag">连击 ×2</span>
+            <span class="lucky-tag" id="luckyTag">⭐幸运星×2</span>
           </div>
           <div class="stats">
             <span>得分 <strong id="score">0</strong></span>
@@ -449,7 +543,29 @@
 
   <script>
     var $ = function (id) { return document.getElementById(id); };
-    var PRAISE = ["漂亮！", "太棒了！", "脑力在线！", "九九小高手！", "连击起飞！", "算得真快！", "稳！", "继续冲！"];
+    var PRAISE = [
+      "漂亮！", "太棒了！", "脑力在线！", "九九小高手！", "连击起飞！", "算得真快！", "稳！", "继续冲！",
+      "伙伴给你点赞！", "这一题很帅！", "大脑亮晶晶！", "口诀魔法生效！", "超级演算！", "解锁新姿势！"
+    ];
+    var ENCOURAGE = ["没关系，看一眼再来", "错一次记更牢", "深呼吸，下一题超你的", "伙伴还在给你加油"];
+    var MASCOT_TIPS = [
+      "小秘密：7×8=56，很多小朋友都会卡这里～",
+      "点我可以听趣闻，答对题能喂伙伴长大！",
+      "翻牌配对很适合记结果，先玩两轮试试",
+      "6×7=42，像「六七四十二」顺口溜",
+      "连对 5 题会放烟花，冲一冲连击吧！",
+      "今日任务做完，伙伴会更开心",
+      "9×9=81，最大的小九九，超有成就感",
+      "找因数时别选 1 和它自己哦"
+    ];
+    var BUDDY_STAGES = [
+      { need: 0, emoji: "🥚", name: "九九蛋", desc: "轻轻一碰就会晃，等你来孵化" },
+      { need: 15, emoji: "🐣", name: "口诀鸟", desc: "破壳啦！再答对更多题喂饱它" },
+      { need: 40, emoji: "🦊", name: "乘乘狐", desc: "算得又快又机灵" },
+      { need: 80, emoji: "🐉", name: "九九龙", desc: "口诀喷火，连击更炫" },
+      { need: 150, emoji: "🐲", name: "闯关神龙", desc: "地图山头也怕你三分" },
+      { need: 260, emoji: "👑", name: "九九大王", desc: "传奇伙伴，全场最闪" }
+    ];
     var COMBO = [
       { n: 3, text: "手感来了" },
       { n: 5, text: "火力全开" },
@@ -480,6 +596,7 @@
       mapBothInBand: true,
       match: null,
       grid: null,
+      tipIdx: 0,
     };
     var MODE_META = {
       mul: { title: "乘法闯关", label: "算出积是多少" },
@@ -551,6 +668,132 @@
       $("bestScore").textContent = b.score;
       $("bestStreak").textContent = b.streak;
       $("bestTitle").textContent = b.title || "初学者";
+      refreshFunUI();
+    }
+
+    function todayKey() {
+      var d = new Date();
+      return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    }
+    function defaultDaily() {
+      return { date: todayKey(), correct: 0, streakHit: false, matchDone: false, claimed: false };
+    }
+    function loadFun() {
+      try {
+        var fun = JSON.parse(localStorage.getItem("jiujiu_fun") || "{}");
+        if (!fun.daily || fun.daily.date !== todayKey()) fun.daily = defaultDaily();
+        fun.totalCorrect = Number(fun.totalCorrect || 0);
+        fun.stickers = fun.stickers || [];
+        return fun;
+      } catch (e) {
+        return { totalCorrect: 0, stickers: [], daily: defaultDaily() };
+      }
+    }
+    function saveFun(fun) {
+      try { localStorage.setItem("jiujiu_fun", JSON.stringify(fun)); } catch (e) {}
+    }
+    function buddyStage(total) {
+      var cur = BUDDY_STAGES[0];
+      for (var i = 0; i < BUDDY_STAGES.length; i++) {
+        if (total >= BUDDY_STAGES[i].need) cur = BUDDY_STAGES[i];
+      }
+      return cur;
+    }
+    function buddyProgress(total) {
+      var cur = buddyStage(total);
+      var idx = BUDDY_STAGES.indexOf(cur);
+      var next = BUDDY_STAGES[Math.min(idx + 1, BUDDY_STAGES.length - 1)];
+      if (idx >= BUDDY_STAGES.length - 1) return 1;
+      return Math.max(0, Math.min(1, (total - cur.need) / Math.max(1, next.need - cur.need)));
+    }
+    function refreshFunUI() {
+      var fun = loadFun();
+      var stage = buddyStage(fun.totalCorrect);
+      var face = $("buddyFace");
+      var playBuddy = $("playBuddy");
+      if (face) {
+        face.textContent = stage.emoji;
+        face.classList.toggle("glow", fun.totalCorrect >= 80);
+      }
+      if (playBuddy) playBuddy.textContent = stage.emoji;
+      if ($("buddyName")) $("buddyName").textContent = stage.name;
+      if ($("buddyDesc")) {
+        var next = BUDDY_STAGES.find(function (s) { return s.need > fun.totalCorrect; });
+        $("buddyDesc").textContent = next
+          ? ("再对 " + (next.need - fun.totalCorrect) + " 题 → " + next.name)
+          : stage.desc;
+      }
+      if ($("buddyBar")) $("buddyBar").style.width = Math.round(buddyProgress(fun.totalCorrect) * 100) + "%";
+      if ($("mascot") && !$("mascot").dataset.locked) $("mascot").textContent = stage.emoji;
+
+      var daily = fun.daily;
+      var quests = [
+        { ok: daily.correct >= 10, text: "答对 10 题", mark: daily.correct + "/10" },
+        { ok: daily.streakHit, text: "连对达到 5", mark: daily.streakHit ? "完成" : "0/1" },
+        { ok: daily.matchDone, text: "玩一局翻牌", mark: daily.matchDone ? "完成" : "0/1" },
+      ];
+      var list = $("questList");
+      if (list) {
+        list.innerHTML = quests.map(function (q) {
+          return '<li class="' + (q.ok ? "done" : "") + '"><span>' + q.text + '</span><span class="qmark">' + q.mark + "</span></li>";
+        }).join("");
+      }
+      if ($("dailyTip")) {
+        var a = randInt(2, Math.min(9, state.max || 9));
+        var b = randInt(2, Math.min(9, state.max || 9));
+        // 固定“今日口诀”：用日期做种子，一天内不变
+        var seed = todayKey().split("-").reduce(function (s, x) { return s + Number(x); }, 0);
+        a = 2 + (seed * 3) % 8;
+        b = 2 + (seed * 7) % 8;
+        $("dailyTip").textContent = "今日口诀： " + a + " × " + b + " = " + (a * b) + "  · 点右上角伙伴听趣闻";
+      }
+    }
+    function reactBuddy(kind) {
+      ["mascot", "playBuddy", "buddyFace"].forEach(function (id) {
+        var el = $(id);
+        if (!el) return;
+        el.classList.remove("happy", "hype", "sad");
+        void el.offsetWidth;
+        el.classList.add(kind);
+        setTimeout(function () { el.classList.remove("happy", "hype", "sad"); }, 500);
+      });
+    }
+    function showComboBanner(text) {
+      var el = $("comboBanner");
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove("show");
+      void el.offsetWidth;
+      el.classList.add("show");
+    }
+    function noteFunProgress(opts) {
+      var fun = loadFun();
+      var before = buddyStage(fun.totalCorrect);
+      if (opts.correct) {
+        fun.totalCorrect += 1;
+        fun.daily.correct += 1;
+      }
+      if (opts.streak >= 5) fun.daily.streakHit = true;
+      if (opts.matchCleared) fun.daily.matchDone = true;
+      var after = buddyStage(fun.totalCorrect);
+      var evolved = before.name !== after.name;
+      if (evolved) {
+        fun.stickers.push(after.name);
+        showComboBanner("伙伴进化！" + after.emoji + " " + after.name);
+        confetti(40);
+      }
+      var allDone = fun.daily.correct >= 10 && fun.daily.streakHit && fun.daily.matchDone;
+      if (allDone && !fun.daily.claimed) {
+        fun.daily.claimed = true;
+        fun.stickers.push("今日满星");
+        setTimeout(function () {
+          showComboBanner("今日任务全清！⭐");
+          confetti(48);
+        }, evolved ? 1400 : 0);
+      }
+      saveFun(fun);
+      refreshFunUI();
+      return { evolved: evolved, stage: after };
     }
 
     function evaluateAward() {
@@ -604,23 +847,37 @@
       return { stars: stars, trophy: trophy, cup: cup, title: title, sub: sub, rewards: rewards, acc: acc };
     }
 
-    function beep(ok) {
+    function beep(ok, fancy) {
       try {
         var Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
         if (!state.audio) state.audio = new Ctx();
         var ctx = state.audio;
-        var o = ctx.createOscillator();
-        var g = ctx.createGain();
-        o.type = "sine";
-        o.frequency.value = ok ? 660 : 180;
-        g.gain.value = 0.0001;
-        o.connect(g); g.connect(ctx.destination);
         var now = ctx.currentTime;
-        g.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + (ok ? 0.18 : 0.28));
-        o.frequency.exponentialRampToValueAtTime(ok ? 990 : 120, now + (ok ? 0.16 : 0.25));
-        o.start(now); o.stop(now + 0.3);
+        function tone(freq, t0, dur, vol) {
+          var o = ctx.createOscillator();
+          var g = ctx.createGain();
+          o.type = "sine";
+          o.frequency.value = freq;
+          g.gain.value = 0.0001;
+          o.connect(g); g.connect(ctx.destination);
+          g.gain.exponentialRampToValueAtTime(vol || 0.07, t0 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          o.start(t0); o.stop(t0 + dur + 0.02);
+        }
+        if (!ok) {
+          tone(180, now, 0.28, 0.06);
+          tone(120, now + 0.08, 0.22, 0.05);
+          return;
+        }
+        if (fancy) {
+          tone(523, now, 0.12, 0.06);
+          tone(659, now + 0.1, 0.12, 0.07);
+          tone(784, now + 0.2, 0.18, 0.08);
+        } else {
+          tone(660, now, 0.16, 0.07);
+          tone(990, now + 0.08, 0.14, 0.06);
+        }
       } catch (e) {}
     }
 
@@ -860,20 +1117,33 @@
     function markDone(ok, msg) {
       state.locked = true;
       state.done += 1;
+      if ($("luckyTag")) $("luckyTag").classList.remove("show");
       if (ok) {
         state.correct += 1;
         var bonus = 10 + Math.min(state.streak, 8) * 3;
         if (state.blitz) bonus += 5;
-        state.score += bonus;
         state.streak += 1;
         if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        var lucky = Math.random() < 0.12;
+        if (lucky) {
+          bonus *= 2;
+          if ($("luckyTag")) $("luckyTag").classList.add("show");
+          msg = "⭐ 幸运星翻倍！ " + msg;
+        }
+        state.score += bonus;
         $("feedback").className = "feedback ok";
-        $("stamp").textContent = state.streak >= 5 ? "连击" : "正确";
+        $("stamp").textContent = lucky ? "幸运" : (state.streak >= 5 ? "连击" : "正确");
         $("stamp").classList.add("show");
         $("cheer").textContent = PRAISE[randInt(0, PRAISE.length - 1)];
         showScorePop(bonus);
-        beep(true);
-        if (state.streak === 3 || state.streak === 5 || state.streak % 8 === 0) confetti(24);
+        var fancy = state.streak === 3 || state.streak === 5 || state.streak % 8 === 0 || lucky;
+        beep(true, fancy);
+        reactBuddy(state.streak >= 5 || lucky ? "hype" : "happy");
+        if (fancy) confetti(lucky ? 36 : 24);
+        COMBO.forEach(function (c) {
+          if (state.streak === c.n) showComboBanner("连击 ×" + c.n + " · " + c.text);
+        });
+        noteFunProgress({ correct: true, streak: state.streak });
         if (!state.blitz && state.done < state.roundSize) {
           setTimeout(function () { if (state.locked && state.done < state.roundSize) nextQuestion(); }, 700);
         } else if (state.blitz && state.timeLeft > 0) {
@@ -882,8 +1152,9 @@
       } else {
         state.streak = 0;
         $("feedback").className = "feedback bad";
-        $("cheer").textContent = "没关系，看一眼再来";
+        $("cheer").textContent = ENCOURAGE[randInt(0, ENCOURAGE.length - 1)];
         beep(false);
+        reactBuddy("sad");
       }
       $("feedback").textContent = msg;
       updateStats();
@@ -928,11 +1199,19 @@
         list.appendChild(chip);
       });
 
+      var stage = buddyStage(loadFun().totalCorrect);
+      var buddyChip = document.createElement("span");
+      buddyChip.className = "reward-chip new";
+      buddyChip.textContent = stage.emoji + " " + stage.name + "陪伴中";
+      list.appendChild(buddyChip);
+
       $("resultCard").classList.add("show");
       $("feedback").textContent = fromTimer ? "冲刺结束，领取你的称号！" : "结算完成，看看你的奖杯！";
       $("feedback").className = "feedback ok";
       confetti(award.stars >= 3 ? 56 : 36);
+      reactBuddy(award.stars >= 3 ? "hype" : "happy");
       saveBest(award.title);
+      refreshFunUI();
     }
 
     function submitNumber() {
@@ -1026,6 +1305,8 @@
       $("btnSkip").hidden = false;
       $("feedback").textContent = "";
       $("feedback").className = "feedback";
+      if ($("luckyTag")) $("luckyTag").classList.remove("show");
+      refreshFunUI();
     }
 
     function shuffle(arr) {
@@ -1149,24 +1430,34 @@
           a.open = true; b.open = true;
           state.correct += 1;
           state.done += 1;
+          var bonus = 12 + Math.min(state.streak, 6) * 2;
           state.streak += 1;
           if (state.streak > state.maxStreak) state.maxStreak = state.streak;
-          var bonus = 12 + Math.min(state.streak, 6) * 2;
+          if (Math.random() < 0.12) {
+            bonus *= 2;
+            showComboBanner("⭐ 幸运配对翻倍！");
+          }
           state.score += bonus;
           showScorePop(bonus);
           $("cheer").textContent = PRAISE[randInt(0, PRAISE.length - 1)];
           $("feedback").className = "feedback ok";
           $("feedback").textContent = "配对成功：" + (a.kind === "eq" ? a.text + " = " + b.text : b.text + " = " + a.text);
-          beep(true);
+          beep(true, state.streak % 3 === 0);
+          reactBuddy(state.streak >= 5 ? "hype" : "happy");
           if (state.streak % 3 === 0) confetti(18);
+          COMBO.forEach(function (c) {
+            if (state.streak === c.n) showComboBanner("连击 ×" + c.n + " · " + c.text);
+          });
+          noteFunProgress({ correct: true, streak: state.streak });
         } else {
           a.open = false; b.open = false;
           state.done += 1;
           state.streak = 0;
-          $("cheer").textContent = "再记一下";
+          $("cheer").textContent = ENCOURAGE[randInt(0, ENCOURAGE.length - 1)];
           $("feedback").className = "feedback bad";
           $("feedback").textContent = "不是一对，翻回去再试";
           beep(false);
+          reactBuddy("sad");
         }
         m.opened = [];
         m.busy = false;
@@ -1174,7 +1465,10 @@
         saveBest();
         renderMatchBoard();
         var left = m.cards.some(function (c) { return !c.done; });
-        if (!left) finishRound(false);
+        if (!left) {
+          noteFunProgress({ matchCleared: true });
+          finishRound(false);
+        }
       }, ok ? 280 : 650);
     }
 
@@ -1398,15 +1692,21 @@
         cell.value = String(cell.expect);
         g.filled += 1;
         state.correct += 1;
+        var bonus = 10 + Math.min(state.streak, 5) * 2;
         state.streak += 1;
         if (state.streak > state.maxStreak) state.maxStreak = state.streak;
-        var bonus = 10 + Math.min(state.streak, 5) * 2;
+        if (Math.random() < 0.12) {
+          bonus *= 2;
+          showComboBanner("⭐ 幸运星翻倍！");
+        }
         state.score += bonus;
         showScorePop(bonus);
         $("feedback").className = "feedback ok";
         $("feedback").textContent = "对！" + cell.a + " × " + cell.b + " = " + cell.expect;
         $("cheer").textContent = PRAISE[randInt(0, PRAISE.length - 1)];
-        beep(true);
+        beep(true, state.streak % 3 === 0);
+        reactBuddy(state.streak >= 5 ? "hype" : "happy");
+        noteFunProgress({ correct: true, streak: state.streak });
         g.active = null;
         updateStats();
         saveBest();
@@ -1419,8 +1719,9 @@
         state.streak = 0;
         $("feedback").className = "feedback bad";
         $("feedback").textContent = "不对，再想想 " + cell.a + " × " + cell.b;
-        $("cheer").textContent = "没关系，看一眼再来";
+        $("cheer").textContent = ENCOURAGE[randInt(0, ENCOURAGE.length - 1)];
         beep(false);
+        reactBuddy("sad");
         cell.value = "";
         updateStats();
         syncGridInput();
@@ -1623,6 +1924,18 @@
     $("btnDonateClose").addEventListener("click", closeDonate);
     $("donateModal").addEventListener("click", function (e) {
       if (e.target === $("donateModal")) closeDonate();
+    });
+
+    $("mascot").addEventListener("click", function () {
+      var tip = $("mascotTip");
+      var text = MASCOT_TIPS[state.tipIdx % MASCOT_TIPS.length];
+      state.tipIdx += 1;
+      tip.textContent = text;
+      tip.classList.add("show");
+      reactBuddy("happy");
+      beep(true, false);
+      clearTimeout($("mascot")._tipTimer);
+      $("mascot")._tipTimer = setTimeout(function () { tip.classList.remove("show"); }, 3200);
     });
 
     refreshBest();
