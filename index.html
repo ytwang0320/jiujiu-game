@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="大九九闯关：乘法、除法、找因数、翻牌配对与地图闯关，适合孩子练口诀。" />
+  <meta property="og:title" content="大九九闯关" />
+  <meta property="og:description" content="扫码即玩的九九乘法训练小游戏" />
+  <meta name="theme-color" content="#1f7a5c" />
+  <title>大九九闯关</title>
+  <style>
+    :root {
+      --ink: #13261f;
+      --paper: #f3efe4;
+      --paper-deep: #e7e0cf;
+      --jade: #1f7a5c;
+      --jade-deep: #145a44;
+      --seal: #c43b2e;
+      --gold: #d4a017;
+      --mist: rgba(19, 38, 31, 0.08);
+      --glow: rgba(31, 122, 92, 0.22);
+      --shadow: 0 18px 50px rgba(19, 38, 31, 0.18);
+      --font: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font);
+      -webkit-text-size-adjust: 100%;
+      touch-action: manipulation;
+      background:
+        radial-gradient(1100px 680px at 8% -8%, #c8f0d8 0%, transparent 55%),
+        radial-gradient(900px 560px at 100% 0%, #ffd6c8 0%, transparent 48%),
+        linear-gradient(165deg, #f8f4eb 0%, #e7f3ec 45%, #f0e6da 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; opacity: .28;
+      background-image:
+        linear-gradient(rgba(19,38,31,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(19,38,31,.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 80%);
+      mask-image: radial-gradient(ellipse at center, #000 35%, transparent 80%);
+    }
+    .app { position: relative; min-height: 100%; display: grid; place-items: center; padding: 22px 14px 36px; }
+    .screen { width: min(940px, 100%); display: none; }
+    .screen.active { display: block; animation: rise .45s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
+    @keyframes pop { 0% { transform: scale(.9); opacity: 0; } 60% { transform: scale(1.06); } 100% { transform: none; opacity: 1; } }
+    @keyframes stamp { 0% { transform: scale(1.45) rotate(-14deg); opacity: 0; } 100% { transform: scale(1) rotate(-8deg); opacity: 1; } }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+    @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
+    @keyframes confettiFall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+    @keyframes scoreFly { 0%{opacity:0;transform:translate(-50%,0) scale(.8)} 20%{opacity:1} 100%{opacity:0;transform:translate(-50%,-70px) scale(1.1)} }
+
+    .hero {
+      position: relative; min-height: min(76vh, 700px); display: grid; align-content: end; gap: 14px;
+      padding: clamp(24px, 5vw, 52px); border-radius: 28px; overflow: hidden; color: #f7f3ea;
+      background:
+        linear-gradient(135deg, rgba(15,42,34,.82), rgba(31,122,92,.5) 55%, rgba(196,59,46,.35)),
+        linear-gradient(145deg, #14362c, #0f2a22 55%, #3a1d1a);
+      box-shadow: var(--shadow);
+    }
+    .hero::after {
+      content: ""; position: absolute; right: -10%; top: -16%; width: min(56vw, 400px); height: min(56vw, 400px);
+      border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.2), transparent 62%);
+      animation: floaty 7s ease-in-out infinite;
+    }
+    .mascot {
+      position: absolute; right: 8%; top: 12%; z-index: 1; width: 88px; height: 88px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 2.6rem; background: rgba(255,255,255,.14);
+      border: 2px solid rgba(255,255,255,.28); animation: floaty 4.5s ease-in-out infinite;
+      backdrop-filter: blur(4px);
+    }
+    .brand { position: relative; z-index: 1; margin: 0; font-size: clamp(3.6rem, 13vw, 6.8rem); line-height: .92; letter-spacing: .06em; font-weight: 900; text-shadow: 0 8px 28px rgba(0,0,0,.28); }
+    .hero h2 { position: relative; z-index: 1; margin: 0; max-width: 16em; font-size: clamp(1.15rem, 3vw, 1.65rem); font-weight: 800; line-height: 1.35; }
+    .hero p { position: relative; z-index: 1; margin: 0; max-width: 30em; opacity: .88; line-height: 1.6; }
+    .best-pill {
+      position: relative; z-index: 1; display: inline-flex; gap: 8px; align-items: center;
+      padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+      font-size: .92rem; width: fit-content;
+    }
+    .mode-row { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .btn {
+      appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 800; font-size: 1rem;
+      border-radius: 14px; padding: 14px 20px; transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0) scale(.98); }
+    .btn-primary { background: #fff7e8; color: var(--ink); box-shadow: 0 8px 22px rgba(0,0,0,.18); }
+    .btn-ghost { background: rgba(255,255,255,.12); color: #f7f3ea; border: 1px solid rgba(255,255,255,.28); }
+    .btn-jade { background: var(--jade); color: #fff; }
+    .btn-seal { background: var(--seal); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #f0c14b, #d4a017); color: #2a1c00; }
+    .btn-muted { background: var(--mist); color: var(--ink); }
+
+    .foot-note { text-align: center; margin-top: 12px; color: rgba(19,38,31,.45); font-size: .85rem; line-height: 1.55; }
+    .home-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .home-actions .btn { padding: 10px 16px; font-size: .92rem; }
+    .modal-mask {
+      position: fixed; inset: 0; z-index: 80; display: none; place-items: center;
+      padding: 18px; background: rgba(19,38,31,.45); backdrop-filter: blur(3px);
+    }
+    .modal-mask.show { display: grid; }
+    .modal-card {
+      width: min(420px, 100%); background: #fffdf7; border-radius: 22px; padding: 22px 18px 18px;
+      box-shadow: var(--shadow); border: 1px solid rgba(19,38,31,.1); text-align: center;
+      animation: pop .35s ease;
+    }
+    .modal-card h3 { margin: 0 0 8px; font-size: 1.25rem; }
+    .modal-card p { margin: 0 0 12px; line-height: 1.6; opacity: .86; font-size: .95rem; }
+    .donate-qr {
+      width: min(220px, 70vw); aspect-ratio: 1; margin: 8px auto 14px; border-radius: 14px;
+      background: #f3efe4; border: 1px dashed rgba(19,38,31,.22);
+      display: grid; place-items: center; overflow: hidden;
+    }
+    .donate-qr img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .donate-qr .placeholder { padding: 16px; font-size: .88rem; opacity: .65; line-height: 1.5; }
+    .qr-card {
+      margin-top: 14px; background: #fffdf7; border-radius: 20px; padding: 16px; border: 1px solid rgba(19,38,31,.08);
+      box-shadow: var(--shadow); display: none; text-align: center;
+    }
+    .qr-card.show { display: block; animation: rise .4s ease both; }
+    .qr-card img { width: 220px; height: 220px; border-radius: 12px; }
+    .qr-card code { word-break: break-all; color: var(--jade-deep); font-weight: 700; }
+
+    .play-shell {
+      position: relative; background: var(--paper); border-radius: 28px; overflow: hidden;
+      box-shadow: var(--shadow); border: 1px solid rgba(19,38,31,.08);
+    }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 14px 18px; background: linear-gradient(90deg, #14362c, #1f7a5c 70%, #2f8f6a); color: #f3efe4;
+    }
+    .mode-name { font-size: 1.3rem; font-weight: 900; }
+    .stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: .92rem; }
+    .stats strong { font-variant-numeric: tabular-nums; }
+    .combo-tag {
+      display: none; padding: 2px 10px; border-radius: 999px; background: rgba(240,193,75,.25);
+      color: #ffe7a0; font-weight: 800; font-size: .85rem; animation: pulse 1s ease infinite;
+    }
+    .combo-tag.show { display: inline-block; }
+
+    .progress {
+      height: 8px; background: rgba(19,38,31,.08);
+    }
+    .progress > i {
+      display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--jade), var(--gold));
+      transition: width .35s ease;
+    }
+
+    .play-body { display: grid; gap: 16px; padding: clamp(16px, 3.5vw, 30px); }
+    .settings {
+      position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      color: rgba(247,243,234,.9); font-size: .92rem;
+    }
+    .settings select, .settings input[type="number"] {
+      border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.12); border-radius: 8px;
+      padding: 8px 10px; font: inherit; color: #f7f3ea; backdrop-filter: blur(4px);
+    }
+    .settings option { color: #13261f; background: #fffdf7; }
+    .range-badge {
+      display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px;
+      background: rgba(255,255,255,.14); font-size: .8rem; opacity: .92;
+    }
+    .timer-bar {
+      display: none; align-items: center; justify-content: center; gap: 8px; font-weight: 800; color: var(--seal);
+    }
+    .timer-bar.on { display: flex; }
+    .timer-bar em { font-style: normal; font-variant-numeric: tabular-nums; font-size: 1.3rem; }
+
+    .prompt-block { text-align: center; padding: 18px 10px 4px; position: relative; }
+    .prompt-label { color: rgba(19,38,31,.55); margin-bottom: 8px; }
+    .cheer { min-height: 1.3em; font-weight: 800; color: var(--jade-deep); font-size: .95rem; }
+    .prompt { font-size: clamp(2.4rem, 9vw, 4.2rem); font-weight: 900; letter-spacing: .04em; min-height: 1.2em; }
+    .prompt .blank {
+      display: inline-block; min-width: 1.35em; border-bottom: 4px solid var(--seal); margin: 0 .06em; color: var(--seal);
+    }
+    .score-pop {
+      position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+      color: var(--gold); font-weight: 900; font-size: 1.4rem; pointer-events: none; opacity: 0;
+    }
+    .score-pop.show { animation: scoreFly .9s ease forwards; }
+
+    .answer-row { display: flex; justify-content: center; }
+    .answer-input {
+      width: min(220px, 70vw); font-size: 2.1rem; font-weight: 900; text-align: center; padding: 10px 14px;
+      border-radius: 14px; border: 2px solid rgba(19,38,31,.18); background: #fffdf7; color: var(--ink); outline: none; font-family: inherit;
+    }
+    .answer-input:focus { border-color: var(--jade); box-shadow: 0 0 0 4px var(--glow); }
+    .answer-input.wrong { animation: shake .28s ease; border-color: var(--seal); }
+    .keypad { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; max-width: 340px; margin: 0 auto; width: 100%; }
+    .key {
+      appearance: none; border: 0; border-radius: 14px; background: var(--paper-deep); color: var(--ink);
+      font-size: 1.55rem; font-weight: 900; padding: 14px 0; cursor: pointer; font-family: inherit;
+    }
+    .key:active { transform: scale(.96); }
+    .key.action { background: #d7ebe2; color: var(--jade-deep); font-size: 1rem; font-weight: 800; }
+    .key.enter { background: var(--jade); color: #fff; grid-column: span 2; font-size: 1.05rem; font-weight: 800; }
+
+    .factor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 10px; max-width: 560px; margin: 0 auto; width: 100%; }
+    .factor-chip {
+      appearance: none; border: 2px solid rgba(19,38,31,.12); background: #fffdf7; border-radius: 12px;
+      padding: 18px 8px 12px; font-size: 1.2rem; font-weight: 900; cursor: pointer; font-family: inherit;
+      position: relative;
+    }
+    .factor-chip.picked { background: #d7ebe2; border-color: var(--jade); color: var(--jade-deep); }
+    .factor-chip.hit { background: #d7ebe2; border-color: var(--jade); color: var(--jade-deep); animation: pop .35s ease; }
+    .factor-chip.missed { background: #fff4d6; border-color: #d4a017; color: #7a5a00; animation: pop .35s ease; }
+    .factor-chip.wrong { background: #f7d9d4; border-color: var(--seal); color: var(--seal); animation: shake .28s ease; }
+    .factor-chip.hit::after,
+    .factor-chip.missed::after,
+    .factor-chip.wrong::after {
+      position: absolute; top: 2px; right: 6px; font-size: .72rem; font-weight: 800;
+    }
+    .factor-chip.hit::after { content: "对"; color: var(--jade); }
+    .factor-chip.missed::after { content: "漏"; color: #d4a017; }
+    .factor-chip.wrong::after { content: "错"; color: var(--seal); }
+
+    .feedback { min-height: 1.5em; text-align: center; font-weight: 800; }
+    .feedback.ok { color: var(--jade); }
+    .feedback.bad { color: var(--seal); }
+    .play-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .stamp {
+      position: absolute; right: 7%; top: 16%; width: 92px; height: 92px; border: 3px solid var(--seal);
+      color: var(--seal); border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 1.35rem;
+      transform: rotate(-8deg); opacity: 0; pointer-events: none; background: rgba(255,253,247,.75);
+    }
+    .stamp.show { animation: stamp .42s cubic-bezier(.2,.8,.2,1) both; }
+    .fx { pointer-events: none; position: fixed; inset: 0; overflow: hidden; z-index: 50; }
+    .bit {
+      position: absolute; top: -12px; width: 10px; height: 14px; border-radius: 2px;
+      animation: confettiFall 1.2s linear forwards;
+    }
+
+    .result-card {
+      display: none; text-align: center; padding: 18px 14px; border-radius: 18px;
+      background: linear-gradient(180deg, #fffdf7, #f3efe4); border: 1px solid rgba(19,38,31,.12);
+    }
+    .result-card.show { display: block; animation: pop .45s ease; }
+    .trophy {
+      width: 88px; height: 88px; margin: 0 auto 8px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 2.4rem; font-weight: 900;
+      box-shadow: 0 10px 28px rgba(19,38,31,.12);
+    }
+    .trophy.gold { background: linear-gradient(145deg, #ffe7a0, #d4a017); color: #5c4200; }
+    .trophy.silver { background: linear-gradient(145deg, #f0f0f0, #9aa3ad); color: #333; }
+    .trophy.bronze { background: linear-gradient(145deg, #f0c9a0, #b87333); color: #4a2a10; }
+    .trophy.wood { background: linear-gradient(145deg, #e7e0cf, #b8a88a); color: #4a4030; }
+    .title-name {
+      font-size: clamp(1.35rem, 4vw, 1.8rem); font-weight: 900; margin: 4px 0 2px;
+      letter-spacing: .08em;
+    }
+    .title-sub { opacity: .72; font-size: .92rem; margin-bottom: 8px; }
+    .stars { font-size: 1.7rem; letter-spacing: .18em; color: var(--gold); margin: 4px 0 8px; }
+    .reward-list {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0 4px;
+    }
+    .reward-chip {
+      padding: 6px 12px; border-radius: 999px; font-size: .88rem; font-weight: 800;
+      background: #d7ebe2; color: var(--jade-deep); border: 1px solid rgba(31,122,92,.25);
+    }
+    .reward-chip.new { background: #fff4d6; color: #7a5a00; border-color: rgba(212,160,23,.45); animation: pulse 1.2s ease infinite; }
+    .result-stats { font-size: .95rem; line-height: 1.6; opacity: .86; }
+
+    .match-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+      max-width: 520px; margin: 0 auto; width: 100%;
+    }
+    .mcard {
+      appearance: none; border: 0; border-radius: 14px; min-height: 74px; cursor: pointer;
+      background: linear-gradient(145deg, #1f7a5c, #145a44); color: rgba(255,255,255,.35); font-weight: 900;
+      font-size: 1.05rem; font-family: inherit; box-shadow: 0 6px 16px rgba(19,38,31,.12);
+      transition: transform .15s ease, background .2s ease, color .2s ease;
+      -webkit-tap-highlight-color: rgba(255,255,255,.2);
+      touch-action: manipulation; user-select: none;
+      position: relative; z-index: 2;
+    }
+    .mcard:active { transform: scale(.97); }
+    .mcard.open, .mcard.done {
+      background: #fffdf7; color: var(--ink); border: 2px solid rgba(31,122,92,.35);
+    }
+    .mcard.done { background: #d7ebe2; border-color: var(--jade); }
+    .mcard.bad { animation: shake .28s ease; border: 2px solid var(--seal); }
+
+    .map-shell {
+      background: var(--paper); border-radius: 28px; box-shadow: var(--shadow);
+      border: 1px solid rgba(19,38,31,.08); overflow: hidden;
+    }
+    .map-head {
+      padding: 16px 18px; background: linear-gradient(90deg, #14362c, #1f7a5c); color: #f3efe4;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .map-head h2 { margin: 0; font-size: 1.35rem; }
+    .map-body { padding: 18px; display: grid; gap: 12px; }
+    .stage {
+      display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center;
+      padding: 14px 16px; border-radius: 16px; background: #fffdf7; border: 1px solid rgba(19,38,31,.1);
+    }
+    .stage.lock { opacity: .55; }
+    .stage h3 { margin: 0 0 4px; font-size: 1.1rem; }
+    .stage p { margin: 0; opacity: .7; font-size: .9rem; }
+    .stage .tag {
+      display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px;
+      background: #d7ebe2; color: var(--jade-deep); font-size: .78rem; font-weight: 800;
+    }
+    .stage .tag.off { background: #eee; color: #777; }
+
+    .grid-wrap { overflow: auto; max-width: 100%; margin: 0 auto; -webkit-overflow-scrolling: touch; }
+    .jiujiu-table {
+      border-collapse: collapse; margin: 0 auto; font-weight: 800; min-width: 280px;
+    }
+    .jiujiu-table th, .jiujiu-table td {
+      border: 1px solid rgba(19,38,31,.14); width: 44px; height: 40px; text-align: center;
+      font-size: .92rem; background: #fffdf7;
+    }
+    .jiujiu-table th { background: #d7ebe2; color: var(--jade-deep); }
+    .jiujiu-table td.given { color: rgba(19,38,31,.45); background: #f3efe4; }
+    .jiujiu-table td.blank {
+      cursor: pointer; background: #fff; box-shadow: inset 0 0 0 2px rgba(31,122,92,.2);
+    }
+    .jiujiu-table td.blank.active { box-shadow: inset 0 0 0 2px var(--seal); background: #fff7f5; }
+    .jiujiu-table td.ok { background: #d7ebe2; color: var(--jade-deep); }
+    .jiujiu-table td.bad { background: #f7d9d4; animation: shake .28s ease; }
+
+    @media (max-width: 560px) {
+      .hero { align-content: center; min-height: 68vh; }
+      .mascot { width: 64px; height: 64px; font-size: 1.8rem; top: 8%; right: 6%; }
+      .brand { font-size: clamp(3rem, 16vw, 4.6rem); }
+      .keypad { max-width: 100%; }
+      .match-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="fx" id="fx"></div>
+  <div class="app">
+    <section id="screen-home" class="screen active">
+      <div class="hero">
+        <div class="mascot" id="mascot">🧮</div>
+        <h1 class="brand">大九九</h1>
+        <h2>闯关练乘法，翻牌记口诀</h2>
+        <p>先选大九九或小九九，再选玩法。翻牌配对记结果，地图闯关逐段攻克！</p>
+        <div class="best-pill">历史最高分 <strong id="bestScore">0</strong> · 最长连对 <strong id="bestStreak">0</strong> · 称号 <strong id="bestTitle">初学者</strong></div>
+        <div class="settings" id="homeSettings">
+          <label>范围
+            <select id="tableStyle">
+              <option value="big" selected>大九九（1～19）</option>
+              <option value="small">小九九（1～9）</option>
+            </select>
+          </label>
+          <label>每轮
+            <input id="roundSize" type="number" min="5" max="50" value="12" />
+            题
+          </label>
+        </div>
+        <div class="mode-row">
+          <button class="btn btn-gold" data-start="map">闯关地图</button>
+          <button class="btn btn-primary" data-start="match">翻牌配对</button>
+          <button class="btn btn-primary" data-start="grid">填空九九格</button>
+          <button class="btn btn-ghost" data-start="mix">混合闯关</button>
+          <button class="btn btn-ghost" data-start="mul">乘法</button>
+          <button class="btn btn-ghost" data-start="div">除法</button>
+          <button class="btn btn-ghost" data-start="factor">找因数</button>
+          <button class="btn btn-ghost" data-start="blitz">限时 60 秒</button>
+        </div>
+      </div>
+      <div class="home-actions">
+        <button type="button" class="btn btn-muted" id="btnDonate">自愿打赏</button>
+      </div>
+      <p class="foot-note">建议用手机浏览器或微信打开。若微信里打不开，点右上角 ··· 选择「在浏览器打开」。玩法全部免费，打赏完全自愿。</p>
+    </section>
+
+    <section id="screen-map" class="screen">
+      <div class="map-shell">
+        <div class="map-head">
+          <h2>闯关地图</h2>
+          <button class="btn btn-ghost" id="btnMapHome" type="button">回首页</button>
+        </div>
+        <div class="map-body" id="mapBody"></div>
+      </div>
+    </section>
+
+    <section id="screen-play" class="screen">
+      <div class="play-shell">
+        <div class="stamp" id="stamp">正确</div>
+        <div class="topbar">
+          <div>
+            <div class="mode-name" id="modeTitle">乘法</div>
+            <span class="range-badge" id="rangeBadge">大九九</span>
+            <span class="combo-tag" id="comboTag">连击 ×2</span>
+          </div>
+          <div class="stats">
+            <span>得分 <strong id="score">0</strong></span>
+            <span>连对 <strong id="streak">0</strong></span>
+            <span>题数 <strong id="done">0</strong></span>
+          </div>
+        </div>
+        <div class="progress"><i id="progressFill"></i></div>
+        <div class="play-body">
+          <div class="timer-bar" id="timerBar">⏱ 剩余 <em id="timerSec">60</em> 秒</div>
+          <div class="prompt-block">
+            <div class="score-pop" id="scorePop">+10</div>
+            <div class="cheer" id="cheer"></div>
+            <div class="prompt-label" id="promptLabel">算出结果</div>
+            <div class="prompt" id="prompt">—</div>
+          </div>
+          <div id="inputArea"></div>
+          <div class="feedback" id="feedback"></div>
+          <div class="result-card" id="resultCard">
+            <div class="trophy gold" id="trophy">杯</div>
+            <div class="title-name" id="titleName">九九新星</div>
+            <div class="title-sub" id="titleSub">本轮评价</div>
+            <div class="stars" id="stars">★★★</div>
+            <div class="result-stats" id="resultText"></div>
+            <div class="reward-list" id="rewardList"></div>
+            <div class="home-actions" style="margin-top:12px">
+              <button type="button" class="btn btn-ghost" id="btnDonateResult">自愿打赏一杯奶茶</button>
+            </div>
+          </div>
+          <div class="play-actions">
+            <button class="btn btn-jade" id="btnNext" hidden>下一题</button>
+            <button class="btn btn-muted" id="btnHome">回首页</button>
+            <button class="btn btn-seal" id="btnSkip">跳过</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-mask" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+    <div class="modal-card">
+      <h3 id="donateTitle">自愿打赏</h3>
+      <p>孩子爱玩就好。若也想支持一下，可自愿扫码请作者喝杯奶茶～<br/>不打赏也能完整畅玩，不影响任何关卡。</p>
+      <div class="donate-qr" id="donateQrBox">
+        <div class="placeholder" id="donatePlaceholder">收款码待补充<br/>把 donate-qr.png 放到同目录即可</div>
+      </div>
+      <button type="button" class="btn btn-primary" id="btnDonateClose">关闭</button>
+    </div>
+  </div>
+
+  <script>
+    var $ = function (id) { return document.getElementById(id); };
+    var PRAISE = ["漂亮！", "太棒了！", "脑力在线！", "九九小高手！", "连击起飞！", "算得真快！", "稳！", "继续冲！"];
+    var COMBO = [
+      { n: 3, text: "手感来了" },
+      { n: 5, text: "火力全开" },
+      { n: 8, text: "九九达人" },
+      { n: 12, text: "传说连击" },
+    ];
+    var state = {
+      mode: "mul",
+      max: 19,
+      rangeMin: 1,
+      rangeMax: 19,
+      tableStyle: "big",
+      roundSize: 12,
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      done: 0,
+      correct: 0,
+      current: null,
+      locked: false,
+      answer: "",
+      pickedFactors: new Set(),
+      blitz: false,
+      timer: null,
+      timeLeft: 60,
+      audio: null,
+      mapStageId: null,
+      mapBothInBand: true,
+      match: null,
+      grid: null,
+    };
+    var MODE_META = {
+      mul: { title: "乘法闯关", label: "算出积是多少" },
+      div: { title: "除法闯关", label: "算出商是多少" },
+      factor: { title: "找因数", label: "选出真因数（不含 1 和本身）" },
+      mix: { title: "混合闯关", label: "随机题型，保持专注" },
+      blitz: { title: "限时冲刺", label: "60 秒能对多少题？" },
+      match: { title: "翻牌配对", label: "翻开算式和积，配成一对" },
+      map: { title: "闯关地图", label: "按山头逐段攻克" },
+      grid: { title: "填空九九格", label: "点空格填入积，填完一关" },
+    };
+    var MAP_STAGES = [
+      { id: "s1", name: "入门村", desc: "两边都在 1～9", min: 1, max: 9, need: 10, bothInBand: true },
+      { id: "s2", name: "十倍岭", desc: "至少有一边是 10～12", min: 10, max: 12, need: 10, bothInBand: false },
+      { id: "s3", name: "少年峰", desc: "至少有一边是 13～15", min: 13, max: 15, need: 10, bothInBand: false },
+      { id: "s4", name: "大九九之巅", desc: "至少有一边是 16～19", min: 16, max: 19, need: 12, bothInBand: false },
+    ];
+
+    function loadMapCleared() {
+      try { return JSON.parse(localStorage.getItem("jiujiu_map_cleared") || "[]"); }
+      catch (e) { return []; }
+    }
+    function saveMapCleared(ids) {
+      try { localStorage.setItem("jiujiu_map_cleared", JSON.stringify(ids)); } catch (e) {}
+    }
+    function isStageUnlocked(stage, cleared, tableMax) {
+      if (stage.min > tableMax) return false;
+      if (stage.id === "s1") return true;
+      var idx = MAP_STAGES.findIndex(function (s) { return s.id === stage.id; });
+      if (idx <= 0) return true;
+      return cleared.indexOf(MAP_STAGES[idx - 1].id) >= 0;
+    }
+
+    function loadBest() {
+      try {
+        return {
+          score: Number(localStorage.getItem("jiujiu_best_score") || 0),
+          streak: Number(localStorage.getItem("jiujiu_best_streak") || 0),
+          title: localStorage.getItem("jiujiu_best_title") || "初学者",
+          rewards: JSON.parse(localStorage.getItem("jiujiu_rewards") || "[]"),
+        };
+      } catch (e) {
+        return { score: 0, streak: 0, title: "初学者", rewards: [] };
+      }
+    }
+    function saveBest(title) {
+      var b = loadBest();
+      try {
+        if (state.score > b.score) localStorage.setItem("jiujiu_best_score", String(state.score));
+        if (state.maxStreak > b.streak) localStorage.setItem("jiujiu_best_streak", String(state.maxStreak));
+        if (title) localStorage.setItem("jiujiu_best_title", title);
+      } catch (e) {}
+      refreshBest();
+    }
+    function unlockRewards(list) {
+      var b = loadBest();
+      var map = {};
+      (b.rewards || []).forEach(function (x) { map[x] = 1; });
+      var fresh = [];
+      list.forEach(function (x) {
+        if (!map[x]) fresh.push(x);
+        map[x] = 1;
+      });
+      try { localStorage.setItem("jiujiu_rewards", JSON.stringify(Object.keys(map))); } catch (e) {}
+      return fresh;
+    }
+    function refreshBest() {
+      var b = loadBest();
+      $("bestScore").textContent = b.score;
+      $("bestStreak").textContent = b.streak;
+      $("bestTitle").textContent = b.title || "初学者";
+    }
+
+    function evaluateAward() {
+      var total = Math.max(1, state.done);
+      var acc = state.correct / total;
+      var stars = 1;
+      var trophy = "wood";
+      var cup = "木";
+      var title = "勤学童子";
+      var sub = "继续练，会越来越快";
+      var rewards = ["练习章"];
+
+      if (acc >= 0.95 && state.correct >= 8) {
+        stars = 3; trophy = "gold"; cup = "金"; title = "九九宗师"; sub = "几乎全对，稳如泰山";
+        rewards = ["金杯", "宗师印", "全对光环"];
+      } else if (acc >= 0.8 || state.score >= state.roundSize * 16) {
+        stars = 3; trophy = "gold"; cup = "金"; title = "九九达人"; sub = "正确率很高，算力在线";
+        rewards = ["金杯", "达人徽章"];
+      } else if (acc >= 0.65 || state.score >= state.roundSize * 12) {
+        stars = 2; trophy = "silver"; cup = "银"; title = "乘风少年"; sub = "发挥不错，再冲一档";
+        rewards = ["银杯", "进步星"];
+      } else if (acc >= 0.45) {
+        stars = 2; trophy = "bronze"; cup = "铜"; title = "九九新星"; sub = "已经上路了，保持手感";
+        rewards = ["铜杯", "新星贴"];
+      } else {
+        stars = 1; trophy = "wood"; cup = "木"; title = "勤学童子"; sub = "完成一轮就是收获";
+        rewards = ["练习章"];
+      }
+
+      if (state.maxStreak >= 8) {
+        title = "连击王·" + title;
+        rewards.push("连击绶带");
+        sub = "最长连对 " + state.maxStreak + "，手感火热";
+      } else if (state.maxStreak >= 5) {
+        rewards.push("连击贴纸");
+      }
+      if (state.blitz && state.correct >= 10) {
+        title = "闪电侠";
+        rewards.push("冲刺奖章");
+        sub = "60 秒答对 " + state.correct + " 题，速度惊人";
+        if (trophy === "wood" || trophy === "bronze") { trophy = "silver"; cup = "银"; stars = Math.max(stars, 2); }
+      }
+      if (state.correct === state.done && state.done >= 5) {
+        title = "完美通关";
+        rewards.push("完美奖杯", "零失误勋章");
+        trophy = "gold"; cup = "金"; stars = 3;
+        sub = "本轮无一失误，太强了！";
+      }
+      if (state.blitz) rewards.push("限时勇士");
+
+      return { stars: stars, trophy: trophy, cup: cup, title: title, sub: sub, rewards: rewards, acc: acc };
+    }
+
+    function beep(ok) {
+      try {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!state.audio) state.audio = new Ctx();
+        var ctx = state.audio;
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        o.type = "sine";
+        o.frequency.value = ok ? 660 : 180;
+        g.gain.value = 0.0001;
+        o.connect(g); g.connect(ctx.destination);
+        var now = ctx.currentTime;
+        g.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + (ok ? 0.18 : 0.28));
+        o.frequency.exponentialRampToValueAtTime(ok ? 990 : 120, now + (ok ? 0.16 : 0.25));
+        o.start(now); o.stop(now + 0.3);
+      } catch (e) {}
+    }
+
+    function confetti(n) {
+      var box = $("fx");
+      var colors = ["#1f7a5c", "#c43b2e", "#d4a017", "#3b82f6", "#f97316"];
+      for (var i = 0; i < n; i++) {
+        var bit = document.createElement("i");
+        bit.className = "bit";
+        bit.style.left = Math.random() * 100 + "vw";
+        bit.style.background = colors[i % colors.length];
+        bit.style.animationDuration = 0.9 + Math.random() * 0.7 + "s";
+        bit.style.transform = "rotate(" + Math.random() * 180 + "deg)";
+        box.appendChild(bit);
+        setTimeout(function (el) { el.remove(); }.bind(null, bit), 1600);
+      }
+    }
+
+    function randInt(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+    function readTableStyle() {
+      var el = $("tableStyle");
+      return el && el.value === "small" ? "small" : "big";
+    }
+    function maxForStyle(style) { return style === "small" ? 9 : 19; }
+    /** 少抽 1；从 1 起抽时也少抽 10。若区间本身是 10～12 这类重点段，则保留 10。 */
+    function pickFactor(lo, hi) {
+      if (lo > hi) return lo;
+      var pool = [];
+      for (var i = lo; i <= hi; i++) {
+        if (i === 1) continue;
+        if (i === 10 && lo === 1) continue;
+        pool.push(i);
+      }
+      if (!pool.length) return randInt(lo, hi);
+      // 约 6% 仍可能出简单数，避免永远不见面
+      if (Math.random() < 0.06) {
+        var easy = [];
+        if (1 >= lo && 1 <= hi) easy.push(1);
+        if (10 >= lo && 10 <= hi && lo === 1) easy.push(10);
+        if (easy.length) return easy[randInt(0, easy.length - 1)];
+      }
+      return pool[randInt(0, pool.length - 1)];
+    }
+
+    function pickFactorsPair(max) {
+      var lo = state.rangeMin || 1;
+      var hi = state.rangeMax || max;
+      if (hi > max) hi = max;
+      if (lo < 1) lo = 1;
+      if (lo > hi) { lo = 1; hi = max; }
+
+      // 地图关：入门村两边都在带内；后面关卡「重点乘数」在带内，另一边用完整 1～max
+      if (state.mapStageId && state.mapBothInBand === false) {
+        var focus = pickFactor(lo, hi);
+        var other = pickFactor(1, max);
+        return Math.random() < 0.5 ? [focus, other] : [other, focus];
+      }
+      return [pickFactor(lo, hi), pickFactor(lo, hi)];
+    }
+    /** 范围内真因数：不含 1，也不含它本身 */
+    function factorsInTable(n, max) {
+      var list = [];
+      for (var i = 2; i <= max; i++) {
+        if (i === n) continue;
+        if (n % i === 0) list.push(i);
+      }
+      return list;
+    }
+    function productsInTable(max) {
+      var set = {};
+      for (var a = 1; a <= max; a++) for (var b = a; b <= max; b++) set[a * b] = 1;
+      return Object.keys(set).map(Number);
+    }
+    function buildFactorChoices(facts, max, n) {
+      var chosen = {};
+      facts.forEach(function (f) { chosen[f] = 1; });
+      var target = Math.min(Math.max(facts.length + 4, 10), Math.max(2, max - 1));
+      var guard = 0;
+      while (Object.keys(chosen).length < target && guard++ < 100) {
+        var x = randInt(2, max); // 选项里也不出现 1
+        if (x === n) continue;   // 也不出现它本身
+        chosen[x] = 1;
+      }
+      return Object.keys(chosen).map(Number).sort(function () { return Math.random() - 0.5; });
+    }
+
+    function pickPlayKind() {
+      if (state.mode === "mix" || state.mode === "blitz") {
+        var kinds = ["mul", "div", "factor"];
+        return kinds[randInt(0, kinds.length - 1)];
+      }
+      return state.mode;
+    }
+
+    function makeQuestion() {
+      var max = state.max;
+      var kind = pickPlayKind();
+      if (kind === "mul") {
+        var p = pickFactorsPair(max);
+        return { kind: "mul", a: p[0], b: p[1], expect: p[0] * p[1], text: p[0] + " × " + p[1] + " = " };
+      }
+      if (kind === "div") {
+        var d = pickFactorsPair(max);
+        var product = d[0] * d[1];
+        var divisor = Math.random() < 0.5 ? d[0] : d[1];
+        return { kind: "div", a: product, b: divisor, expect: product / divisor, text: product + " ÷ " + divisor + " = " };
+      }
+      var pool = productsInTable(max).filter(function (n) {
+        return n > 1 && factorsInTable(n, max).length > 0;
+      });
+      var n = pool[randInt(0, pool.length - 1)];
+      var facts = factorsInTable(n, max);
+      return { kind: "factor", n: n, expectSet: new Set(facts), text: String(n), distractors: buildFactorChoices(facts, max, n) };
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(function (el) { el.classList.remove("active"); });
+      $(id).classList.add("active");
+    }
+
+    function updateStats() {
+      $("score").textContent = state.score;
+      $("streak").textContent = state.streak;
+      $("done").textContent = state.done;
+      var pct;
+      if (state.mode === "match" && state.match) {
+        var donePairs = state.match.cards.filter(function (c) { return c.done && c.kind === "eq"; }).length;
+        pct = Math.min(100, donePairs / 6 * 100);
+      } else if (state.mode === "grid" && state.grid) {
+        pct = Math.min(100, state.grid.filled / Math.max(1, state.grid.blanks.length) * 100);
+      } else if (state.blitz) {
+        pct = Math.min(100, (60 - state.timeLeft) / 60 * 100);
+      } else {
+        pct = Math.min(100, state.done / Math.max(1, state.roundSize) * 100);
+      }
+      $("progressFill").style.width = pct + "%";
+      var tag = $("comboTag");
+      var hit = null;
+      for (var i = 0; i < COMBO.length; i++) if (state.streak >= COMBO[i].n) hit = COMBO[i];
+      if (hit) {
+        tag.textContent = hit.text + " · 连击 " + state.streak;
+        tag.classList.add("show");
+      } else tag.classList.remove("show");
+    }
+
+    function renderKeypad() {
+      var keys = ["1","2","3","4","5","6","7","8","9","清空","0","确定"];
+      return '<div class="answer-row"><input class="answer-input" id="answerInput" inputmode="numeric" autocomplete="off" /></div>' +
+        '<div class="keypad" id="keypad">' + keys.map(function (k) {
+          if (k === "清空") return '<button type="button" class="key action" data-k="clear">清空</button>';
+          if (k === "确定") return '<button type="button" class="key enter" data-k="enter">确定</button>';
+          return '<button type="button" class="key" data-k="' + k + '">' + k + "</button>";
+        }).join("") + "</div>";
+    }
+    function renderFactorBoard(q) {
+      return '<div class="factor-grid" id="factorGrid">' +
+        q.distractors.map(function (f) { return '<button type="button" class="factor-chip" data-f="' + f + '">' + f + "</button>"; }).join("") +
+        '</div><div class="play-actions" style="margin-top:8px"><button class="btn btn-jade" id="btnCheckFactor">提交选择</button></div>';
+    }
+
+    function nextQuestion() {
+      if (state.mode === "match" || state.mode === "grid") return;
+      if (state.blitz && state.timeLeft <= 0) return finishRound(true);
+      state.locked = false;
+      state.answer = "";
+      state.pickedFactors = new Set();
+      $("feedback").textContent = "";
+      $("feedback").className = "feedback";
+      $("btnNext").hidden = true;
+      $("stamp").classList.remove("show");
+      $("resultCard").classList.remove("show");
+      $("cheer").textContent = state.streak >= 3 ? PRAISE[randInt(0, PRAISE.length - 1)] : "加油，下一题！";
+
+      var q = makeQuestion();
+      state.current = q;
+      if (!state.mapStageId) $("modeTitle").textContent = MODE_META[state.mode].title;
+      if (q.kind === "factor") $("promptLabel").textContent = "选出真因数（不含 1 和本身，范围 2～" + state.max + "）";
+      else if (q.kind === "mul") $("promptLabel").textContent = "算出积是多少";
+      else $("promptLabel").textContent = "算出商是多少";
+
+      if (q.kind === "factor") {
+        $("prompt").textContent = q.text;
+        $("inputArea").innerHTML = renderFactorBoard(q);
+        bindFactorEvents();
+      } else {
+        $("prompt").innerHTML = q.text + '<span class="blank">' + (state.answer || "?") + "</span>";
+        $("inputArea").innerHTML = renderKeypad();
+        bindKeypadEvents();
+        var input = $("answerInput");
+        input.value = "";
+        try { input.focus(); } catch (e) {}
+      }
+      updateStats();
+    }
+
+    function setAnswer(val) {
+      state.answer = String(val).replace(/\D/g, "").slice(0, 4);
+      var input = $("answerInput");
+      if (input) input.value = state.answer;
+      var q = state.current;
+      if (q && q.kind !== "factor") {
+        $("prompt").innerHTML = q.text + '<span class="blank">' + (state.answer || "?") + "</span>";
+      }
+    }
+    function bindKeypadEvents() {
+      var input = $("answerInput");
+      input.addEventListener("input", function () { setAnswer(input.value); });
+      input.addEventListener("keydown", function (e) { if (e.key === "Enter") submitNumber(); });
+      $("keypad").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-k]");
+        if (!btn || state.locked) return;
+        var k = btn.getAttribute("data-k");
+        if (k === "clear") setAnswer("");
+        else if (k === "enter") submitNumber();
+        else setAnswer(state.answer + k);
+      });
+    }
+    function bindFactorEvents() {
+      $("factorGrid").addEventListener("click", function (e) {
+        var chip = e.target.closest(".factor-chip");
+        if (!chip || state.locked) return;
+        var f = Number(chip.getAttribute("data-f"));
+        if (state.pickedFactors.has(f)) { state.pickedFactors.delete(f); chip.classList.remove("picked"); }
+        else { state.pickedFactors.add(f); chip.classList.add("picked"); }
+      });
+      $("btnCheckFactor").addEventListener("click", submitFactors);
+    }
+
+    function showScorePop(points) {
+      var el = $("scorePop");
+      el.textContent = "+" + points;
+      el.classList.remove("show");
+      void el.offsetWidth;
+      el.classList.add("show");
+    }
+
+    function markDone(ok, msg) {
+      state.locked = true;
+      state.done += 1;
+      if (ok) {
+        state.correct += 1;
+        var bonus = 10 + Math.min(state.streak, 8) * 3;
+        if (state.blitz) bonus += 5;
+        state.score += bonus;
+        state.streak += 1;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        $("feedback").className = "feedback ok";
+        $("stamp").textContent = state.streak >= 5 ? "连击" : "正确";
+        $("stamp").classList.add("show");
+        $("cheer").textContent = PRAISE[randInt(0, PRAISE.length - 1)];
+        showScorePop(bonus);
+        beep(true);
+        if (state.streak === 3 || state.streak === 5 || state.streak % 8 === 0) confetti(24);
+        if (!state.blitz && state.done < state.roundSize) {
+          setTimeout(function () { if (state.locked && state.done < state.roundSize) nextQuestion(); }, 700);
+        } else if (state.blitz && state.timeLeft > 0) {
+          setTimeout(function () { if (state.timeLeft > 0) nextQuestion(); }, 450);
+        }
+      } else {
+        state.streak = 0;
+        $("feedback").className = "feedback bad";
+        $("cheer").textContent = "没关系，看一眼再来";
+        beep(false);
+      }
+      $("feedback").textContent = msg;
+      updateStats();
+      saveBest();
+
+      if (!state.blitz && state.done >= state.roundSize) {
+        finishRound(false);
+      } else if (!ok || state.blitz === false) {
+        $("btnNext").hidden = false;
+        $("btnNext").textContent = (!state.blitz && state.done >= state.roundSize) ? "再来一轮" : "下一题";
+      }
+    }
+
+    function finishRound(fromTimer) {
+      clearInterval(state.timer);
+      state.timer = null;
+      state.locked = true;
+      $("btnNext").hidden = false;
+      $("btnNext").textContent = "再来一轮";
+
+      var award = evaluateAward();
+      var fresh = unlockRewards(award.rewards);
+      var trophy = $("trophy");
+      trophy.className = "trophy " + award.trophy;
+      trophy.textContent = award.cup;
+      $("titleName").textContent = award.title;
+      $("titleSub").textContent = award.sub;
+      $("stars").textContent = "★".repeat(award.stars) + "☆".repeat(3 - award.stars);
+
+      var accPct = Math.round(award.acc * 100);
+      $("resultText").innerHTML =
+        (fromTimer ? "时间到！" : "本轮完成！") +
+        "<br>得分 <b>" + state.score + "</b> · 答对 <b>" + state.correct + "/" + state.done +
+        "</b>（" + accPct + "%） · 最长连对 <b>" + state.maxStreak + "</b>";
+
+      var list = $("rewardList");
+      list.innerHTML = "";
+      award.rewards.forEach(function (name) {
+        var chip = document.createElement("span");
+        chip.className = "reward-chip" + (fresh.indexOf(name) >= 0 ? " new" : "");
+        chip.textContent = (fresh.indexOf(name) >= 0 ? "新·" : "") + name;
+        list.appendChild(chip);
+      });
+
+      $("resultCard").classList.add("show");
+      $("feedback").textContent = fromTimer ? "冲刺结束，领取你的称号！" : "结算完成，看看你的奖杯！";
+      $("feedback").className = "feedback ok";
+      confetti(award.stars >= 3 ? 56 : 36);
+      saveBest(award.title);
+    }
+
+    function submitNumber() {
+      if (state.locked) return;
+      var q = state.current;
+      var input = $("answerInput");
+      if (!state.answer) {
+        $("feedback").className = "feedback bad";
+        $("feedback").textContent = "先写下答案";
+        if (input) input.classList.add("wrong");
+        setTimeout(function () { if (input) input.classList.remove("wrong"); }, 300);
+        return;
+      }
+      var got = Number(state.answer);
+      var ok = got === q.expect;
+      if (!ok && input) {
+        input.classList.add("wrong");
+        setTimeout(function () { input.classList.remove("wrong"); }, 300);
+      }
+      var explain = q.kind === "mul" ? (q.a + " × " + q.b + " = " + q.expect) : (q.a + " ÷ " + q.b + " = " + q.expect);
+      markDone(ok, ok ? ("答对了！" + explain) : ("再想想：" + explain));
+    }
+
+    function submitFactors() {
+      if (state.locked) return;
+      var q = state.current;
+      var expect = new Set(Array.from(q.expectSet).map(Number));
+      var got = new Set(Array.from(state.pickedFactors).map(Number));
+      if (!got.size) {
+        $("feedback").className = "feedback bad";
+        $("feedback").textContent = "至少选一个因数";
+        return;
+      }
+      var extra = [];
+      var missed = [];
+      var hit = [];
+      got.forEach(function (x) {
+        if (expect.has(x)) hit.push(x);
+        else extra.push(x);
+      });
+      expect.forEach(function (x) {
+        if (!got.has(x)) missed.push(x);
+      });
+      hit.sort(function (a, b) { return a - b; });
+      extra.sort(function (a, b) { return a - b; });
+      missed.sort(function (a, b) { return a - b; });
+      var ok = extra.length === 0 && missed.length === 0;
+
+      document.querySelectorAll(".factor-chip").forEach(function (chip) {
+        var f = Number(chip.getAttribute("data-f"));
+        chip.classList.remove("picked", "hit", "missed", "wrong");
+        chip.disabled = true;
+        if (got.has(f) && expect.has(f)) chip.classList.add("hit");
+        else if (!got.has(f) && expect.has(f)) chip.classList.add("missed");
+        else if (got.has(f) && !expect.has(f)) chip.classList.add("wrong");
+      });
+
+      var sorted = Array.from(expect).sort(function (a, b) { return a - b; }).join("、");
+      var msg;
+      if (ok) {
+        msg = "全部找对：" + q.n + " 的因数是 " + sorted;
+      } else {
+        var parts = [];
+        if (extra.length) parts.push("多选了 " + extra.join("、"));
+        if (missed.length) parts.push("漏选了 " + missed.join("、"));
+        if (hit.length) parts.push("选对了 " + hit.join("、"));
+        msg = parts.join("；") + "。完整答案：" + sorted;
+      }
+      markDone(ok, msg);
+    }
+
+    function clearTimer() {
+      if (state.timer) clearInterval(state.timer);
+      state.timer = null;
+      $("timerBar").classList.remove("on");
+    }
+
+    function resetRunStats() {
+      state.score = 0;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.done = 0;
+      state.correct = 0;
+      state.timeLeft = 60;
+      state.locked = false;
+      state.match = null;
+      state.grid = null;
+      $("resultCard").classList.remove("show");
+      $("stamp").classList.remove("show");
+      $("btnNext").hidden = true;
+      $("btnSkip").hidden = false;
+      $("feedback").textContent = "";
+      $("feedback").className = "feedback";
+    }
+
+    function shuffle(arr) {
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = randInt(0, i);
+        var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+      }
+      return arr;
+    }
+
+    function renderMap() {
+      var cleared = loadMapCleared();
+      var tableMax = maxForStyle(readTableStyle());
+      var box = $("mapBody");
+      box.innerHTML = "";
+      MAP_STAGES.forEach(function (stage) {
+        if (stage.min > tableMax) return;
+        var unlocked = isStageUnlocked(stage, cleared, tableMax);
+        var done = cleared.indexOf(stage.id) >= 0;
+        var el = document.createElement("div");
+        el.className = "stage" + (unlocked ? "" : " lock");
+        el.innerHTML =
+          "<div><h3>" + stage.name + "</h3><p>" + stage.desc + " · " + stage.need + " 题</p>" +
+          "<span class=\"tag" + (done ? "" : " off") + "\">" + (done ? "已通关" : unlocked ? "可挑战" : "未解锁") + "</span></div>";
+        var btn = document.createElement("button");
+        btn.className = "btn " + (unlocked ? "btn-jade" : "btn-muted");
+        btn.textContent = unlocked ? (done ? "再打一次" : "出发") : "锁定";
+        btn.disabled = !unlocked;
+        btn.onclick = function () { startMapStage(stage); };
+        el.appendChild(btn);
+        box.appendChild(el);
+      });
+      if (!box.children.length) {
+        box.innerHTML = "<p style='opacity:.7;text-align:center'>当前范围没有可挑战山头</p>";
+      }
+    }
+
+    function startMapStage(stage) {
+      var hi = Math.min(stage.max, maxForStyle(readTableStyle()));
+      state.mapStageId = stage.id;
+      state.rangeMin = stage.min;
+      state.rangeMax = hi;
+      state.mapBothInBand = stage.bothInBand !== false;
+      startMode("mul", {
+        keepRange: true,
+        mapStageId: stage.id,
+        mapBothInBand: state.mapBothInBand,
+        roundSize: stage.need,
+        rangeLabel: stage.bothInBand === false
+          ? stage.name + " · 含 " + stage.min + "～" + hi
+          : stage.name + " · " + stage.min + "～" + hi,
+        title: "地图·" + stage.name,
+      });
+    }
+
+    function buildMatchDeck() {
+      var max = state.max;
+      var pairs = [];
+      var seen = {};
+      var guard = 0;
+      while (pairs.length < 6 && guard++ < 80) {
+        var p = pickFactorsPair(max);
+        var a = p[0], b = p[1], prod = a * b;
+        var key = a <= b ? a + "x" + b : b + "x" + a;
+        if (seen[key]) continue;
+        seen[key] = 1;
+        var id = "p" + pairs.length;
+        pairs.push({ id: id, a: a, b: b, prod: prod });
+      }
+      var cards = [];
+      pairs.forEach(function (p) {
+        cards.push({ key: p.id, kind: "eq", text: p.a + "×" + p.b, open: false, done: false });
+        cards.push({ key: p.id, kind: "prod", text: String(p.prod), open: false, done: false });
+      });
+      return shuffle(cards);
+    }
+
+    function renderMatchBoard() {
+      var m = state.match;
+      if (!m) return;
+      var html = '<div class="match-grid" id="matchGrid">';
+      m.cards.forEach(function (c, idx) {
+        var cls = "mcard";
+        if (c.done) cls += " done";
+        else if (c.open) cls += " open";
+        html += '<button type="button" class="' + cls + '" data-i="' + idx + '">' +
+          (c.open || c.done ? c.text : "？") + "</button>";
+      });
+      html += "</div>";
+      $("inputArea").innerHTML = html;
+      var grid = $("matchGrid");
+      if (grid) grid.addEventListener("click", onMatchClick);
+    }
+
+    function onMatchClick(e) {
+      var btn = e.target.closest ? e.target.closest("[data-i]") : null;
+      if (!btn && e.target && e.target.getAttribute) btn = e.target.getAttribute("data-i") != null ? e.target : null;
+      if (!btn) return;
+      var m = state.match;
+      if (!m || m.busy) return;
+      var idx = Number(btn.getAttribute("data-i"));
+      var card = m.cards[idx];
+      if (!card || card.open || card.done) return;
+      card.open = true;
+      m.opened.push(idx);
+      renderMatchBoard();
+      if (m.opened.length < 2) return;
+
+      m.busy = true;
+      var i0 = m.opened[0];
+      var i1 = m.opened[1];
+      var a = m.cards[i0];
+      var b = m.cards[i1];
+      var ok = a.key === b.key && a.kind !== b.kind;
+      setTimeout(function () {
+        // 重新取引用，避免中间重绘后状态丢失
+        a = m.cards[i0];
+        b = m.cards[i1];
+        if (ok) {
+          a.done = true; b.done = true;
+          a.open = true; b.open = true;
+          state.correct += 1;
+          state.done += 1;
+          state.streak += 1;
+          if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+          var bonus = 12 + Math.min(state.streak, 6) * 2;
+          state.score += bonus;
+          showScorePop(bonus);
+          $("cheer").textContent = PRAISE[randInt(0, PRAISE.length - 1)];
+          $("feedback").className = "feedback ok";
+          $("feedback").textContent = "配对成功：" + (a.kind === "eq" ? a.text + " = " + b.text : b.text + " = " + a.text);
+          beep(true);
+          if (state.streak % 3 === 0) confetti(18);
+        } else {
+          a.open = false; b.open = false;
+          state.done += 1;
+          state.streak = 0;
+          $("cheer").textContent = "再记一下";
+          $("feedback").className = "feedback bad";
+          $("feedback").textContent = "不是一对，翻回去再试";
+          beep(false);
+        }
+        m.opened = [];
+        m.busy = false;
+        updateStats();
+        saveBest();
+        renderMatchBoard();
+        var left = m.cards.some(function (c) { return !c.done; });
+        if (!left) finishRound(false);
+      }, ok ? 280 : 650);
+    }
+
+    function startMatch() {
+      resetRunStats();
+      state.mode = "match";
+      state.blitz = false;
+      state.mapStageId = null;
+      state.locked = false;
+      state.tableStyle = readTableStyle();
+      state.max = maxForStyle(state.tableStyle);
+      state.rangeMin = 1;
+      state.rangeMax = state.max;
+      state.mapBothInBand = true;
+      state.roundSize = 6;
+      state.match = { cards: buildMatchDeck(), opened: [], busy: false };
+      $("modeTitle").textContent = MODE_META.match.title;
+      $("rangeBadge").textContent = state.tableStyle === "small" ? "小九九 · 1～9" : "大九九 · 1～19";
+      $("promptLabel").textContent = MODE_META.match.label;
+      $("prompt").textContent = "找出算式和积";
+      $("cheer").textContent = "翻开两张，配成一对";
+      $("btnSkip").hidden = true;
+      $("btnNext").hidden = true;
+      $("timerBar").classList.remove("on");
+      updateStats();
+      showScreen("screen-play");
+      renderMatchBoard();
+      $("progressFill").style.width = "0%";
+    }
+
+    function buildGridPuzzle() {
+      var max = state.max;
+      var headers = [];
+      if (max <= 9) {
+        for (var i = 2; i <= max; i++) headers.push(i);
+      } else {
+        // 大九九：随机抽 6 个乘数做小表，避免 19×19 太挤
+        var pool = [];
+        for (var n = 2; n <= max; n++) if (n !== 10) pool.push(n);
+        shuffle(pool);
+        headers = pool.slice(0, 6).sort(function (a, b) { return a - b; });
+      }
+      var cells = [];
+      var blanks = [];
+      for (var r = 0; r < headers.length; r++) {
+        for (var c = 0; c < headers.length; c++) {
+          cells.push({
+            r: r,
+            c: c,
+            a: headers[r],
+            b: headers[c],
+            expect: headers[r] * headers[c],
+            blank: false,
+            value: "",
+            ok: false,
+          });
+        }
+      }
+      var blankCount = Math.min(12, Math.max(8, Math.floor(cells.length * 0.35)));
+      var idxs = cells.map(function (_, i) { return i; });
+      shuffle(idxs);
+      for (var k = 0; k < blankCount; k++) {
+        cells[idxs[k]].blank = true;
+        blanks.push(idxs[k]);
+      }
+      return { headers: headers, cells: cells, blanks: blanks, active: null, filled: 0 };
+    }
+
+    function renderGridPuzzle() {
+      var g = state.grid;
+      if (!g) return;
+      var h = g.headers;
+      var html = '<div class="grid-wrap"><table class="jiujiu-table" id="jiujiuTable"><tr><th>×</th>';
+      h.forEach(function (x) { html += "<th>" + x + "</th>"; });
+      html += "</tr>";
+      for (var r = 0; r < h.length; r++) {
+        html += "<tr><th>" + h[r] + "</th>";
+        for (var c = 0; c < h.length; c++) {
+          var cell = g.cells[r * h.length + c];
+          if (!cell.blank) {
+            html += '<td class="given">' + cell.expect + "</td>";
+          } else if (cell.ok) {
+            html += '<td class="ok">' + cell.expect + "</td>";
+          } else {
+            var cls = "blank" + (g.active === r * h.length + c ? " active" : "");
+            var show = cell.value !== "" ? cell.value : "·";
+            html += '<td class="' + cls + '" data-idx="' + (r * h.length + c) + '">' + show + "</td>";
+          }
+        }
+        html += "</tr>";
+      }
+      html += "</table></div>";
+
+      var hint = "点击空格，再用下方键盘或实体键盘填积";
+      if (g.active != null && g.cells[g.active] && !g.cells[g.active].ok) {
+        var ac = g.cells[g.active];
+        hint = "填写 " + ac.a + " × " + ac.b + " = ?";
+      }
+      html += '<div class="prompt-label" style="margin-top:10px" id="gridHint">' + hint + "</div>";
+      html += '<div class="answer-row"><input class="answer-input" id="answerInput" inputmode="numeric" autocomplete="off" placeholder="点空格后输入" /></div>';
+      html += '<div class="keypad" id="keypad">' +
+        ["1","2","3","4","5","6","7","8","9","清空","0","确定"].map(function (k) {
+          if (k === "清空") return '<button type="button" class="key action" data-k="clear">清空</button>';
+          if (k === "确定") return '<button type="button" class="key enter" data-k="enter">确定</button>';
+          return '<button type="button" class="key" data-k="' + k + '">' + k + "</button>";
+        }).join("") + "</div>";
+
+      $("inputArea").innerHTML = html;
+      bindGridEvents();
+    }
+
+    function syncGridInput() {
+      var g = state.grid;
+      var input = $("answerInput");
+      if (!input || !g) return;
+      if (g.active == null || !g.cells[g.active] || g.cells[g.active].ok) {
+        input.value = "";
+        input.placeholder = "先点表里的空格";
+        return;
+      }
+      input.value = g.cells[g.active].value || "";
+      input.placeholder = g.cells[g.active].a + "×" + g.cells[g.active].b;
+      try { input.focus(); } catch (e) {}
+    }
+
+    function applyGridKey(k) {
+      var g = state.grid;
+      if (!g || g.active == null) {
+        $("feedback").className = "feedback bad";
+        $("feedback").textContent = "先点表里的空格";
+        return;
+      }
+      var cell = g.cells[g.active];
+      if (!cell || cell.ok) return;
+      if (k === "clear") cell.value = "";
+      else if (k === "enter") {
+        submitGridCell();
+        return;
+      } else if (/^\d$/.test(k) && cell.value.length < 4) {
+        cell.value += k;
+      }
+      // 只更新当前格显示 + 输入框，避免整表重绘打断输入
+      var td = document.querySelector('#jiujiuTable td.blank.active');
+      if (td) td.textContent = cell.value !== "" ? cell.value : "·";
+      syncGridInput();
+    }
+
+    function bindGridEvents() {
+      var g = state.grid;
+      var table = $("jiujiuTable");
+      var keypad = $("keypad");
+      var input = $("answerInput");
+
+      if (table) {
+        table.onclick = function (e) {
+          var td = e.target.closest ? e.target.closest("td[data-idx]") : null;
+          if (!td) return;
+          var idx = Number(td.getAttribute("data-idx"));
+          var cell = g.cells[idx];
+          if (!cell || !cell.blank || cell.ok) return;
+          g.active = idx;
+          cell.value = cell.value || "";
+          // 刷新高亮
+          var all = table.querySelectorAll("td.blank");
+          for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+          td.classList.add("active");
+          $("gridHint").textContent = "填写 " + cell.a + " × " + cell.b + " = ?";
+          syncGridInput();
+        };
+      }
+
+      if (keypad) {
+        keypad.onclick = function (e) {
+          var btn = e.target.closest ? e.target.closest("[data-k]") : null;
+          if (!btn) return;
+          e.preventDefault();
+          applyGridKey(btn.getAttribute("data-k"));
+        };
+      }
+
+      if (input) {
+        input.oninput = function () {
+          if (g.active == null) return;
+          var cell = g.cells[g.active];
+          if (!cell || cell.ok) return;
+          cell.value = String(input.value || "").replace(/\D/g, "").slice(0, 4);
+          input.value = cell.value;
+          var td = document.querySelector('#jiujiuTable td.blank.active');
+          if (td) td.textContent = cell.value !== "" ? cell.value : "·";
+        };
+        input.onkeydown = function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            submitGridCell();
+          }
+        };
+        syncGridInput();
+      }
+    }
+
+    function submitGridCell() {
+      var g = state.grid;
+      if (!g || g.active == null) {
+        $("feedback").className = "feedback bad";
+        $("feedback").textContent = "先点表里的空格";
+        return;
+      }
+      var cell = g.cells[g.active];
+      if (!cell || cell.ok || !cell.blank) return;
+      var input = $("answerInput");
+      if (input) cell.value = String(input.value || "").replace(/\D/g, "").slice(0, 4);
+      var got = Number(cell.value);
+      if (!cell.value) {
+        $("feedback").className = "feedback bad";
+        $("feedback").textContent = "先填数字";
+        return;
+      }
+      state.done += 1;
+      if (got === cell.expect) {
+        cell.ok = true;
+        cell.value = String(cell.expect);
+        g.filled += 1;
+        state.correct += 1;
+        state.streak += 1;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        var bonus = 10 + Math.min(state.streak, 5) * 2;
+        state.score += bonus;
+        showScorePop(bonus);
+        $("feedback").className = "feedback ok";
+        $("feedback").textContent = "对！" + cell.a + " × " + cell.b + " = " + cell.expect;
+        $("cheer").textContent = PRAISE[randInt(0, PRAISE.length - 1)];
+        beep(true);
+        g.active = null;
+        updateStats();
+        saveBest();
+        renderGridPuzzle();
+        if (g.filled >= g.blanks.length) {
+          state.roundSize = g.blanks.length;
+          finishRound(false);
+        }
+      } else {
+        state.streak = 0;
+        $("feedback").className = "feedback bad";
+        $("feedback").textContent = "不对，再想想 " + cell.a + " × " + cell.b;
+        $("cheer").textContent = "没关系，看一眼再来";
+        beep(false);
+        cell.value = "";
+        updateStats();
+        syncGridInput();
+        var td = document.querySelector('#jiujiuTable td.blank.active');
+        if (td) td.textContent = "·";
+      }
+    }
+
+    function startGrid() {
+      resetRunStats();
+      state.mode = "grid";
+      state.blitz = false;
+      state.mapStageId = null;
+      state.locked = false;
+      state.tableStyle = readTableStyle();
+      state.max = maxForStyle(state.tableStyle);
+      state.rangeMin = 1;
+      state.rangeMax = state.max;
+      state.mapBothInBand = true;
+      state.grid = buildGridPuzzle();
+      state.roundSize = state.grid.blanks.length;
+      $("modeTitle").textContent = MODE_META.grid.title;
+      $("rangeBadge").textContent = state.tableStyle === "small" ? "小九九 · 2～9" : "大九九 · 随机 6 数";
+      $("promptLabel").textContent = MODE_META.grid.label;
+      $("prompt").textContent = "九九格";
+      $("cheer").textContent = "先点空格，再填积";
+      $("btnSkip").hidden = true;
+      $("btnNext").hidden = true;
+      $("timerBar").classList.remove("on");
+      $("feedback").textContent = "";
+      updateStats();
+      showScreen("screen-play");
+      renderGridPuzzle();
+      $("progressFill").style.width = "0%";
+    }
+
+    function startMode(mode, opts) {
+      opts = opts || {};
+      if (mode === "map") {
+        state.tableStyle = readTableStyle();
+        state.max = maxForStyle(state.tableStyle);
+        renderMap();
+        showScreen("screen-map");
+        return;
+      }
+      if (mode === "match") {
+        startMatch();
+        return;
+      }
+      if (mode === "grid") {
+        startGrid();
+        return;
+      }
+
+      clearTimer();
+      resetRunStats();
+      state.mode = mode;
+      state.blitz = mode === "blitz";
+      state.tableStyle = readTableStyle();
+      state.max = maxForStyle(state.tableStyle);
+      if (opts.keepRange) {
+        if (opts.mapStageId) state.mapStageId = opts.mapStageId;
+        if (opts.mapBothInBand != null) state.mapBothInBand = opts.mapBothInBand;
+      } else {
+        state.rangeMin = 1;
+        state.rangeMax = state.max;
+        state.mapStageId = null;
+        state.mapBothInBand = true;
+      }
+      state.roundSize = opts.roundSize || Math.min(50, Math.max(5, Number($("roundSize").value) || 12));
+      $("modeTitle").textContent = opts.title || MODE_META[mode].title;
+      $("rangeBadge").textContent = opts.rangeLabel ||
+        (state.tableStyle === "small" ? "小九九 · 1～9" : "大九九 · 1～19");
+      $("btnSkip").hidden = false;
+      updateStats();
+      showScreen("screen-play");
+      if (state.blitz) {
+        $("timerBar").classList.add("on");
+        $("timerSec").textContent = "60";
+        state.timer = setInterval(function () {
+          state.timeLeft -= 1;
+          $("timerSec").textContent = String(Math.max(0, state.timeLeft));
+          updateStats();
+          if (state.timeLeft <= 0) finishRound(true);
+        }, 1000);
+      }
+      nextQuestion();
+    }
+
+    // patch finishRound map unlock - wrap by replacing saveBest(award.title) call site via augment
+    var _finishRound = finishRound;
+    finishRound = function (fromTimer) {
+      _finishRound(fromTimer);
+      if (state.mapStageId) {
+        var acc = state.done ? state.correct / state.done : 0;
+        if (acc >= 0.7 && state.correct >= Math.ceil(state.roundSize * 0.7)) {
+          var cleared = loadMapCleared();
+          if (cleared.indexOf(state.mapStageId) < 0) {
+            cleared.push(state.mapStageId);
+            saveMapCleared(cleared);
+            unlockRewards(["地图通关·" + state.mapStageId]);
+            $("feedback").textContent = "山头打通！下一座已解锁（若有）";
+            confetti(40);
+          }
+        } else {
+          $("feedback").textContent = "还差点火候：正确率需约 70% 才能通关此山";
+          $("feedback").className = "feedback bad";
+        }
+      }
+      if (state.mode === "match") {
+        $("btnNext").textContent = "再来一局翻牌";
+        $("btnSkip").hidden = true;
+      }
+      if (state.mode === "grid") {
+        $("btnNext").textContent = "再来一局九九格";
+        $("btnSkip").hidden = true;
+      }
+    };
+
+    document.querySelectorAll("[data-start]").forEach(function (btn) {
+      btn.addEventListener("click", function () { startMode(btn.getAttribute("data-start")); });
+    });
+    $("btnHome").addEventListener("click", function () {
+      clearTimer();
+      state.mapStageId = null;
+      state.locked = false;
+      if (state.match) state.match.busy = false;
+      showScreen("screen-home");
+      refreshBest();
+    });
+    $("btnMapHome").addEventListener("click", function () {
+      showScreen("screen-home");
+      refreshBest();
+    });
+    $("btnSkip").addEventListener("click", function () {
+      if (state.mode === "match") return;
+      if (state.locked) {
+        if (state.mapStageId) { renderMap(); showScreen("screen-map"); return; }
+        if (!state.blitz && state.done >= state.roundSize) startMode(state.mode);
+        else if (state.blitz && state.timeLeft <= 0) startMode(state.mode);
+        else nextQuestion();
+        return;
+      }
+      var q = state.current;
+      if (!q) return;
+      if (q.kind === "factor") {
+        markDone(false, "正确因数是 " + Array.from(q.expectSet).sort(function (a, b) { return a - b; }).join("、"));
+      } else {
+        var explain = q.kind === "mul" ? (q.a + " × " + q.b + " = " + q.expect) : (q.a + " ÷ " + q.b + " = " + q.expect);
+        markDone(false, "已跳过：" + explain);
+      }
+    });
+    $("btnNext").addEventListener("click", function () {
+      if (state.mode === "match") {
+        startMatch();
+        return;
+      }
+      if (state.mode === "grid") {
+        startGrid();
+        return;
+      }
+      if (state.mapStageId && ((!state.blitz && state.done >= state.roundSize) || (state.blitz && state.timeLeft <= 0))) {
+        renderMap();
+        showScreen("screen-map");
+        return;
+      }
+      if ((!state.blitz && state.done >= state.roundSize) || (state.blitz && state.timeLeft <= 0)) startMode(state.mode);
+      else nextQuestion();
+    });
+    $("tableStyle").addEventListener("change", function () {
+      state.tableStyle = readTableStyle();
+      state.max = maxForStyle(state.tableStyle);
+    });
+    $("roundSize").addEventListener("change", function () {
+      state.roundSize = Math.min(50, Math.max(5, Number($("roundSize").value) || 12));
+    });
+
+    function openDonate() {
+      var box = $("donateQrBox");
+      var ph = $("donatePlaceholder");
+      if (box && !box.querySelector("img")) {
+        var img = new Image();
+        img.alt = "收款码";
+        img.onload = function () {
+          if (ph) ph.style.display = "none";
+          box.appendChild(img);
+        };
+        img.onerror = function () {
+          if (ph) ph.style.display = "";
+        };
+        img.src = "donate-qr.png";
+      }
+      $("donateModal").classList.add("show");
+    }
+    function closeDonate() {
+      $("donateModal").classList.remove("show");
+    }
+    $("btnDonate").addEventListener("click", openDonate);
+    $("btnDonateResult").addEventListener("click", openDonate);
+    $("btnDonateClose").addEventListener("click", closeDonate);
+    $("donateModal").addEventListener("click", function (e) {
+      if (e.target === $("donateModal")) closeDonate();
+    });
+
+    refreshBest();
+  </script>
+</body>
+</html>
