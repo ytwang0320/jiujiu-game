@@ -64,6 +64,21 @@
     @keyframes wiggle { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-12deg)} 75%{transform:rotate(12deg)} }
     @keyframes glowPulse { 0%,100%{box-shadow:0 0 0 0 rgba(212,160,23,.35)} 50%{box-shadow:0 0 0 10px rgba(212,160,23,0)} }
     @keyframes bannerIn { 0%{transform:translate(-50%,-120%) scale(.9);opacity:0} 20%{opacity:1;transform:translate(-50%,0) scale(1)} 80%{opacity:1} 100%{opacity:0;transform:translate(-50%,-20%) scale(.96)} }
+    @keyframes promptIn { 0%{opacity:0;transform:translateY(18px) scale(.92)} 100%{opacity:1;transform:none} }
+    @keyframes promptOk { 0%{transform:scale(1)} 40%{transform:scale(1.08);filter:drop-shadow(0 0 12px rgba(31,122,92,.45))} 100%{transform:scale(1)} }
+    @keyframes promptBad { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-10px)} 40%{transform:translateX(10px)} 60%{transform:translateX(-6px)} 80%{transform:translateX(6px)} }
+    @keyframes ringBurst { 0%{transform:scale(.4);opacity:.7} 100%{transform:scale(1.8);opacity:0} }
+    @keyframes softShine { 0%{background-position:0% 50%} 100%{background-position:200% 50%} }
+    @keyframes keyPop { 0%{transform:scale(1)} 40%{transform:scale(.9)} 100%{transform:scale(1)} }
+    @keyframes cardFlip { 0%{transform:rotateY(88deg) scale(.86);opacity:.35} 100%{transform:rotateY(0) scale(1);opacity:1} }
+    @keyframes matchPop { 0%{transform:scale(1)} 50%{transform:scale(1.08)} 100%{transform:scale(1)} }
+    @keyframes trophySpin { 0%{transform:scale(.5) rotate(-20deg);opacity:0} 60%{transform:scale(1.12) rotate(8deg);opacity:1} 100%{transform:scale(1) rotate(0)} }
+    @keyframes starShot { 0%{transform:translate(0,0) scale(1);opacity:1} 100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0} }
+    @keyframes stageIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+    @keyframes brandIn { 0%{opacity:0;letter-spacing:.3em;transform:translateY(10px)} 100%{opacity:1;letter-spacing:.06em;transform:none} }
+    @keyframes btnStagger { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+    @keyframes feedbackPop { 0%{opacity:0;transform:translateY(8px)} 100%{opacity:1;transform:none} }
+    @keyframes progressGlow { 0%,100%{filter:brightness(1)} 50%{filter:brightness(1.25)} }
 
     .hero {
       position: relative; min-height: min(76vh, 700px); display: grid; align-content: end; gap: 14px;
@@ -152,7 +167,19 @@
       background: #fff4d6; color: #7a5a00; border: 1px solid rgba(212,160,23,.45);
     }
     .lucky-tag.show { display: inline-block; animation: pulse 1s ease infinite; }
-    .brand { position: relative; z-index: 1; margin: 0; font-size: clamp(3.6rem, 13vw, 6.8rem); line-height: .92; letter-spacing: .06em; font-weight: 900; text-shadow: 0 8px 28px rgba(0,0,0,.28); }
+    .brand {
+      position: relative; z-index: 1; margin: 0; font-size: clamp(3.6rem, 13vw, 6.8rem); line-height: .92;
+      letter-spacing: .06em; font-weight: 900; text-shadow: 0 8px 28px rgba(0,0,0,.28);
+      animation: brandIn .7s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .mode-row .btn { animation: btnStagger .45s ease both; }
+    .mode-row .btn:nth-child(1){animation-delay:.04s} .mode-row .btn:nth-child(2){animation-delay:.08s}
+    .mode-row .btn:nth-child(3){animation-delay:.12s} .mode-row .btn:nth-child(4){animation-delay:.16s}
+    .mode-row .btn:nth-child(5){animation-delay:.2s} .mode-row .btn:nth-child(6){animation-delay:.24s}
+    .mode-row .btn:nth-child(7){animation-delay:.28s} .mode-row .btn:nth-child(8){animation-delay:.32s}
+    .fun-card { animation: stageIn .5s ease both; }
+    .fun-panel .fun-card:nth-child(2) { animation-delay: .1s; }
+    .daily-tip { animation: stageIn .45s ease .05s both; }
     .hero h2 { position: relative; z-index: 1; margin: 0; max-width: 16em; font-size: clamp(1.15rem, 3vw, 1.65rem); font-weight: 800; line-height: 1.35; }
     .hero p { position: relative; z-index: 1; margin: 0; max-width: 30em; opacity: .88; line-height: 1.6; }
     .best-pill {
@@ -225,8 +252,11 @@
       height: 8px; background: rgba(19,38,31,.08);
     }
     .progress > i {
-      display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--jade), var(--gold));
+      display: block; height: 100%; width: 0;
+      background: linear-gradient(90deg, var(--jade), #7ed0a8, var(--gold), var(--jade));
+      background-size: 200% 100%;
       transition: width .35s ease;
+      animation: softShine 2.8s linear infinite, progressGlow 2s ease infinite;
     }
 
     .play-body { display: grid; gap: 16px; padding: clamp(16px, 3.5vw, 30px); }
@@ -252,9 +282,25 @@
     .prompt-block { text-align: center; padding: 18px 10px 4px; position: relative; }
     .prompt-label { color: rgba(19,38,31,.55); margin-bottom: 8px; }
     .cheer { min-height: 1.3em; font-weight: 800; color: var(--jade-deep); font-size: .95rem; }
-    .prompt { font-size: clamp(2.4rem, 9vw, 4.2rem); font-weight: 900; letter-spacing: .04em; min-height: 1.2em; }
+    .cheer.pop { animation: bounceIn .35s ease; }
+    .prompt {
+      font-size: clamp(2.4rem, 9vw, 4.2rem); font-weight: 900; letter-spacing: .04em; min-height: 1.2em;
+      position: relative; display: inline-block;
+    }
+    .prompt.in { animation: promptIn .38s cubic-bezier(.2,.8,.2,1) both; }
+    .prompt.ok { animation: promptOk .45s ease; color: var(--jade-deep); }
+    .prompt.bad { animation: promptBad .4s ease; }
     .prompt .blank {
       display: inline-block; min-width: 1.35em; border-bottom: 4px solid var(--seal); margin: 0 .06em; color: var(--seal);
+    }
+    .ok-ring {
+      position: absolute; left: 50%; top: 55%; width: 120px; height: 120px; margin: -60px 0 0 -60px;
+      border: 3px solid rgba(31,122,92,.45); border-radius: 50%; pointer-events: none; opacity: 0;
+    }
+    .ok-ring.show { animation: ringBurst .55s ease forwards; }
+    .fx-star {
+      position: absolute; font-size: 1.1rem; pointer-events: none; z-index: 60;
+      animation: starShot .7s ease forwards;
     }
     .score-pop {
       position: absolute; left: 50%; top: 0; transform: translateX(-50%);
@@ -273,8 +319,9 @@
     .key {
       appearance: none; border: 0; border-radius: 14px; background: var(--paper-deep); color: var(--ink);
       font-size: 1.55rem; font-weight: 900; padding: 14px 0; cursor: pointer; font-family: inherit;
+      transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
     }
-    .key:active { transform: scale(.96); }
+    .key:active, .key.pressed { animation: keyPop .18s ease; background: #cfe8dc; }
     .key.action { background: #d7ebe2; color: var(--jade-deep); font-size: 1rem; font-weight: 800; }
     .key.enter { background: var(--jade); color: #fff; grid-column: span 2; font-size: 1.05rem; font-weight: 800; }
 
@@ -298,8 +345,8 @@
     .factor-chip.wrong::after { content: "错"; color: var(--seal); }
 
     .feedback { min-height: 1.5em; text-align: center; font-weight: 800; }
-    .feedback.ok { color: var(--jade); }
-    .feedback.bad { color: var(--seal); }
+    .feedback.ok { color: var(--jade); animation: feedbackPop .3s ease; }
+    .feedback.bad { color: var(--seal); animation: feedbackPop .3s ease, shake .3s ease; }
     .play-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
     .stamp {
       position: absolute; right: 7%; top: 16%; width: 92px; height: 92px; border: 3px solid var(--seal);
@@ -307,6 +354,8 @@
       transform: rotate(-8deg); opacity: 0; pointer-events: none; background: rgba(255,253,247,.75);
     }
     .stamp.show { animation: stamp .42s cubic-bezier(.2,.8,.2,1) both; }
+    .stamp.ok { border-color: var(--jade); color: var(--jade); }
+    .stamp.lucky { border-color: var(--gold); color: #a67c00; box-shadow: 0 0 0 6px rgba(212,160,23,.18); }
     .fx { pointer-events: none; position: fixed; inset: 0; overflow: hidden; z-index: 50; }
     .bit {
       position: absolute; top: -12px; width: 10px; height: 14px; border-radius: 2px;
@@ -318,6 +367,9 @@
       background: linear-gradient(180deg, #fffdf7, #f3efe4); border: 1px solid rgba(19,38,31,.12);
     }
     .result-card.show { display: block; animation: pop .45s ease; }
+    .result-card.show .trophy { animation: trophySpin .55s cubic-bezier(.2,.8,.2,1) both; }
+    .result-card.show .title-name { animation: bounceIn .4s ease .1s both; }
+    .result-card.show .stars { animation: bounceIn .4s ease .18s both; }
     .trophy {
       width: 88px; height: 88px; margin: 0 auto 8px; border-radius: 50%;
       display: grid; place-items: center; font-size: 2.4rem; font-weight: 900;
@@ -351,16 +403,19 @@
       appearance: none; border: 0; border-radius: 14px; min-height: 74px; cursor: pointer;
       background: linear-gradient(145deg, #1f7a5c, #145a44); color: rgba(255,255,255,.35); font-weight: 900;
       font-size: 1.05rem; font-family: inherit; box-shadow: 0 6px 16px rgba(19,38,31,.12);
-      transition: transform .15s ease, background .2s ease, color .2s ease;
+      transition: transform .2s ease, background .25s ease, color .25s ease, box-shadow .2s ease;
       -webkit-tap-highlight-color: rgba(255,255,255,.2);
       touch-action: manipulation; user-select: none;
       position: relative; z-index: 2;
+      transform-style: preserve-3d;
     }
     .mcard:active { transform: scale(.97); }
     .mcard.open, .mcard.done {
       background: #fffdf7; color: var(--ink); border: 2px solid rgba(31,122,92,.35);
     }
-    .mcard.done { background: #d7ebe2; border-color: var(--jade); }
+    .mcard.flip { animation: cardFlip .42s cubic-bezier(.2,.8,.2,1) both; }
+    .mcard.done { background: #d7ebe2; border-color: var(--jade); animation: matchPop .35s ease; }
+    .mcard.done.flip { animation: cardFlip .42s cubic-bezier(.2,.8,.2,1) both, matchPop .35s ease .2s; }
     .mcard.bad { animation: shake .28s ease; border: 2px solid var(--seal); }
 
     .map-shell {
@@ -376,7 +431,10 @@
     .stage {
       display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center;
       padding: 14px 16px; border-radius: 16px; background: #fffdf7; border: 1px solid rgba(19,38,31,.1);
+      animation: stageIn .4s ease both;
     }
+    .stage:nth-child(1){animation-delay:.04s} .stage:nth-child(2){animation-delay:.1s}
+    .stage:nth-child(3){animation-delay:.16s} .stage:nth-child(4){animation-delay:.22s}
     .stage.lock { opacity: .55; }
     .stage h3 { margin: 0 0 4px; font-size: 1.1rem; }
     .stage p { margin: 0; opacity: .7; font-size: .9rem; }
@@ -409,6 +467,13 @@
       .brand { font-size: clamp(3rem, 16vw, 4.6rem); }
       .keypad { max-width: 100%; }
       .match-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
@@ -506,6 +571,7 @@
             <div class="cheer" id="cheer"></div>
             <div class="prompt-label" id="promptLabel">算出结果</div>
             <div class="prompt" id="prompt">—</div>
+            <div class="ok-ring" id="okRing"></div>
           </div>
           <div id="inputArea"></div>
           <div class="feedback" id="feedback"></div>
@@ -895,6 +961,46 @@
         setTimeout(function (el) { el.remove(); }.bind(null, bit), 1600);
       }
     }
+    function animOnce(el, cls, ms) {
+      if (!el) return;
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
+      clearTimeout(el._animTimer);
+      el._animTimer = setTimeout(function () { el.classList.remove(cls); }, ms || 450);
+    }
+    function sparkBurst(count) {
+      var box = $("fx");
+      var host = $("prompt");
+      if (!box || !host) return;
+      var rect = host.getBoundingClientRect();
+      var cx = rect.left + rect.width / 2;
+      var cy = rect.top + rect.height / 2;
+      var icons = ["✨", "⭐", "🌟", "💫"];
+      for (var i = 0; i < (count || 8); i++) {
+        var star = document.createElement("span");
+        star.className = "fx-star";
+        star.textContent = icons[i % icons.length];
+        var ang = (Math.PI * 2 * i) / (count || 8) + Math.random() * 0.4;
+        var dist = 48 + Math.random() * 70;
+        star.style.left = cx + "px";
+        star.style.top = cy + "px";
+        star.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+        star.style.setProperty("--dy", Math.sin(ang) * dist + "px");
+        box.appendChild(star);
+        setTimeout(function (el) { el.remove(); }.bind(null, star), 750);
+      }
+    }
+    function playPromptEnter() {
+      animOnce($("prompt"), "in", 420);
+      animOnce($("cheer"), "pop", 400);
+      animOnce($("inputArea"), "in", 420);
+      if ($("inputArea")) {
+        $("inputArea").style.animation = "none";
+        void $("inputArea").offsetWidth;
+        $("inputArea").style.animation = "promptIn .4s ease both";
+      }
+    }
 
     function randInt(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
     function readTableStyle() {
@@ -1047,8 +1153,9 @@
       $("feedback").textContent = "";
       $("feedback").className = "feedback";
       $("btnNext").hidden = true;
-      $("stamp").classList.remove("show");
+      $("stamp").classList.remove("show", "ok", "lucky");
       $("resultCard").classList.remove("show");
+      if ($("okRing")) $("okRing").classList.remove("show");
       $("cheer").textContent = state.streak >= 3 ? PRAISE[randInt(0, PRAISE.length - 1)] : "加油，下一题！";
 
       var q = makeQuestion();
@@ -1070,6 +1177,7 @@
         input.value = "";
         try { input.focus(); } catch (e) {}
       }
+      playPromptEnter();
       updateStats();
     }
 
@@ -1089,6 +1197,7 @@
       $("keypad").addEventListener("click", function (e) {
         var btn = e.target.closest("[data-k]");
         if (!btn || state.locked) return;
+        animOnce(btn, "pressed", 180);
         var k = btn.getAttribute("data-k");
         if (k === "clear") setAnswer("");
         else if (k === "enter") submitNumber();
@@ -1132,14 +1241,23 @@
         }
         state.score += bonus;
         $("feedback").className = "feedback ok";
-        $("stamp").textContent = lucky ? "幸运" : (state.streak >= 5 ? "连击" : "正确");
-        $("stamp").classList.add("show");
+        var stamp = $("stamp");
+        stamp.textContent = lucky ? "幸运" : (state.streak >= 5 ? "连击" : "正确");
+        stamp.classList.remove("ok", "lucky", "show");
+        void stamp.offsetWidth;
+        stamp.classList.add("show", lucky ? "lucky" : "ok");
         $("cheer").textContent = PRAISE[randInt(0, PRAISE.length - 1)];
+        animOnce($("cheer"), "pop", 400);
+        animOnce($("prompt"), "ok", 480);
+        var ring = $("okRing");
+        if (ring) { ring.classList.remove("show"); void ring.offsetWidth; ring.classList.add("show"); }
+        sparkBurst(lucky ? 12 : 8);
         showScorePop(bonus);
         var fancy = state.streak === 3 || state.streak === 5 || state.streak % 8 === 0 || lucky;
         beep(true, fancy);
         reactBuddy(state.streak >= 5 || lucky ? "hype" : "happy");
         if (fancy) confetti(lucky ? 36 : 24);
+        else confetti(10);
         COMBO.forEach(function (c) {
           if (state.streak === c.n) showComboBanner("连击 ×" + c.n + " · " + c.text);
         });
@@ -1153,6 +1271,7 @@
         state.streak = 0;
         $("feedback").className = "feedback bad";
         $("cheer").textContent = ENCOURAGE[randInt(0, ENCOURAGE.length - 1)];
+        animOnce($("prompt"), "bad", 420);
         beep(false);
         reactBuddy("sad");
       }
@@ -1205,10 +1324,13 @@
       buddyChip.textContent = stage.emoji + " " + stage.name + "陪伴中";
       list.appendChild(buddyChip);
 
+      $("resultCard").classList.remove("show");
+      void $("resultCard").offsetWidth;
       $("resultCard").classList.add("show");
       $("feedback").textContent = fromTimer ? "冲刺结束，领取你的称号！" : "结算完成，看看你的奖杯！";
       $("feedback").className = "feedback ok";
       confetti(award.stars >= 3 ? 56 : 36);
+      sparkBurst(award.stars >= 3 ? 16 : 10);
       reactBuddy(award.stars >= 3 ? "hype" : "happy");
       saveBest(award.title);
       refreshFunUI();
@@ -1392,6 +1514,7 @@
         var cls = "mcard";
         if (c.done) cls += " done";
         else if (c.open) cls += " open";
+        if (c.flip) cls += " flip";
         html += '<button type="button" class="' + cls + '" data-i="' + idx + '">' +
           (c.open || c.done ? c.text : "？") + "</button>";
       });
@@ -1399,6 +1522,7 @@
       $("inputArea").innerHTML = html;
       var grid = $("matchGrid");
       if (grid) grid.addEventListener("click", onMatchClick);
+      m.cards.forEach(function (c) { c.flip = false; });
     }
 
     function onMatchClick(e) {
@@ -1411,6 +1535,7 @@
       var card = m.cards[idx];
       if (!card || card.open || card.done) return;
       card.open = true;
+      card.flip = true;
       m.opened.push(idx);
       renderMatchBoard();
       if (m.opened.length < 2) return;
@@ -1428,6 +1553,7 @@
         if (ok) {
           a.done = true; b.done = true;
           a.open = true; b.open = true;
+          a.flip = true; b.flip = true;
           state.correct += 1;
           state.done += 1;
           var bonus = 12 + Math.min(state.streak, 6) * 2;
@@ -1440,17 +1566,21 @@
           state.score += bonus;
           showScorePop(bonus);
           $("cheer").textContent = PRAISE[randInt(0, PRAISE.length - 1)];
+          animOnce($("cheer"), "pop", 400);
+          sparkBurst(10);
           $("feedback").className = "feedback ok";
           $("feedback").textContent = "配对成功：" + (a.kind === "eq" ? a.text + " = " + b.text : b.text + " = " + a.text);
           beep(true, state.streak % 3 === 0);
           reactBuddy(state.streak >= 5 ? "hype" : "happy");
           if (state.streak % 3 === 0) confetti(18);
+          else confetti(8);
           COMBO.forEach(function (c) {
             if (state.streak === c.n) showComboBanner("连击 ×" + c.n + " · " + c.text);
           });
           noteFunProgress({ correct: true, streak: state.streak });
         } else {
           a.open = false; b.open = false;
+          a.flip = true; b.flip = true;
           state.done += 1;
           state.streak = 0;
           $("cheer").textContent = ENCOURAGE[randInt(0, ENCOURAGE.length - 1)];
