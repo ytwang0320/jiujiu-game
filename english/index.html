@@ -1,0 +1,2791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="上海二年级英语闯关：沪教五四制 2024 常用语、句子、语法，单词练习作为补充。" />
+  <meta name="theme-color" content="#1d4f8b" />
+  <title>二年级英语闯关</title>
+  <style>
+    :root {
+      --ink: #16324f;
+      --paper: #f4f7fb;
+      --paper-deep: #e4ecf5;
+      --sea: #1d4f8b;
+      --sea-deep: #12365f;
+      --sun: #f0a202;
+      --coral: #d64545;
+      --mint: #2a9d8f;
+      --mist: rgba(22, 50, 79, 0.08);
+      --glow: rgba(29, 79, 139, 0.22);
+      --shadow: 0 18px 50px rgba(22, 50, 79, 0.16);
+      --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; color: var(--ink); font-family: var(--font);
+      -webkit-text-size-adjust: 100%; touch-action: manipulation;
+      background:
+        radial-gradient(1000px 620px at 0% -10%, #cfe8ff 0%, transparent 55%),
+        radial-gradient(800px 520px at 100% 0%, #ffe6b8 0%, transparent 48%),
+        linear-gradient(165deg, #f7fbff 0%, #eef6f4 50%, #f7f1e8 100%);
+      overflow-x: hidden;
+    }
+    .app { min-height: 100%; display: grid; place-items: center; padding: 18px 12px 32px; }
+    .screen { width: min(920px, 100%); display: none; }
+    .screen.active { display: block; animation: rise .4s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes pop { 0% { transform: scale(.92); opacity: 0; } 70% { transform: scale(1.04); } 100% { transform: none; opacity: 1; } }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+    @keyframes bounceIn { 0%{transform:scale(.7);opacity:0} 70%{transform:scale(1.08)} 100%{transform:scale(1);opacity:1} }
+    @keyframes cardFlip { 0%{transform:rotateY(80deg) scale(.9)} 100%{transform:none} }
+    @keyframes scoreFly { 0%{opacity:0;transform:translate(-50%,8px)} 25%{opacity:1} 100%{opacity:0;transform:translate(-50%,-48px)} }
+    @keyframes confettiFall { to { transform: translateY(110vh) rotate(640deg); opacity: 0; } }
+    @keyframes stamp { 0%{transform:scale(1.4) rotate(-12deg);opacity:0} 100%{transform:scale(1) rotate(-8deg);opacity:1} }
+
+    .hero {
+      position: relative; border-radius: 28px; overflow: hidden; color: #f7fbff;
+      padding: clamp(22px, 4.5vw, 42px); min-height: min(72vh, 680px);
+      display: grid; align-content: end; gap: 12px;
+      background:
+        linear-gradient(135deg, rgba(18,54,95,.88), rgba(29,79,139,.55) 55%, rgba(42,157,143,.4)),
+        linear-gradient(150deg, #12365f, #1d4f8b 60%, #2a9d8f);
+      box-shadow: var(--shadow);
+    }
+    .mascot {
+      position: absolute; right: 7%; top: 10%; width: 78px; height: 78px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 2.3rem; background: rgba(255,255,255,.16);
+      border: 2px solid rgba(255,255,255,.28); cursor: pointer;
+    }
+    .brand { margin: 0; font-size: clamp(2.6rem, 11vw, 5rem); line-height: .95; font-weight: 900; letter-spacing: .04em; }
+    .hero h2 { margin: 0; font-size: clamp(1.1rem, 3vw, 1.5rem); font-weight: 800; }
+    .hero p { margin: 0; max-width: 32em; opacity: .9; line-height: 1.55; font-size: .95rem; }
+    .best-pill, .daily-tip {
+      display: inline-flex; width: fit-content; max-width: 100%;
+      padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.24); font-size: .88rem;
+    }
+    .track-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .track-btn {
+      appearance: none; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.12);
+      color: #f7fbff; border-radius: 999px; padding: 8px 14px; cursor: pointer; font: inherit; font-weight: 800;
+    }
+    .track-btn.active { background: #fff7e8; color: var(--ink); border-color: #fff7e8; }
+    .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+    .unit-btn {
+      appearance: none; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.12);
+      color: #f7fbff; border-radius: 14px; padding: 10px 10px 8px; text-align: left; cursor: pointer; font: inherit;
+    }
+    .unit-btn.active { background: #fff7e8; color: var(--ink); border-color: #fff7e8; }
+    .unit-btn b { display: block; font-size: .92rem; }
+    .unit-btn span { display: block; opacity: .82; font-size: .75rem; margin-top: 2px; }
+    .mode-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-note { margin: 0; opacity: .88; font-size: .86rem; }
+    .word-box { border-top: 1px solid rgba(255,255,255,.18); padding-top: 8px; }
+    .word-box summary { cursor: pointer; font-weight: 800; color: #fff7e8; list-style: none; }
+    .word-box summary::-webkit-details-marker { display: none; }
+    .word-box[open] summary { margin-bottom: 8px; }
+    .btn {
+      appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 800; font-size: 1rem;
+      border-radius: 14px; padding: 13px 18px;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: #fff7e8; color: var(--ink); }
+    .btn-ghost { background: rgba(255,255,255,.14); color: #f7fbff; border: 1px solid rgba(255,255,255,.28); }
+    .btn-sea { background: var(--sea); color: #fff; }
+    .btn-coral { background: var(--coral); color: #fff; }
+    .btn-muted { background: var(--mist); color: var(--ink); }
+    .btn-gold { background: linear-gradient(135deg, #ffd56a, var(--sun)); color: #3d2a00; }
+    .foot-note { text-align: center; margin-top: 12px; color: rgba(22,50,79,.5); font-size: .84rem; line-height: 1.5; }
+
+    .play-shell {
+      position: relative; background: var(--paper); border-radius: 26px; overflow: hidden;
+      box-shadow: var(--shadow); border: 1px solid rgba(22,50,79,.08);
+    }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center;
+      padding: 14px 16px; color: #f7fbff;
+      background: linear-gradient(90deg, #12365f, #1d4f8b 70%, #2a9d8f);
+    }
+    .mode-name { font-size: 1.2rem; font-weight: 900; }
+    .range-badge { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: rgba(255,255,255,.16); font-size: .78rem; }
+    .stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: .9rem; }
+    .progress { height: 8px; background: rgba(22,50,79,.08); }
+    .progress > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--sea), var(--mint), var(--sun)); transition: width .3s ease; }
+    .play-body { display: grid; gap: 14px; padding: clamp(14px, 3vw, 26px); }
+    .prompt-block { text-align: center; position: relative; padding: 10px 8px 2px; }
+    .prompt-label { color: rgba(22,50,79,.55); margin-bottom: 8px; font-weight: 700; }
+    .cheer { min-height: 1.3em; font-weight: 800; color: var(--mint); }
+    .prompt { font-size: clamp(1.8rem, 7vw, 3rem); font-weight: 900; min-height: 1.3em; }
+    .prompt.talk { font-size: clamp(1.12rem, 4vw, 1.7rem); line-height: 1.4; }
+    .prompt .pic { font-size: clamp(3rem, 14vw, 5rem); display: block; line-height: 1; margin-bottom: 6px; }
+    .scene { color: rgba(22,50,79,.68); font-weight: 800; margin-bottom: 6px; line-height: 1.45; }
+    .built-row, .chunk-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+    .built-row { min-height: 52px; margin: 4px 0 12px; }
+    .chunk {
+      appearance: none; border: 0; border-radius: 12px; padding: 10px 12px;
+      background: var(--paper-deep); font: inherit; font-weight: 800; cursor: pointer;
+    }
+    .chunk.used { opacity: .28; pointer-events: none; }
+    .built-row .chunk { background: #dce9f7; color: var(--sea-deep); }
+    .score-pop {
+      position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+      color: var(--sun); font-weight: 900; font-size: 1.3rem; pointer-events: none; opacity: 0;
+    }
+    .score-pop.show { animation: scoreFly .85s ease forwards; }
+    .speak-btn {
+      margin: 8px auto 0; display: inline-flex; align-items: center; gap: 6px;
+      border: 0; border-radius: 999px; padding: 8px 14px; background: #dce9f7; color: var(--sea-deep);
+      font: inherit; font-weight: 800; cursor: pointer;
+    }
+    .choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .choice {
+      appearance: none; border: 2px solid rgba(22,50,79,.12); background: #fff; border-radius: 16px;
+      min-height: 78px; padding: 12px; font: inherit; font-weight: 900; font-size: 1.05rem; cursor: pointer;
+    }
+    .choice .pic { display: block; font-size: 1.8rem; margin-bottom: 4px; }
+    .choice.ok { background: #d8f3ee; border-color: var(--mint); animation: bounceIn .35s ease; }
+    .choice.bad { background: #f8d7d7; border-color: var(--coral); animation: shake .28s ease; }
+    .spell-wrap { text-align: center; }
+    .spell-slots { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; min-height: 52px; margin: 8px 0 14px; }
+    .slot {
+      width: 38px; height: 46px; border-radius: 10px; background: #fff; border: 2px solid rgba(22,50,79,.16);
+      display: grid; place-items: center; font-weight: 900; font-size: 1.25rem;
+    }
+    .letter-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+    .letter {
+      appearance: none; border: 0; width: 44px; height: 48px; border-radius: 12px;
+      background: var(--paper-deep); font: inherit; font-weight: 900; font-size: 1.2rem; cursor: pointer;
+    }
+    .letter.used { opacity: .25; pointer-events: none; }
+    .match-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .mcard {
+      appearance: none; border: 0; border-radius: 14px; min-height: 78px; cursor: pointer;
+      background: linear-gradient(145deg, #1d4f8b, #12365f); color: rgba(255,255,255,.35); font-weight: 900;
+      font-size: .95rem; font-family: inherit; padding: 8px; line-height: 1.25;
+    }
+    .mcard.open, .mcard.done { background: #fff; color: var(--ink); border: 2px solid rgba(29,79,139,.3); }
+    .mcard.flip { animation: cardFlip .38s ease both; }
+    .mcard.done { background: #d8f3ee; border-color: var(--mint); }
+    .mcard.bad { animation: shake .28s ease; border: 2px solid var(--coral); }
+    .feedback { min-height: 1.5em; text-align: center; font-weight: 800; }
+    .feedback.ok { color: var(--mint); }
+    .feedback.bad { color: var(--coral); }
+    .play-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .stamp {
+      position: absolute; right: 6%; top: 18%; width: 86px; height: 86px; border: 3px solid var(--coral);
+      color: var(--coral); border-radius: 50%; display: grid; place-items: center; font-weight: 900;
+      transform: rotate(-8deg); opacity: 0; pointer-events: none; background: rgba(255,255,255,.8);
+    }
+    .stamp.show { animation: stamp .4s ease both; }
+    .result-card {
+      display: none; text-align: center; padding: 16px 12px; border-radius: 18px;
+      background: #fff; border: 1px solid rgba(22,50,79,.1);
+    }
+    .result-card.show { display: block; animation: pop .4s ease; }
+    .title-name { font-size: 1.45rem; font-weight: 900; margin: 4px 0; }
+    .stars { font-size: 1.6rem; color: var(--sun); letter-spacing: .12em; }
+    .word-learn {
+      margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: #eef5fb; font-weight: 800;
+    }
+    .fx { pointer-events: none; position: fixed; inset: 0; overflow: hidden; z-index: 40; }
+    .bit { position: absolute; top: -12px; width: 10px; height: 14px; border-radius: 2px; animation: confettiFall 1.2s linear forwards; }
+    @media (max-width: 560px) {
+      .match-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .choice { min-height: 70px; font-size: .95rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="fx" id="fx"></div>
+  <div class="app">
+    <section id="screen-home" class="screen active">
+      <div class="hero">
+        <div class="mascot" id="mascot" title="点我听今日句子">🦊</div>
+        <h1 class="brand">English</h1>
+        <h2>上海二年级 · 常用语、句子、语法</h2>
+        <p>先选课内或课外，再选单元。默认本册混合，重复更少；同一句不会换个玩法再出一遍。</p>
+        <div class="best-pill">历史最高分 <strong id="bestScore">0</strong> · 最长连对 <strong id="bestStreak">0</strong> · 已学 <strong id="learnedCount">0</strong> 条</div>
+        <div class="daily-tip" id="dailyTip">今日句子加载中…</div>
+        <div class="track-row" id="trackRow"></div>
+        <div class="unit-grid" id="unitGrid"></div>
+        <p class="skill-note">常用语练该说什么，句子练听懂和连词成句，语法练课本里的用法。</p>
+        <div class="mode-row">
+          <button class="btn btn-gold" data-start="phrase">常用语</button>
+          <button class="btn btn-primary" data-start="sentence">句子</button>
+          <button class="btn btn-primary" data-start="grammar">语法</button>
+          <button class="btn btn-ghost" data-start="skillmix">综合闯关</button>
+        </div>
+        <details class="word-box">
+          <summary>单词练习（听音、看图、翻牌、拼词）</summary>
+          <div class="mode-row">
+            <button class="btn btn-ghost" data-start="listen">听音选词</button>
+            <button class="btn btn-ghost" data-start="pic">看图选词</button>
+            <button class="btn btn-ghost" data-start="match">单词翻牌</button>
+            <button class="btn btn-ghost" data-start="spell">拼单词</button>
+            <button class="btn btn-ghost" data-start="mix">单词混合</button>
+          </div>
+        </details>
+      </div>
+      <p class="foot-note">建议用手机浏览器或微信打开。听音需要打开声音。玩法全部免费，进度只存在本机。</p>
+    </section>
+
+    <section id="screen-play" class="screen">
+      <div class="play-shell">
+        <div class="stamp" id="stamp">正确</div>
+        <div class="topbar">
+          <div>
+            <div class="mode-name" id="modeTitle">听音选词</div>
+            <span class="range-badge" id="unitBadge">Unit 1</span>
+          </div>
+          <div class="stats">
+            <span>得分 <strong id="score">0</strong></span>
+            <span>连对 <strong id="streak">0</strong></span>
+            <span>题数 <strong id="done">0</strong></span>
+          </div>
+        </div>
+        <div class="progress"><i id="progressFill"></i></div>
+        <div class="play-body">
+          <div class="prompt-block">
+            <div class="score-pop" id="scorePop">+10</div>
+            <div class="cheer" id="cheer"></div>
+            <div class="prompt-label" id="promptLabel">听一听，选出单词</div>
+            <div class="prompt" id="prompt">—</div>
+            <button type="button" class="speak-btn" id="btnSpeak" hidden>🔊 再听一遍</button>
+          </div>
+          <div id="inputArea"></div>
+          <div class="feedback" id="feedback"></div>
+          <div class="result-card" id="resultCard">
+            <div class="title-name" id="titleName">英语小达人</div>
+            <div class="stars" id="stars">★★★</div>
+            <div id="resultText"></div>
+          </div>
+          <div class="play-actions">
+            <button class="btn btn-sea" id="btnNext" hidden>下一题</button>
+            <button class="btn btn-muted" id="btnHome">回首页</button>
+            <button class="btn btn-coral" id="btnSkip">跳过</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    var $ = function (id) { return document.getElementById(id); };
+    var TRACKS = [
+      { id: "2a", name: "课内上册", desc: "沪教五四制 2024" },
+      { id: "2b", name: "课内下册", desc: "沪教五四制 2024" },
+      { id: "pu2", name: "课外 PU2", desc: "Power Up 2" }
+    ];
+    var UNITS = [
+      {
+        id: "2a-u1", track: "2a", name: "U1 早上", title: "My morning",
+        words: [
+          w("morning", "早晨", "🌅"), w("get up", "起床", "🛏️"), w("wash my face", "洗脸", "🧼"),
+          w("brush my teeth", "刷牙", "🪥"), w("get dressed", "穿衣服", "👕"), w("have breakfast", "吃早饭", "🥣"),
+          w("wake up", "醒来", "⏰"), w("toothbrush", "牙刷", "🪥"), w("toothpaste", "牙膏", "🧴")
+        ]
+      },
+      {
+        id: "2a-u2", track: "2a", name: "U2 房间", title: "My room",
+        words: [
+          w("room", "房间", "🏠"), w("bed", "床", "🛏️"), w("desk", "书桌", "🪵"),
+          w("box", "盒子", "📦"), w("shelf", "架子", "📚"), w("toy", "玩具", "🧸"),
+          w("book", "书", "📖"), w("pencil", "铅笔", "✏️"), w("pencil case", "铅笔盒", "✏️"),
+          w("ball", "球", "⚽"), w("tidy", "整洁的", "✨"), w("where", "在哪里", "❓"),
+          w("chair", "椅子", "🪑")
+        ]
+      },
+      {
+        id: "2a-u3", track: "2a", name: "U3 路上", title: "On the way",
+        words: [
+          w("car", "小汽车", "🚗"), w("bus", "公共汽车", "🚌"), w("underground", "地铁", "🚇"),
+          w("metro", "地铁", "🚇"), w("bike", "自行车", "🚲"), w("taxi", "出租车", "🚕"),
+          w("train", "火车", "🚆"), w("plane", "飞机", "✈️"), w("on foot", "步行", "🚶"),
+          w("school", "学校", "🏫"), w("vehicle", "交通工具", "🚙")
+        ]
+      },
+      {
+        id: "2a-u4", track: "2a", name: "U4 运动", title: "Playing sports",
+        words: [
+          w("sport", "运动", "🏅"), w("run", "跑", "🏃"), w("jump", "跳", "🤸"),
+          w("football", "足球", "⚽"), w("basketball", "篮球", "🏀"), w("ping-pong", "乒乓球", "🏓"),
+          w("play", "玩/打", "🎮"), w("sports shoes", "运动鞋", "👟")
+        ]
+      },
+      {
+        id: "2a-u5", track: "2a", name: "U5 天空", title: "In the sky",
+        words: [
+          w("sun", "太阳", "☀️"), w("moon", "月亮", "🌙"), w("star", "星星", "⭐"),
+          w("cloud", "云", "☁️"), w("sky", "天空", "🌌"), w("twinkle", "闪烁", "✨"),
+          w("little", "小的", "🔹"), w("high", "高的", "⬆️"), w("behind", "在后面", "🙈"),
+          w("night", "夜晚", "🌃"), w("morning", "早晨", "🌅"), w("afternoon", "下午", "🌤️")
+        ]
+      },
+      {
+        id: "2a-u6", track: "2a", name: "U6 海里", title: "In the sea",
+        words: [
+          w("sea", "海", "🌊"), w("dolphin", "海豚", "🐬"), w("clownfish", "小丑鱼", "🐠"),
+          w("seahorse", "海马", "🐟"), w("swim", "游泳", "🏊"), w("see", "看见", "👀"),
+          w("blue", "蓝色的", "🔵"), w("baby", "宝宝", "👶"), w("play", "玩", "🎮"),
+          w("hide-and-seek", "捉迷藏", "🙈")
+        ]
+      },
+      {
+        id: "2a-u7", track: "2a", name: "U7 季节", title: "Seasons",
+        words: [
+          w("spring", "春天", "🌸"), w("summer", "夏天", "☀️"), w("autumn", "秋天", "🍂"),
+          w("winter", "冬天", "❄️"), w("warm", "温暖的", "🌤️"), w("hot", "热的", "🥵"),
+          w("cool", "凉爽的", "😎"), w("cold", "冷的", "🥶"), w("flower", "花", "🌸"),
+          w("leaf", "叶子", "🍃"), w("snow", "雪", "❄️"), w("fruit", "水果", "🍎"),
+          w("tree", "树", "🌳")
+        ]
+      },
+      {
+        id: "2a-u8", track: "2a", name: "U8 水果", title: "Yummy fruit",
+        words: [
+          w("fruit", "水果", "🍉"), w("apple", "苹果", "🍎"), w("pear", "梨", "🍐"),
+          w("banana", "香蕉", "🍌"), w("grape", "葡萄", "🍇"), w("orange", "橙子", "🍊"),
+          w("kiwi", "猕猴桃", "🥝"), w("yummy", "美味的", "😋"), w("sweet", "甜的", "🍬"),
+          w("plate", "盘子", "🍽️"), w("need", "需要", "🙏"), w("red", "红色的", "🔴"),
+          w("yellow", "黄色的", "🟡"), w("grandma", "奶奶/姥姥", "👵")
+        ]
+      },
+      {
+        id: "2a-u9", track: "2a", name: "U9 感官", title: "The five senses",
+        words: [
+          w("hear", "听", "👂"), w("see", "看见", "👀"), w("smell", "闻", "👃"),
+          w("taste", "尝", "👅"), w("touch", "触摸", "👆"), w("flower", "花", "🌸"),
+          w("tree", "树", "🌳"), w("fruit", "水果", "🍎"), w("grass", "草地", "🌿"),
+          w("lake", "湖", "🏞️"), w("bird", "鸟", "🐦"), w("rain", "雨", "🌧️"),
+          w("soft", "柔软的", "🧸"), w("wonderful", "美妙的", "✨")
+        ]
+      },
+      {
+        id: "2a-u10", track: "2a", name: "U10 这是我", title: "This is me",
+        words: [
+          w("run", "跑", "🏃"), w("jump", "跳", "🤸"), w("draw", "画画", "🎨"),
+          w("read", "阅读", "📖"), w("make", "制作", "🛠️"), w("breakfast", "早饭", "🥣"),
+          w("kung fu", "功夫", "🥋"), w("special", "特别的", "🌟"), w("great", "很棒的", "👍"),
+          w("cool", "酷", "😎"), w("photo", "照片", "📷")
+        ]
+      },
+      {
+        id: "2b-u1", track: "2b", name: "U1 假期", title: "Holidays",
+        words: [
+          w("holiday", "假期", "🏖️"), w("film", "电影", "🎬"), w("grandma", "奶奶", "👵"),
+          w("grandpa", "爷爷", "👴"), w("cow", "奶牛", "🐄"), w("happy", "开心的", "😊")
+        ]
+      },
+      {
+        id: "2b-u2", track: "2b", name: "U2 家务", title: "Housework",
+        words: [
+          w("housework", "家务", "🧹"), w("clean", "打扫", "🧽"), w("wash", "洗", "🧼"),
+          w("cook", "烹饪", "🍳"), w("sweep", "清扫", "🧹"), w("water", "浇水", "💧"),
+          w("room", "房间", "🏠"), w("clothes", "衣服", "👕"), w("rice", "米饭", "🍚"),
+          w("floor", "地板", "🪵"), w("bed", "床", "🛏️"), w("dish", "盘子", "🍽️")
+        ]
+      },
+      {
+        id: "2b-u3", track: "2b", name: "U3 情绪", title: "Feelings",
+        words: [
+          w("happy", "高兴的", "😊"), w("excited", "兴奋的", "🤩"), w("upset", "难过的", "😢"),
+          w("angry", "生气的", "😠")
+        ]
+      },
+      {
+        id: "2b-u4", track: "2b", name: "U4 机器人", title: "I like robots",
+        words: [
+          w("robot", "机器人", "🤖"), w("music", "音乐", "🎵"), w("sing", "唱歌", "🎤"),
+          w("dance", "跳舞", "💃"), w("baby", "宝宝", "👶"), w("talk", "说话", "💬")
+        ]
+      },
+      {
+        id: "2b-u5", track: "2b", name: "U5 朋友", title: "Friends",
+        words: [
+          w("friend", "朋友", "👫"), w("game", "游戏", "🎮"), w("share", "分享", "🤝"),
+          w("play", "玩", "🎯")
+        ]
+      },
+      {
+        id: "2b-u6", track: "2b", name: "U6 妈妈", title: "Mothers",
+        words: [
+          w("mother", "妈妈", "👩"), w("nice", "友善的", "😊"), w("cook", "做饭的人", "👩‍🍳"),
+          w("teacher", "老师", "👩‍🏫"), w("great", "很棒的", "👍"), w("love", "爱", "❤️")
+        ]
+      },
+      {
+        id: "2b-u7", track: "2b", name: "U7 植物", title: "Plants",
+        words: [
+          w("plant", "植物", "🌱"), w("tree", "树", "🌳"), w("leaf", "叶子", "🍃"),
+          w("flower", "花", "🌸"), w("grass", "草", "🌿")
+        ]
+      },
+      {
+        id: "2b-u8", track: "2b", name: "U8 水边", title: "Near the water",
+        words: [
+          w("duck", "鸭子", "🦆"), w("pond", "池塘", "🪷"), w("frog", "青蛙", "🐸"),
+          w("lake", "湖", "🏞️"), w("fish", "鱼", "🐟"), w("river", "河", "🏞️"),
+          w("shark", "鲨鱼", "🦈"), w("sea", "海", "🌊")
+        ]
+      },
+      {
+        id: "2b-u9", track: "2b", name: "U9 洗手", title: "Wash my hands",
+        words: [
+          w("wash", "洗", "🧼"), w("hand", "手", "✋"), w("dirty", "脏的", "🟤"),
+          w("clean", "干净的", "✨"), w("eat", "吃", "🍽️"), w("toilet", "卫生间", "🚽")
+        ]
+      },
+      {
+        id: "2b-u10", track: "2b", name: "U10 晚安", title: "Good night",
+        words: [
+          w("milk", "牛奶", "🥛"), w("sleep", "睡觉", "😴"), w("story", "故事", "📚"),
+          w("night", "夜晚", "🌙"), w("read", "读", "📖"), w("drink", "喝", "🥤")
+        ]
+      },
+      {
+        id: "u0", track: "pu2", name: "PU2 入门", title: "Meet the family",
+        words: [
+          w("farmer", "农民", "👨‍🌾"), w("long hair", "长头发", "💇"), w("short hair", "短头发", "✂️"),
+          w("school", "学校", "🏫"), w("friend", "朋友", "👫"), w("happy", "开心的", "😊"),
+          w("family", "家庭", "👪"), w("cat", "猫", "🐱")
+        ]
+      },
+      {
+        id: "u1", track: "pu2", name: "U1 农场", title: "A day on the farm",
+        words: [
+          w("lake", "湖", "🏞️"), w("forest", "森林", "🌲"), w("mountain", "山", "⛰️"),
+          w("river", "河", "🏞️"), w("field", "田野", "🌾"), w("grass", "草", "🌿"),
+          w("tractor", "拖拉机", "🚜"), w("rock", "岩石", "🪨"), w("wake up", "醒来", "⏰"),
+          w("get up", "起床", "🛏️"), w("have a shower", "淋浴", "🚿"), w("get dressed", "穿衣服", "👕"),
+          w("have breakfast", "吃早饭", "🥣")
+        ]
+      },
+      {
+        id: "u2", track: "pu2", name: "U2 一周", title: "My week",
+        words: [
+          w("Monday", "星期一", "1️⃣"), w("Tuesday", "星期二", "2️⃣"), w("Wednesday", "星期三", "3️⃣"),
+          w("Thursday", "星期四", "4️⃣"), w("Friday", "星期五", "5️⃣"), w("Saturday", "星期六", "6️⃣"),
+          w("Sunday", "星期日", "7️⃣"), w("basketball", "篮球", "🏀"), w("badminton", "羽毛球", "🏸"),
+          w("swimming", "游泳", "🏊"), w("music", "音乐", "🎵"), w("shopping", "购物", "🛒"),
+          w("always", "总是", "💯"), w("sometimes", "有时", "🔀"), w("never", "从不", "🚫")
+        ]
+      },
+      {
+        id: "u3", track: "pu2", name: "U3 派对", title: "Party time!",
+        words: [
+          w("doctor", "医生", "🩺"), w("nurse", "护士", "👩‍⚕️"), w("teacher", "老师", "👩‍🏫"),
+          w("cook", "厨师", "👨‍🍳"), w("dentist", "牙医", "🦷"), w("firefighter", "消防员", "🚒"),
+          w("clown", "小丑", "🤡"), w("pirate", "海盗", "🏴‍☠️"), w("curly", "卷曲的", "🌀"),
+          w("straight", "直的", "📏"), w("blonde", "金色的", "👱"), w("beard", "胡子", "🧔")
+        ]
+      },
+      {
+        id: "u4", track: "pu2", name: "U4 家庭", title: "The family at home",
+        words: [
+          w("cousin", "堂/表亲", "🧒"), w("uncle", "叔叔", "👨"), w("aunt", "阿姨", "👩"),
+          w("parents", "父母", "👫"), w("grandparents", "祖父母", "👴"), w("son", "儿子", "👦"),
+          w("daughter", "女儿", "👧"), w("kitchen", "厨房", "🍳"), w("bathroom", "浴室", "🛁"),
+          w("balcony", "阳台", "🏡"), w("stairs", "楼梯", "🪜"), w("lift", "电梯", "🛗"),
+          w("upstairs", "楼上", "⬆️"), w("downstairs", "楼下", "⬇️")
+        ]
+      },
+      {
+        id: "u5", track: "pu2", name: "U5 动物", title: "Animal world",
+        words: [
+          w("lion", "狮子", "🦁"), w("panda", "熊猫", "🐼"), w("parrot", "鹦鹉", "🦜"),
+          w("penguin", "企鹅", "🐧"), w("dolphin", "海豚", "🐬"), w("kangaroo", "袋鼠", "🦘"),
+          w("rabbit", "兔子", "🐰"), w("whale", "鲸鱼", "🐋"), w("bear", "熊", "🐻"),
+          w("bat", "蝙蝠", "🦇"), w("climb", "爬", "🧗"), w("jump", "跳", "🤸"),
+          w("fly", "飞", "🪽"), w("swim", "游泳", "🏊"), w("hide", "躲藏", "🙈")
+        ]
+      },
+      {
+        id: "u6", track: "pu2", name: "U6 天气", title: "Our weather",
+        words: [
+          w("sunny", "晴朗的", "☀️"), w("rainy", "下雨的", "🌧️"), w("cloudy", "多云的", "☁️"),
+          w("windy", "有风的", "💨"), w("snowing", "下雪", "❄️"), w("hot", "热的", "🥵"),
+          w("cold", "冷的", "🥶"), w("rainbow", "彩虹", "🌈"), w("T-shirt", "T恤", "👕"),
+          w("shorts", "短裤", "🩳"), w("sweater", "毛衣", "🧥"), w("scarf", "围巾", "🧣"),
+          w("coat", "外套", "🧥"), w("boots", "靴子", "👢")
+        ]
+      },
+      {
+        id: "u7", track: "pu2", name: "U7 做饭", title: "Let's cook!",
+        words: [
+          w("soup", "汤", "🍲"), w("pasta", "意面", "🍝"), w("salad", "沙拉", "🥗"),
+          w("sandwich", "三明治", "🥪"), w("cheese", "奶酪", "🧀"), w("vegetables", "蔬菜", "🥦"),
+          w("plate", "盘子", "🍽️"), w("bowl", "碗", "🥣"), w("cup", "杯子", "☕"),
+          w("glass", "玻璃杯", "🥛"), w("spoon", "勺子", "🥄"), w("fork", "叉子", "🍴"),
+          w("knife", "刀", "🔪"), w("wash", "洗", "🧼"), w("cut", "切", "🔪")
+        ]
+      },
+      {
+        id: "u8", track: "pu2", name: "U8 城镇", title: "Around town",
+        words: [
+          w("library", "图书馆", "📚"), w("cinema", "电影院", "🎬"), w("hospital", "医院", "🏥"),
+          w("supermarket", "超市", "🛒"), w("market", "市场", "🥕"), w("cafe", "咖啡馆", "☕"),
+          w("square", "广场", "🏛️"), w("station", "车站", "🚉"), w("ticket", "票", "🎫"),
+          w("map", "地图", "🗺️"), w("funfair", "游乐场", "🎡"), w("swimming pool", "游泳池", "🏊")
+        ]
+      },
+      {
+        id: "u9", track: "pu2", name: "U9 变化", title: "A big change",
+        words: [
+          w("exciting", "令人兴奋的", "🤩"), w("boring", "无聊的", "😴"), w("difficult", "困难的", "🧗"),
+          w("easy", "容易的", "😌"), w("hungry", "饿的", "😋"), w("thirsty", "渴的", "🥤"),
+          w("tired", "累的", "😫"), w("surprised", "惊讶的", "😲"), w("afraid", "害怕的", "😨"),
+          w("dangerous", "危险的", "⚠️"), w("beautiful", "美丽的", "✨"), w("holiday", "假期", "🏖️"),
+          w("beach", "海滩", "🏝️"), w("camping", "露营", "🏕️")
+        ]
+      }
+    ];
+    function P(scene, prompt, answer, wrong, speak) {
+      return { scene: scene, prompt: prompt, answer: answer, wrong: wrong, speak: speak || prompt };
+    }
+    function S(zh, en, type, extra) {
+      var item = extra || {};
+      item.zh = zh;
+      item.en = en;
+      item.type = type || "build";
+      item.tokens = item.tokens || en.trim().split(/\s+/);
+      return item;
+    }
+    function G(q, answer, wrong, tip, speak) {
+      return { q: q, answer: answer, wrong: wrong, tip: tip, speak: speak || answer };
+    }
+    var SKILLS = {
+      phrase: {
+        "2a-u1": [
+          P("早上见到妈妈", "该说哪一句？", "Good morning, Mum.", ["Good night, Mum.", "Goodbye, Mum.", "Thank you, Mum."], "Good morning, Mum."),
+          P("起床歌里，该怎么催自己起来？", "选常用语", "Get up!", ["Sit down!", "Go to bed!", "Close the door!"], "Get up!"),
+          P("妈妈说该穿衣服了", "Hurry up and ...", "get dressed.", ["go to bed.", "wash the car.", "play football."], "Hurry up and get dressed."),
+          P("准备好去上学了", "该说哪一句？", "I'm ready for school.", ["I'm tired for school.", "I'm late for home.", "I'm hungry for school."], "I'm ready for school."),
+          P("爸爸在门口等你", "该说哪一句？", "I'm coming. Let's go!", ["I'm sleeping. Let's stay!", "I'm eating. Let's cook!", "I'm drawing. Let's swim!"], "I'm coming. Let's go!"),
+          P("早上互相问好", "Good morning, Shenshen.", "Good morning!", ["Good night!", "See you tomorrow!", "What's your name?"], "Good morning!")
+        ],
+        "2a-u2": [
+          P("房间很乱", "该说哪一句？", "What a mess!", ["What a yummy fruit!", "What a sunny day!", "What a nice film!"], "What a mess!"),
+          P("找不到球", "Where's my ball?", "It's under the bed.", ["It's a football.", "I like balls.", "Let's play football."], "It's under the bed."),
+          P("妈妈让你把玩具放进盒子", "Put the toys ...", "in the box.", ["on the sky.", "under the sun.", "in the sea."], "Put the toys in the box."),
+          P("书要放回架子", "Put the books ...", "on the shelf.", ["in the breakfast.", "under the morning.", "on the teeth."], "Put the books on the shelf."),
+          P("一起收拾房间", "该说哪一句？", "Let's tidy the room together.", ["Let's eat the room together.", "Let's wash the sky together.", "Let's sleep the room together."], "Let's tidy the room together."),
+          P("对方答应帮忙", "All right.", "OK. I'll help.", ["No, thank you. I'm a ball.", "Good night, shelf.", "I'm a pencil case."], "OK. I'll help.")
+        ],
+        "2a-u3": [
+          P("问同学怎么去学校", "How do you go to school?", "I go to school by bus.", ["I like school.", "The bus is red.", "Let's play sports."], "I go to school by bus."),
+          P("家离学校很近", "How do you go to school?", "I go to school on foot.", ["I go to school by foot.", "I go to school in foot.", "I go to school at foot."], "I go to school on foot."),
+          P("在伦敦坐地铁", "People take the ...", "underground.", ["breakfast.", "season.", "toothbrush."], "People take the underground."),
+          P("在杭州坐地铁", "We take the ...", "metro.", ["snow.", "plate.", "kung fu."], "We take the metro."),
+          P("问去公园怎么走", "How do you go to the park?", "By bike.", ["In bike.", "On a bike by.", "At bike."], "How do you go to the park?"),
+          P("看到很多车", "Look at the ...", "vehicles on the road.", ["seasons on the plate.", "flowers in the teeth.", "milk in the sky."], "Look at the vehicles on the road.")
+        ],
+        "2a-u4": [
+          P("想和朋友踢球", "该说哪一句？", "Let's play football!", ["Let's play the football!", "Let's play a football!", "Let's play to football!"], "Let's play football!"),
+          P("运动前老师提醒", "You should ...", "do warm-ups.", ["eat the ball.", "wash the sky.", "sleep in class."], "You should do warm-ups."),
+          P("想试一下", "Can I have a go?", "Yes, of course.", ["No, I'm a shoe.", "It's winter.", "Good night."], "Yes, of course."),
+          P("提醒穿运动鞋", "We should ...", "wear sports shoes.", ["wear the football.", "eat sports shoes.", "play the shoes."], "We should wear sports shoes."),
+          P("一起做运动", "该说哪一句？", "Let's play sports!", ["Let's play the sports!", "Let's sports play!", "Let's playing sports the!"], "Let's play sports!"),
+          P("邀请打乒乓球", "Let's play ...", "ping-pong.", ["the ping-pong.", "a ping-pong.", "to ping-pong."], "Let's play ping-pong.")
+        ],
+        "2a-u5": [
+          P("找太阳", "Where's Mr Sun?", "He's behind the cloud.", ["He's in the apple.", "He's under the fruit.", "He's on the plate."], "He's behind the cloud."),
+          P("晚上看星星", "The stars are ...", "in the sky.", ["in the teeth.", "on the breakfast.", "under the pencil."], "The stars are in the sky."),
+          P("下午见面", "该说哪一句？", "Good afternoon!", ["Good night, it's morning!", "Good morning at 4 p.m.!", "Hurry up, moon!"], "Good afternoon!"),
+          P("晚上道别", "该说哪一句？", "Good night!", ["Good morning at night!", "Let's get dressed!", "I'm ready for breakfast!"], "Good night!"),
+          P("太阳出来了", "The sun ...", "comes up.", ["eats fruit.", "plays ping-pong.", "goes to school by bus."], "The sun comes up."),
+          P("天黑了", "The sun ...", "goes down.", ["washes my face.", "takes the metro.", "makes breakfast."], "The sun goes down.")
+        ],
+        "2a-u6": [
+          P("问海里看到什么", "What do you see?", "I see a seahorse.", ["I hear a seahorse.", "I eat a seahorse.", "I am a seahorse."], "I see a seahorse."),
+          P("喜欢游泳", "I like ...", "swimming.", ["swim.", "to swimming.", "swims the."], "I like swimming."),
+          P("邀请一起玩", "该说哪一句？", "Let's play together.", ["Let's play the together.", "Let's together play the.", "Let's playing together."], "Let's play together."),
+          P("喜欢捉迷藏", "I like ...", "playing hide-and-seek.", ["play hide-and-seek.", "to playing hide-and-seek.", "played hide-and-seek now."], "I like playing hide-and-seek."),
+          P("和小丑鱼打招呼", "Hello, Clownfish.", "Hello!", ["Good night, bus.", "I'm a fruit plate.", "Where's my pencil?"], "Hello!"),
+          P("看完海里的动物要离开", "该说哪一句？", "Goodbye!", ["Good morning, it's night.", "Hurry up and swim the sky.", "Put the dolphin on the shelf."], "Goodbye!")
+        ],
+        "2a-u7": [
+          P("喜欢春天", "Which season do you like?", "I like spring.", ["I like the apple bus.", "I am spring.", "Spring likes me the."], "I like spring."),
+          P("春天看花", "I love to ... in spring.", "see pretty flowers", ["eat the snow", "play with ice", "wear a heavy coat"], "I love to see pretty flowers in spring."),
+          P("夏天很热", "It's ... in summer.", "hot", ["snowy and cold", "a football", "a pencil case"], "It's hot in summer."),
+          P("秋天吃水果", "I love to ... in autumn.", "eat tasty fruit", ["make a snowman", "wash my teeth", "take the underground"], "I love to eat tasty fruit in autumn."),
+          P("冬天玩雪", "I love to ... in winter.", "play with the white snow", ["see flowers grow only", "go swimming in a T-shirt", "pick apples in spring"], "I love to play with the white snow in winter."),
+          P("秋天天气", "It's ... in autumn.", "cool", ["hot like summer only", "a bus", "a dolphin"], "It's cool in autumn.")
+        ],
+        "2a-u8": [
+          P("奶奶做水果盘", "What do you need?", "I need the apple.", ["I am the apple.", "The apple is a bus.", "Let's play football."], "I need the apple."),
+          P("还要别的吗", "What else?", "I need the banana, please.", ["Good night, kiwi.", "I'm ready for snow.", "Put the grape under the sun."], "I need the banana, please."),
+          P("递水果", "Here you are.", "Thank you, Grandma.", ["Where's the metro?", "Let's do warm-ups.", "I'm a seahorse."], "Thank you, Grandma."),
+          P("水果很好吃", "该说哪一句？", "Yummy!", ["It's a bus!", "Hurry up and snow!", "Good night, plate!"], "Yummy!"),
+          P("问还需要什么", "What do you need for the fruit plate?", "I need the grape and the kiwi.", ["I need the underground.", "I need my toothbrush.", "I need the sports shoes."], "I need the grape and the kiwi."),
+          P("水果是甜的", "The orange is ...", "sweet.", ["a season.", "behind the cloud.", "on foot."], "The orange is sweet.")
+        ],
+        "2a-u9": [
+          P("问听到什么", "What do you hear?", "I hear the birds.", ["I see with my ears.", "I am a bird.", "Let's play football."], "I hear the birds."),
+          P("问闻到什么", "What do you smell?", "I smell the flowers.", ["I taste with my nose first.", "I am a flower.", "Good night, rain."], "I smell the flowers."),
+          P("触摸草地", "I touch the grass. It's ...", "soft and green.", ["a metro.", "a toothbrush.", "a season bus."], "I touch the grass. It's soft and green."),
+          P("世界真美", "该说哪一句？", "What a wonderful world!", ["What a mess of buses!", "What a dirty football!", "What a late metro!"], "What a wonderful world!"),
+          P("下雨天", "I like ...", "rainy days.", ["rainy day the.", "a rainy days.", "rainy the days."], "I like rainy days."),
+          P("尝水果", "I ... the fruit.", "taste", ["hear with my tongue only as see", "drive", "tidy the sky"], "I taste the fruit.")
+        ],
+        "2a-u10": [
+          P("介绍自己", "Look at me.", "This is me.", ["This is a bus.", "This is winter.", "This is a plate."], "This is me."),
+          P("我会跑", "I can ...", "run.", ["running.", "to run.", "runs can."], "I can run."),
+          P("我喜欢画画", "I love ...", "drawing pictures.", ["draw pictures.", "to drawing pictures.", "drew picture love."], "I love drawing pictures."),
+          P("给家人做早饭", "I can ...", "make breakfast for my family.", ["making breakfast for bus.", "breakfast make I.", "play the breakfast."], "I can make breakfast for my family."),
+          P("看我练功夫", "Look at me. I can ...", "do kung fu!", ["doing kung fu!", "to do the kung fu plays!", "kung fu am I!"], "Look at me. I can do kung fu!"),
+          P("别人夸你", "You're a great girl!", "Thank you!", ["I'm a bus.", "Good night, photo.", "Where's the kiwi?"], "Thank you!")
+        ],
+        "2b-u1": [
+          P("问假期常做什么", "What do you often do in the holidays?", "I often see a film.", ["I am a film.", "The film is a cow.", "Let's wash the film."], "I often see a film."),
+          P("去爷爷奶奶家", "I often ...", "visit my grandma and grandpa.", ["visit the underground.", "visit a toothbrush.", "visit warm-ups."], "I often visit my grandma and grandpa."),
+          P("玩得开心", "该说哪一句？", "I have a good time.", ["I have a football bus.", "I have a dirty hand.", "I have a snow bus."], "I have a good time."),
+          P("农场喂牛", "I feed the ...", "cows.", ["films.", "robots.", "plates."], "I feed the cows.")
+        ],
+        "2b-u2": [
+          P("你会打扫房间吗", "Can you clean the room?", "Yes, I can.", ["Yes, I am.", "No, I like snow.", "It's a bus."], "Yes, I can."),
+          P("一起帮忙", "该说哪一句？", "Let's help Mum.", ["Let's help the bus.", "Let's help snow.", "Let's help a film."], "Let's help Mum."),
+          P("铺床", "Let's ...", "make the bed.", ["make the sky.", "make the metro.", "make the season."], "Let's make the bed."),
+          P("你会煮饭吗", "Can you cook rice?", "No, I can't.", ["No, I isn't.", "No, I don't can rice.", "Yes, rice can I."], "No, I can't.")
+        ],
+        "2b-u3": [
+          P("问心情", "How do you feel?", "I'm happy.", ["I'm a bus.", "I'm a fruit plate.", "I'm underground."], "I'm happy."),
+          P("赢了", "We're the winners!", "I'm excited.", ["I'm a cow.", "I'm housework.", "I'm a leaf."], "I'm excited."),
+          P("猜心情", "Are you angry?", "No, I'm upset.", ["No, I'm a robot.", "Yes, I'm a film.", "No, I'm milk."], "No, I'm upset."),
+          P("开心就拍手", "If you're happy, ...", "clap your hands!", ["feed the cows!", "take the metro!", "wash the plate!"], "If you're happy, clap your hands!")
+        ],
+        "2b-u4": [
+          P("机器人会什么", "My robot can ...", "play music.", ["play the music robot.", "music play the.", "playing a music."], "My robot can play music."),
+          P("又唱又跳", "It can ...", "sing and dance.", ["sing the dance.", "singing and dance.", "dance a sing."], "It can sing and dance."),
+          P("和宝宝说话", "It can ...", "talk with the baby.", ["talk the baby with.", "talking with baby the.", "talk to snow bus."], "It can talk with the baby."),
+          P("你喜欢机器人吗", "Do you like robots?", "Yes, I do.", ["Yes, I am robot.", "No, I'm a film.", "Yes, robot like I."], "Yes, I do.")
+        ],
+        "2b-u5": [
+          P("邀请玩游戏", "Let's ...", "play a game.", ["play the game a.", "game play let's.", "playing a the game."], "Let's play a game."),
+          P("分享玩具", "Please ...", "share.", ["angry.", "dirty.", "snow."], "Please share."),
+          P("鼓励试一试", "Have a go!", "OK. I'll try.", ["I'm a film.", "Good night, robot.", "Let's cook rice in the sky."], "OK. I'll try."),
+          P("朋友一起玩", "I play with my ...", "friends.", ["buses only.", "plates of snow.", "dirty films."], "I play with my friends.")
+        ],
+        "2b-u6": [
+          P("妈妈很友善", "Mum is ...", "nice.", ["a cow.", "a metro.", "a snowman bus."], "Mum is nice."),
+          P("谢谢妈妈", "Mum, you are great!", "Thank you, Mum. I love you.", ["Good night, robot.", "Let's feed the film.", "I'm a dirty plate."], "Thank you, Mum. I love you."),
+          P("妈妈是老师", "My mum is a ...", "teacher.", ["season.", "seahorse.", "toothbrush."], "My mum is a teacher."),
+          P("妈妈会做饭", "Mum can ...", "cook.", ["cooking the.", "to cooking.", "cooks can I."], "Mum can cook.")
+        ],
+        "2b-u7": [
+          P("这是什么", "What's this?", "It's a tree.", ["It's a bus.", "It's a film.", "It's a robot."], "It's a tree."),
+          P("叶子", "Look at the ...", "leaf.", ["metro.", "milk.", "film."], "Look at the leaf."),
+          P("草地上", "The grass is ...", "green.", ["a robot.", "a holiday.", "a plate of anger."], "The grass is green."),
+          P("花开了", "I see a ...", "flower.", ["underground.", "housework.", "toilet only."], "I see a flower.")
+        ],
+        "2b-u8": [
+          P("池塘边", "I see a duck on the ...", "pond.", ["film.", "robot.", "kung fu."], "I see a duck on the pond."),
+          P("青蛙", "The frog is near the ...", "water.", ["sky bus.", "fruit plate only.", "toothbrush."], "The frog is near the water."),
+          P("河里有鱼", "There are fish in the ...", "river.", ["pencil case.", "warm-up.", "holiday film."], "There are fish in the river."),
+          P("海里有鲨鱼", "A shark lives in the ...", "sea.", ["shelf.", "breakfast.", "sports shoes."], "A shark lives in the sea.")
+        ],
+        "2b-u9": [
+          P("饭前", "Wash your hands ...", "before eating.", ["after the sky.", "in the metro only.", "under the snow bus."], "Wash your hands before eating."),
+          P("便后", "Wash your hands ...", "after using the toilet.", ["before the season.", "on the fruit plate.", "in the underground song."], "Wash your hands after using the toilet."),
+          P("手脏了", "My hands are ...", "dirty.", ["a film.", "a robot.", "a holiday."], "My hands are dirty."),
+          P("洗干净了", "Now they are ...", "clean.", ["angry films.", "cows only.", "metros."], "Now they are clean.")
+        ],
+        "2b-u10": [
+          P("睡前喝牛奶", "Drink some ...", "milk.", ["robots.", "films.", "housework."], "Drink some milk."),
+          P("读故事", "Let's ...", "read a story.", ["read a bus.", "read a dirty hand.", "read a metro."], "Let's read a story."),
+          P("道晚安", "该说哪一句？", "Good night!", ["Good morning at bedtime!", "Hurry up and feed cows!", "I'm a shark!"], "Good night!"),
+          P("该睡觉了", "It's time to ...", "sleep.", ["play football in bed.", "take the metro now.", "tidy the fruit plate."], "It's time to sleep.")
+        ],
+        "u0": [
+          P("自我介绍", "What's your name?", "I'm Amy.", ["I'm a farm.", "I'm Monday.", "I'm a tractor."], "I'm Amy."),
+          P("问家庭", "Who's this?", "This is my mum.", ["This is a river.", "This is Monday.", "This is a soup."], "This is my mum."),
+          P("交朋友", "This is my friend.", "Nice to meet you.", ["Wash the tractor.", "It's snowing soup.", "Take the ticket farm."], "Nice to meet you."),
+          P("问开不开心", "Are you happy?", "Yes, I am.", ["Yes, I farm.", "No, I'm Monday.", "Yes, I soup."], "Yes, I am.")
+        ],
+        "u1": [
+          P("农场在哪", "Where do you live?", "I live on a farm.", ["I live in a Monday.", "I live on a ticket.", "I live in soup."], "I live on a farm."),
+          P("早上起床", "I get up and then ...", "have breakfast.", ["take a ticket.", "buy a map.", "see a funfair only."], "I get up and then have breakfast."),
+          P("看到山", "Look! A ...", "mountain.", ["Monday.", "ticket.", "fork only."], "Look! A mountain."),
+          P("田野", "The cows are in the ...", "field.", ["cinema.", "hospital.", "map."], "The cows are in the field.")
+        ],
+        "u2": [
+          P("今天星期几", "What day is it today?", "It's Monday.", ["It's a farm.", "It's a soup.", "It's a ticket."], "It's Monday."),
+          P("周一打球", "I always play ... on Monday.", "basketball", ["soup", "tickets", "hospitals"], "I always play basketball on Monday."),
+          P("有时游泳", "I sometimes go ...", "swimming.", ["Monday.", "a farm.", "a ticket."], "I sometimes go swimming."),
+          P("从不购物", "I never go ...", "shopping.", ["Monday shopping the.", "a shopping Monday.", "shoppings never I."], "I never go shopping.")
+        ],
+        "u3": [
+          P("派对装扮", "I'm a ...", "doctor.", ["Monday.", "tractor.", "ticket."], "I'm a doctor."),
+          P("问职业", "What do you want to be?", "I want to be a firefighter.", ["I want to be Monday.", "I want to be a farm.", "I want to be soup."], "I want to be a firefighter."),
+          P("头发", "She has ... hair.", "curly", ["Monday", "soup", "ticket"], "She has curly hair."),
+          P("护士", "The nurse is in the ...", "hospital.", ["farm field only.", "Monday.", "pasta."], "The nurse is in the hospital.")
+        ],
+        "u4": [
+          P("介绍亲戚", "This is my ...", "uncle.", ["Monday.", "tractor.", "ticket."], "This is my uncle."),
+          P("厨房", "Mum is in the ...", "kitchen.", ["Monday.", "farm only.", "ticket."], "Mum is in the kitchen."),
+          P("楼上", "The bedroom is ...", "upstairs.", ["a soup.", "a Monday.", "a tractor."], "The bedroom is upstairs."),
+          P("电梯", "Let's take the ...", "lift.", ["Monday.", "cow.", "fork."], "Let's take the lift.")
+        ],
+        "u5": [
+          P("动物会什么", "A bird can ...", "fly.", ["Monday.", "a ticket.", "soup."], "A bird can fly."),
+          P("袋鼠", "A kangaroo can ...", "jump.", ["read a ticket.", "cook pasta.", "buy a map."], "A kangaroo can jump."),
+          P("海豚", "A dolphin can ...", "swim.", ["drive a tractor.", "take the lift.", "buy a ticket."], "A dolphin can swim."),
+          P("躲起来", "The rabbit can ...", "hide.", ["be Monday.", "be a soup.", "be a hospital."], "The rabbit can hide.")
+        ],
+        "u6": [
+          P("问天气", "What's the weather like?", "It's sunny.", ["It's a farm.", "It's Monday soup.", "It's a ticket."], "It's sunny."),
+          P("下雨了", "It's rainy.", "Wear a coat.", ["Wear shorts.", "Go to the farm.", "Buy a ticket."], "It's rainy. Wear a coat."),
+          P("冷天穿衣", "It's cold. Wear a ...", "coat.", ["T-shirt only in snow.", "Monday.", "ticket."], "It's cold. Wear a coat."),
+          P("热天", "It's hot. Wear ...", "shorts.", ["a heavy coat.", "boots in the sun only.", "a scarf in summer heat."], "It's hot. Wear shorts.")
+        ],
+        "u7": [
+          P("一起做饭", "Let's ...", "cook!", ["Monday!", "farm!", "ticket!"], "Let's cook!"),
+          P("要汤", "Can I have some soup?", "Here you are.", ["I'm a tractor.", "It's Monday.", "Take the lift."], "Here you are."),
+          P("洗手再切", "First ... your hands.", "wash", ["buy", "map", "ticket"], "First wash your hands."),
+          P("用勺子", "Eat the soup with a ...", "spoon.", ["ticket.", "map.", "Monday."], "Eat the soup with a spoon.")
+        ],
+        "u8": [
+          P("问路", "Where's the library?", "Look at the map.", ["It's a soup.", "It's Monday.", "It's a tractor."], "Where's the library?"),
+          P("买票", "I need a ...", "ticket.", ["farm.", "cow.", "Monday."], "I need a ticket."),
+          P("去超市", "Let's go to the ...", "supermarket.", ["Monday.", "tractor.", "lion."], "Let's go to the supermarket."),
+          P("看电影", "We can see a film at the ...", "cinema.", ["farm.", "kitchen farm.", "pasta."], "We can see a film at the cinema.")
+        ],
+        "u9": [
+          P("饿了", "I'm ...", "hungry.", ["a ticket.", "Monday.", "a map."], "I'm hungry."),
+          P("玩累了", "I'm tired.", "Let's rest.", ["Let's cook Monday.", "Buy a ticket farm.", "Take a lion."], "I'm tired. Let's rest."),
+          P("假期去海滩", "Let's go to the ...", "beach.", ["hospital only.", "Monday.", "fork."], "Let's go to the beach."),
+          P("有趣吗", "The holiday is ...", "exciting.", ["a tractor.", "a spoon.", "a Monday."], "The holiday is exciting.")
+        ]
+      },
+      sentence: {
+        "2a-u1": [
+          S("早上好，深深。", "Good morning, Shenshen."),
+          S("我刷牙，然后洗脸。", "I brush my teeth, and then wash my face."),
+          S("快点穿好衣服。", "Hurry up and get dressed."),
+          S("我准备好上学了。", "I'm ready for school."),
+          S("我来了。我们走吧！", "I'm coming. Let's go!"),
+          S("我每天早上洗脸。", "I wash my face every morning.", "listen")
+        ],
+        "2a-u2": [
+          S("我的球在哪里？", "Where's my ball?"),
+          S("真乱啊！", "What a mess!"),
+          S("把玩具放进盒子里。", "Put the toys in the box."),
+          S("把书放在架子上。", "Put the books on the shelf."),
+          S("把球放在床底下。", "Put the ball under the bed."),
+          S("我们一起整理房间吧。", "Let's tidy the room together.", "listen")
+        ],
+        "2a-u3": [
+          S("你怎样去学校？", "How do you go to school?"),
+          S("我坐公交车去学校。", "I go to school by bus."),
+          S("我步行去学校。", "I go to school on foot."),
+          S("我们坐地铁去公园。", "We go to the park by metro."),
+          S("她坐汽车去动物园。", "She goes to the zoo by car.", "listen"),
+          S("路上有很多交通工具。", "There are many vehicles on the road.", "listen")
+        ],
+        "2a-u4": [
+          S("我们踢足球吧！", "Let's play football!"),
+          S("我可以试一下吗？", "Can I have a go?"),
+          S("当然可以。", "Yes, of course."),
+          S("你应该做热身。", "You should do warm-ups."),
+          S("我们应该穿运动鞋。", "We should wear sports shoes.", "listen"),
+          S("我们打乒乓球吧！", "Let's play ping-pong!", "listen")
+        ],
+        "2a-u5": [
+          S("太阳先生在哪里？", "Where's Mr Sun?"),
+          S("太阳在云后面。", "The sun is behind the cloud."),
+          S("星星在天空中。", "The stars are in the sky."),
+          S("太阳升起来了。", "The sun comes up."),
+          S("月亮出来了。", "The moon comes out.", "listen"),
+          S("晚安！", "Good night!", "listen")
+        ],
+        "2a-u6": [
+          S("你在蓝色的海里看到什么？", "What do you see in the blue sea?"),
+          S("我看到一只海马。", "I see a seahorse."),
+          S("我喜欢游泳。", "I like swimming."),
+          S("我们一起玩吧。", "Let's play together."),
+          S("我喜欢玩捉迷藏。", "I like playing hide-and-seek.", "listen"),
+          S("再见，爸爸。", "Goodbye, Papa.", "listen")
+        ],
+        "2a-u7": [
+          S("我喜欢春天。", "I like spring."),
+          S("春天是温暖的。", "It's warm in spring."),
+          S("我爱在春天看漂亮的花。", "I love to see pretty flowers in spring."),
+          S("夏天很热。", "It's hot in summer."),
+          S("我爱在秋天吃美味的水果。", "I love to eat tasty fruit in autumn.", "listen"),
+          S("我爱在冬天玩白色的雪。", "I love to play with the white snow in winter.", "listen")
+        ],
+        "2a-u8": [
+          S("你需要什么？", "What do you need?"),
+          S("我需要苹果。", "I need the apple.", "pic", { pic: "🍎" }),
+          S("还要别的吗？", "What else?"),
+          S("请给我香蕉。", "I need the banana, please.", "pic", { pic: "🍌" }),
+          S("给你。", "Here you are.", "listen"),
+          S("这个水果盘真好看。", "The fruit plate is nice.", "listen")
+        ],
+        "2a-u9": [
+          S("你听到了什么？", "What do you hear?"),
+          S("我闻到了花香。", "I smell the flowers."),
+          S("我触摸草地，柔软又翠绿。", "I touch the grass, soft and green."),
+          S("多么美妙的世界！", "What a wonderful world!"),
+          S("我喜欢下雨天。", "I like rainy days.", "listen"),
+          S("我看见雨滴。", "I see raindrops.", "listen")
+        ],
+        "2a-u10": [
+          S("看着我。", "Look at me."),
+          S("这就是我。", "This is me."),
+          S("我会跑。我会跳。", "I can run. I can jump."),
+          S("我喜欢画画。", "I love drawing pictures."),
+          S("我可以为家人做早餐。", "I can make breakfast for my family.", "listen"),
+          S("看我，我会练功夫！", "Look at me. I can do kung fu!", "listen")
+        ],
+        "2b-u1": [
+          S("你假期经常做什么？", "What do you often do in the holidays?"),
+          S("我经常看电影。", "I often see a film."),
+          S("我经常看望爷爷奶奶。", "I often visit my grandma and grandpa."),
+          S("我玩得很开心。", "I have a good time.", "listen")
+        ],
+        "2b-u2": [
+          S("我会打扫房间。", "I can clean the room."),
+          S("你会煮饭吗？", "Can you cook rice?"),
+          S("是的，我会。", "Yes, I can."),
+          S("我们帮妈妈吧。", "Let's help Mum.", "listen")
+        ],
+        "2b-u3": [
+          S("你感觉怎么样？", "How do you feel?"),
+          S("我很高兴。", "I'm happy."),
+          S("我很兴奋。", "I'm excited."),
+          S("你生气了吗？", "Are you angry?", "listen")
+        ],
+        "2b-u4": [
+          S("我的机器人会播放音乐。", "My robot can play music."),
+          S("它会唱歌跳舞。", "It can sing and dance."),
+          S("它会和宝宝说话。", "It can talk with the baby."),
+          S("你喜欢机器人吗？", "Do you like robots?", "listen")
+        ],
+        "2b-u5": [
+          S("我们玩个游戏吧。", "Let's play a game."),
+          S("请分享。", "Please share."),
+          S("试一试！", "Have a go!"),
+          S("我和朋友一起玩。", "I play with my friends.", "listen")
+        ],
+        "2b-u6": [
+          S("妈妈很友善。", "Mum is nice."),
+          S("我爱你，妈妈。", "I love you, Mum."),
+          S("我妈妈是老师。", "My mum is a teacher."),
+          S("妈妈会做饭。", "Mum can cook.", "listen")
+        ],
+        "2b-u7": [
+          S("这是一棵树。", "It's a tree."),
+          S("看这片叶子。", "Look at the leaf."),
+          S("草是绿色的。", "The grass is green."),
+          S("我看见一朵花。", "I see a flower.", "listen")
+        ],
+        "2b-u8": [
+          S("我看见池塘上有一只鸭子。", "I see a duck on the pond."),
+          S("青蛙在水边。", "The frog is near the water."),
+          S("河里有鱼。", "There are fish in the river."),
+          S("鲨鱼生活在海里。", "A shark lives in the sea.", "listen")
+        ],
+        "2b-u9": [
+          S("饭前洗手。", "Wash your hands before eating."),
+          S("便后洗手。", "Wash your hands after using the toilet."),
+          S("我的手很脏。", "My hands are dirty."),
+          S("现在它们干净了。", "Now they are clean.", "listen")
+        ],
+        "2b-u10": [
+          S("喝些牛奶。", "Drink some milk."),
+          S("我们读个故事吧。", "Let's read a story."),
+          S("晚安！", "Good night!", "listen"),
+          S("该睡觉了。", "It's time to sleep.", "listen")
+        ],
+        "u0": [
+          S("你叫什么名字？", "What's your name?"),
+          S("这是我妈妈。", "This is my mum."),
+          S("很高兴见到你。", "Nice to meet you."),
+          S("我很开心。", "I'm happy.", "listen")
+        ],
+        "u1": [
+          S("我住在农场。", "I live on a farm."),
+          S("我起床，然后吃早饭。", "I get up and then have breakfast."),
+          S("看那座山！", "Look at the mountain!"),
+          S("奶牛在田野里。", "The cows are in the field.", "listen")
+        ],
+        "u2": [
+          S("今天星期几？", "What day is it today?"),
+          S("今天星期一。", "It's Monday."),
+          S("我星期一总是打篮球。", "I always play basketball on Monday."),
+          S("我有时去游泳。", "I sometimes go swimming.", "listen")
+        ],
+        "u3": [
+          S("我想成为一名消防员。", "I want to be a firefighter."),
+          S("她有卷发。", "She has curly hair."),
+          S("护士在医院里。", "The nurse is in the hospital."),
+          S("我是一名医生。", "I'm a doctor.", "listen")
+        ],
+        "u4": [
+          S("这是我叔叔。", "This is my uncle."),
+          S("妈妈在厨房里。", "Mum is in the kitchen."),
+          S("卧室在楼上。", "The bedroom is upstairs."),
+          S("我们坐电梯吧。", "Let's take the lift.", "listen")
+        ],
+        "u5": [
+          S("鸟会飞。", "A bird can fly."),
+          S("袋鼠会跳。", "A kangaroo can jump."),
+          S("海豚会游泳。", "A dolphin can swim."),
+          S("兔子会躲藏。", "The rabbit can hide.", "listen")
+        ],
+        "u6": [
+          S("天气怎么样？", "What's the weather like?"),
+          S("今天晴朗。", "It's sunny."),
+          S("天冷，穿上外套。", "It's cold. Wear a coat."),
+          S("天热，穿短裤。", "It's hot. Wear shorts.", "listen")
+        ],
+        "u7": [
+          S("我们做饭吧！", "Let's cook!"),
+          S("我可以喝点汤吗？", "Can I have some soup?"),
+          S("先洗手。", "First wash your hands."),
+          S("用勺子喝汤。", "Eat the soup with a spoon.", "listen")
+        ],
+        "u8": [
+          S("图书馆在哪里？", "Where's the library?"),
+          S("我需要一张票。", "I need a ticket."),
+          S("我们去超市吧。", "Let's go to the supermarket."),
+          S("我们可以在电影院看电影。", "We can see a film at the cinema.", "listen")
+        ],
+        "u9": [
+          S("我饿了。", "I'm hungry."),
+          S("我累了。", "I'm tired."),
+          S("我们去海滩吧。", "Let's go to the beach."),
+          S("这个假期令人兴奋。", "The holiday is exciting.", "listen")
+        ]
+      },
+      grammar: {
+        "2a-u1": [
+          G("祈使句：___ up and get dressed.", "Hurry", ["Hurry to", "Hurrying", "To hurry"], "祈使句用动词原形开头。", "Hurry up and get dressed."),
+          G("否定：___ be late for school.", "Don't", ["Not", "No don't to", "Doesn't you"], "否定祈使句用 Don't + 动词原形。", "Don't be late for school."),
+          G("I ___ my face every morning.", "wash", ["washes", "washing", "washed always I"], "I 后面用动词原形。", "I wash my face every morning."),
+          G("He ___ dressed quickly.", "gets", ["get", "getting", "got get"], "主语是 he/she 时，动词常加 s。", "He gets dressed quickly."),
+          G("I brush my teeth, ___ wash my face.", "and then", ["and foot", "by then bus", "on then"], "and then 表示先后顺序。", "I brush my teeth, and then wash my face."),
+          G("I'm ready ___ school.", "for", ["by", "on foot", "under"], "be ready for + 名词。", "I'm ready for school.")
+        ],
+        "2a-u2": [
+          G("___ my ball?", "Where's", ["What's eat", "How foot", "Who season"], "问位置用 Where's ...?", "Where's my ball?"),
+          G("The books ___ on the shelf.", "are", ["is", "am", "be"], "复数用 are。", "The books are on the shelf."),
+          G("The ball ___ under the bed.", "is", ["are", "am", "be"], "单数用 is。", "The ball is under the bed."),
+          G("Put the toys ___ the box.", "in", ["by bus", "on foot", "for school"], "in 表示在里面。", "Put the toys in the box."),
+          G("Put the books ___ the shelf.", "on", ["in the sky only always", "under morning", "by"], "on 表示在上面。", "Put the books on the shelf."),
+          G("___ tidy the room together.", "Let's", ["Let", "Lets to", "Letting"], "Let's + 动词原形。", "Let's tidy the room together.")
+        ],
+        "2a-u3": [
+          G("I go to school ___ bus.", "by", ["on", "in", "at"], "by + 交通工具，前面不加 a/the。", "I go to school by bus."),
+          G("I go to school ___ foot.", "on", ["by", "in", "at"], "步行是 on foot，不说 by foot。", "I go to school on foot."),
+          G("She ___ to school by bike.", "goes", ["go", "going", "to go"], "第三人称单数 go 变成 goes。", "She goes to school by bike."),
+          G("___ do you go to the park?", "How", ["Where fruit", "What mess", "Who snow"], "问方式用 How。", "How do you go to the park?"),
+          G("We go to Beijing ___ train.", "by", ["on foot the", "in a the", "at"], "by train 中间不加冠词。", "We go to Beijing by train."),
+          G("Don't say: go to school ___ a bus.", "by", ["by a 才对", "on a foot", "in foot"], "正确是 by bus，不是 by a bus。", "I go to school by bus.")
+        ],
+        "2a-u4": [
+          G("Let's play ___.", "football", ["the football", "a football", "to football"], "play + 球类，中间不加 a/the。", "Let's play football."),
+          G("You should ___ warm-ups.", "do", ["doing", "does", "to doing"], "should 后面接动词原形。", "You should do warm-ups."),
+          G("___ play sports!", "Let's", ["Let us to", "Lets playing", "Let playing"], "Let's + 动词原形表示建议。", "Let's play sports!"),
+          G("Can I have a go? Yes, ___.", "of course", ["I football", "by bus", "on foot"], "礼貌答应：Yes, of course.", "Yes, of course."),
+          G("We should wear sports ___.", "shoes", ["shoeing", "shoed", "a football"], "wear + 衣物。", "We should wear sports shoes."),
+          G("I can play ___.", "ping-pong", ["the ping-pong", "a ping-pong", "to ping-pong"], "play ping-pong 中间不加冠词。", "I can play ping-pong.")
+        ],
+        "2a-u5": [
+          G("The sun ___ hot.", "is", ["are", "am", "be"], "单数用 is。", "The sun is hot."),
+          G("The stars ___ bright.", "are", ["is", "am", "be"], "复数用 are。", "The stars are bright."),
+          G("The moon is ___ the cloud.", "behind", ["by bus", "on foot", "for breakfast"], "behind 表示在后面。", "The moon is behind the cloud."),
+          G("Where ___ the stars?", "are", ["is", "am", "be"], "复数问句用 Where are ...?", "Where are the stars?"),
+          G("Where's Mr Sun? 缩写还原是：Where ___ Mr Sun?", "is", ["are", "am", "be"], "Where's = Where is。", "Where is Mr Sun?"),
+          G("下午问好：Good ___.", "afternoon", ["night morning", "bus", "fruit"], "下午用 Good afternoon。", "Good afternoon.")
+        ],
+        "2a-u6": [
+          G("I like ___.", "swimming", ["swim", "to swimming", "swims"], "like 后面常用动词-ing。", "I like swimming."),
+          G("I ___ a dolphin.", "see", ["hearing", "am see to", "seen I"], "see + 名词。", "I see a dolphin."),
+          G("___ play together.", "Let's", ["Let", "Lets to", "Like"], "Let's 表示一起做。", "Let's play together."),
+          G("What do you ___?", "see", ["seeing to", "saw do you", "sees what"], "What do you see?", "What do you see?"),
+          G("I like playing ___-and-seek.", "hide", ["hides", "hiding the", "hid"], "hide-and-seek 是固定说法。", "I like playing hide-and-seek."),
+          G("The sea is ___.", "blue", ["a bus", "on foot", "by metro"], "用形容词描述颜色。", "The sea is blue.")
+        ],
+        "2a-u7": [
+          G("I like ___.", "spring", ["springs like I", "a springing", "the spring bus"], "I like + 季节。", "I like spring."),
+          G("She ___ winter.", "likes", ["like", "liking", "to like"], "第三人称单数 like 加 s。", "She likes winter."),
+          G("I love ___ see flowers in spring.", "to", ["for", "by", "on foot"], "love to + 动词原形。", "I love to see flowers in spring."),
+          G("It's ___ in summer.", "hot", ["snowman", "metro", "pencil"], "用形容词描述季节天气。", "It's hot in summer."),
+          G("He loves ___ snow in winter.", "to play with", ["playing to with", "play with to", "to playing"], "love to + 动词原形。", "He loves to play with snow in winter."),
+          G("Don't say: I love to ___ fruit.", "eat", ["eating", "eats", "ate to"], "to 后面接动词原形，不接 eating。", "I love to eat fruit.")
+        ],
+        "2a-u8": [
+          G("What ___ you need?", "do", ["does I", "are need", "is"], "What do you need?", "What do you need?"),
+          G("I ___ the apple.", "need", ["needs I", "needing", "needed you"], "I need ...", "I need the apple."),
+          G("We need the ___.", "apples", ["apple are", "an apples", "apple's the"], "复数加 s。", "We need the apples."),
+          G("还要别的吗？", "What else?", ["What bus?", "What foot?", "What snow only?"], "What else? 表示还要别的吗。", "What else?"),
+          G("I need the banana, ___.", "please", ["foot", "bus by", "mess"], "请求时常用 please。", "I need the banana, please."),
+          G("The fruit is ___.", "yummy", ["a metro", "on foot", "behind bus"], "用形容词描述味道/感受。", "The fruit is yummy.")
+        ],
+        "2a-u9": [
+          G("I ___ the flowers.", "smell", ["smelling to", "a smell bus", "smells I"], "感官动词 + 名词。", "I smell the flowers."),
+          G("What do you ___?", "hear", ["hearing to", "heard do you", "hears what"], "What do you hear?", "What do you hear?"),
+          G("What ___ wonderful world!", "a", ["the bus", "on", "by"], "感叹句 What a ...!", "What a wonderful world!"),
+          G("I like rainy ___.", "days", ["day the", "a days", "daying"], "复数 days。", "I like rainy days."),
+          G("I ___ raindrops.", "see", ["hearing rain as smell only", "am see", "seen"], "see 表示看见。", "I see raindrops."),
+          G("The grass is soft and ___.", "green", ["a bus", "on foot", "metro"], "and 连接两个形容词。", "The grass is soft and green.")
+        ],
+        "2a-u10": [
+          G("I can ___.", "run", ["running", "to run", "runs"], "can 后面接动词原形。", "I can run."),
+          G("Look at ___.", "me", ["I", "my", "mine"], "Look at 后面用宾格 me。", "Look at me."),
+          G("This ___ me.", "is", ["are", "am", "be"], "This is ...", "This is me."),
+          G("I love ___ pictures.", "drawing", ["draw", "to drawing", "drew love"], "love 后面常接动词-ing。", "I love drawing pictures."),
+          G("Can you jump? Yes, I ___.", "can", ["am jump", "do can to", "cans"], "Can 问句用 Yes, I can. 回答。", "Yes, I can."),
+          G("I ___ jump.", "can't", ["don't can", "can not to", "no can"], "否定用 can't + 动词原形。", "I can't jump.")
+        ],
+        "2b-u1": [
+          G("What do you often ___ in the holidays?", "do", ["doing", "does", "did do"], "often 后用动词原形。", "What do you often do in the holidays?"),
+          G("I often ___ a film.", "see", ["seeing", "sees I", "saw often I"], "I see a film。", "I often see a film."),
+          G("I have a good ___.", "time", ["bus", "foot", "snow"], "have a good time 玩得开心。", "I have a good time."),
+          G("I often visit ___ grandma.", "my", ["me", "I", "mine"], "my + 家人。", "I often visit my grandma.")
+        ],
+        "2b-u2": [
+          G("I can ___ the room.", "clean", ["cleaning", "cleans", "to cleaning"], "can + 动词原形。", "I can clean the room."),
+          G("Can you cook rice? Yes, I ___.", "can", ["am", "do rice", "cooking"], "Can 问句用 can 回答。", "Yes, I can."),
+          G("Let's ___ Mum.", "help", ["helping", "helps", "to helping"], "Let's + 动词原形。", "Let's help Mum."),
+          G("She can ___ the flowers.", "water", ["watering", "waters can", "to watering"], "can 后用动词原形。", "She can water the flowers.")
+        ],
+        "2b-u3": [
+          G("How do you ___?", "feel", ["feeling to", "feels", "felt how"], "How do you feel?", "How do you feel?"),
+          G("I ___ happy.", "am", ["is", "are", "be"], "I am happy。", "I am happy."),
+          G("Are you angry? No, I'm ___.", "upset", ["a bus", "a film", "a cow"], "用情绪词回答。", "No, I'm upset."),
+          G("We ___ excited.", "are", ["is", "am", "be"], "We 用 are。", "We are excited.")
+        ],
+        "2b-u4": [
+          G("My robot can ___ music.", "play", ["playing", "plays can", "to playing"], "can + 动词原形。", "My robot can play music."),
+          G("It can sing ___ dance.", "and", ["but bus", "on foot", "by"], "and 连接两个动作。", "It can sing and dance."),
+          G("Do you like robots? Yes, I ___.", "do", ["am robots", "like do I", "can like"], "Do 问句用 do 回答。", "Yes, I do."),
+          G("It can talk ___ the baby.", "with", ["on foot", "by bus", "under mess"], "talk with 和...说话。", "It can talk with the baby.")
+        ],
+        "2b-u5": [
+          G("Let's play ___ game.", "a", ["the bus", "on", "by"], "play a game。", "Let's play a game."),
+          G("Please ___.", "share", ["sharing to", "shares please", "shared let's"], "祈使句用动词原形。", "Please share."),
+          G("___ a go!", "Have", ["Having", "Has", "To have"], "Have a go! 试一试。", "Have a go!"),
+          G("I play with my ___.", "friends", ["friend's I", "a friends", "friend are"], "复数 friends。", "I play with my friends.")
+        ],
+        "2b-u6": [
+          G("Mum ___ nice.", "is", ["are", "am", "be"], "Mum 是单数，用 is。", "Mum is nice."),
+          G("My mum is ___ teacher.", "a", ["the bus", "on", "by"], "职业前用 a。", "My mum is a teacher."),
+          G("Mum can ___.", "cook", ["cooking", "cooks can", "to cooking"], "can + 动词原形。", "Mum can cook."),
+          G("I love ___, Mum.", "you", ["your", "yours", "you're bus"], "love 后面用宾格 you。", "I love you, Mum.")
+        ],
+        "2b-u7": [
+          G("It's ___ tree.", "a", ["an bus", "the on", "by"], "辅音开头用 a。", "It's a tree."),
+          G("Look at the ___.", "leaf", ["leafs", "leaves one", "leafing"], "一片叶子用 leaf。", "Look at the leaf."),
+          G("The grass ___ green.", "is", ["are", "am", "be"], "grass 这里作单数，用 is。", "The grass is green."),
+          G("I see ___ flower.", "a", ["an tree", "the by", "on"], "a flower。", "I see a flower.")
+        ],
+        "2b-u8": [
+          G("The duck is ___ the pond.", "on", ["by bus", "on foot", "for"], "on the pond 在池塘上。", "The duck is on the pond."),
+          G("The frog is ___ the water.", "near", ["a film", "a robot", "housework"], "near 表示在附近。", "The frog is near the water."),
+          G("There ___ fish in the river.", "are", ["is a fishes", "am", "be"], "复数用 There are。", "There are fish in the river."),
+          G("A shark lives ___ the sea.", "in", ["on foot", "by bus", "for mess"], "in the sea 在海里。", "A shark lives in the sea.")
+        ],
+        "2b-u9": [
+          G("Wash your hands ___ eating.", "before", ["behind bus", "on foot", "by metro"], "before eating 饭前。", "Wash your hands before eating."),
+          G("Wash your hands ___ using the toilet.", "after", ["under spring", "by apple", "on mess"], "after 表示在...之后。", "Wash your hands after using the toilet."),
+          G("My hands ___ dirty.", "are", ["is", "am", "be"], "hands 是复数，用 are。", "My hands are dirty."),
+          G("Now they ___ clean.", "are", ["is", "am", "be"], "they 用 are。", "Now they are clean.")
+        ],
+        "2b-u10": [
+          G("___ some milk.", "Drink", ["Drinking", "Drinks", "To drinking"], "祈使句用动词原形。", "Drink some milk."),
+          G("Let's ___ a story.", "read", ["reading", "reads", "to reading"], "Let's + 动词原形。", "Let's read a story."),
+          G("It's time ___ sleep.", "to", ["for bus", "on foot", "by"], "It's time to + 动词原形。", "It's time to sleep."),
+          G("睡前道别：Good ___.", "night", ["morning bedtime", "bus", "film"], "晚上用 Good night。", "Good night.")
+        ],
+        "u0": [
+          G("What's your name? I'm ___.", "Amy", ["a farm", "Monday", "soup"], "用名字回答。", "I'm Amy."),
+          G("This ___ my mum.", "is", ["are", "am", "be"], "This is ...", "This is my mum."),
+          G("Are you happy? Yes, I ___.", "am", ["is", "are", "be"], "Are you ...? Yes, I am.", "Yes, I am.")
+        ],
+        "u1": [
+          G("I live ___ a farm.", "on", ["in Monday", "by soup", "at ticket"], "live on a farm。", "I live on a farm."),
+          G("The cows ___ in the field.", "are", ["is", "am", "be"], "复数用 are。", "The cows are in the field."),
+          G("I get up ___ have breakfast.", "and then", ["by bus only", "on foot only", "behind"], "and then 表先后。", "I get up and then have breakfast.")
+        ],
+        "u2": [
+          G("What day ___ it today?", "is", ["are", "am", "be"], "What day is it today?", "What day is it today?"),
+          G("I always ___ basketball on Monday.", "play", ["playing", "plays I", "to playing"], "always 后动词原形。", "I always play basketball on Monday."),
+          G("I never ___ shopping.", "go", ["going", "goes I", "to going"], "never 后动词原形。", "I never go shopping.")
+        ],
+        "u3": [
+          G("I want to ___ a firefighter.", "be", ["being", "am", "is"], "want to + 动词原形。", "I want to be a firefighter."),
+          G("She ___ curly hair.", "has", ["have", "having", "is have"], "she 用 has。", "She has curly hair."),
+          G("The nurse is ___ the hospital.", "in", ["on Monday", "by soup", "at ticket"], "in the hospital。", "The nurse is in the hospital.")
+        ],
+        "u4": [
+          G("This is ___ uncle.", "my", ["me", "I", "mine"], "my + 家人。", "This is my uncle."),
+          G("Mum is ___ the kitchen.", "in", ["on Monday", "by soup", "at ticket"], "in the kitchen。", "Mum is in the kitchen."),
+          G("The bedroom is ___.", "upstairs", ["a soup", "a Monday", "a ticket"], "upstairs 表示楼上。", "The bedroom is upstairs.")
+        ],
+        "u5": [
+          G("A bird can ___.", "fly", ["flying", "flies can", "to flying"], "can + 动词原形。", "A bird can fly."),
+          G("A dolphin can ___.", "swim", ["swimming", "swims can", "to swimming"], "can + 动词原形。", "A dolphin can swim."),
+          G("The rabbit can ___.", "hide", ["hiding", "hides can", "to hiding"], "can + 动词原形。", "The rabbit can hide.")
+        ],
+        "u6": [
+          G("What's the weather ___?", "like", ["likes", "liking", "liked"], "What's the weather like?", "What's the weather like?"),
+          G("It's ___. Wear a coat.", "cold", ["Monday", "ticket", "soup"], "天气用形容词。", "It's cold. Wear a coat."),
+          G("It's hot. Wear ___.", "shorts", ["a heavy coat always", "boots only in snow heat", "a scarf in summer"], "热天穿短裤。", "It's hot. Wear shorts.")
+        ],
+        "u7": [
+          G("Let's ___!", "cook", ["cooking", "cooks", "to cooking"], "Let's + 动词原形。", "Let's cook!"),
+          G("Can I have some soup? Here you ___.", "are", ["is", "am", "be"], "Here you are.", "Here you are."),
+          G("First ___ your hands.", "wash", ["washing", "washes", "to washing"], "祈使句用动词原形。", "First wash your hands.")
+        ],
+        "u8": [
+          G("Where's the library? Where ___ the library?", "is", ["are", "am", "be"], "Where's = Where is。", "Where is the library?"),
+          G("I need ___ ticket.", "a", ["an Monday", "the by", "on"], "a ticket。", "I need a ticket."),
+          G("Let's go ___ the supermarket.", "to", ["on Monday", "by soup", "at ticket"], "go to + 地点。", "Let's go to the supermarket.")
+        ],
+        "u9": [
+          G("I'm ___. I want some food.", "hungry", ["a ticket", "Monday", "a map"], "hungry 表示饿。", "I'm hungry."),
+          G("I'm ___. I want to rest.", "tired", ["a spoon", "a farm", "a ticket"], "tired 表示累。", "I'm tired."),
+          G("The holiday ___ exciting.", "is", ["are", "am", "be"], "单数用 is。", "The holiday is exciting.")
+        ]
+      }
+    };
+    var MORE = {
+      phrase: {
+        "2a-u1": [
+          P("该刷牙了", "Brush ...", "your teeth.", ["the bus.", "a season.", "the metro."], "Brush your teeth."),
+          P("上学别迟到", "Don't ...", "be late for school.", ["eat the bus.", "play the teeth.", "wash the sky."], "Don't be late for school."),
+          P("妈妈问准备好了吗", "Are you ready?", "Yes, I'm ready.", ["Yes, I'm a bus.", "No, I'm a season.", "Yes, I'm snow."], "Yes, I'm ready."),
+          P("先起床再吃早饭", "I get up, and then ...", "have breakfast.", ["play football.", "take the metro.", "make a snowman."], "I get up, and then have breakfast.")
+        ],
+        "2a-u2": [
+          P("铅笔在哪", "Where's my pencil?", "It's in the pencil case.", ["It's a bus.", "I like pencils.", "Let's play football."], "It's in the pencil case."),
+          P("盒子放桌上", "Put the box ...", "on the desk.", ["in the sky.", "under the sun.", "by the season."], "Put the box on the desk."),
+          P("书在桌上吗", "Are the books on the desk?", "Yes, they are.", ["Yes, it is a bus.", "No, I'm a ball.", "Yes, they foot."], "Yes, they are."),
+          P("椅子旁边", "The chair is next to the ...", "desk.", ["season.", "metro.", "snow."], "The chair is next to the desk.")
+        ],
+        "2a-u3": [
+          P("坐自行车上学", "I go to school ...", "by bike.", ["on bike.", "in bike.", "at bike."], "I go to school by bike."),
+          P("爸爸坐汽车上班", "Dad goes to work ...", "by car.", ["on car.", "by a car.", "in foot."], "Dad goes to work by car."),
+          P("问去动物园", "How do you go to the zoo?", "By bus.", ["On bus.", "In a foot.", "At metro the."], "How do you go to the zoo?"),
+          P("火车出行", "We travel ...", "by train.", ["on train the.", "by a train.", "in foot train."], "We travel by train.")
+        ],
+        "2a-u4": [
+          P("打篮球", "Let's play ...", "basketball.", ["the basketball.", "a basketball.", "to basketball."], "Let's play basketball."),
+          P("想踢足球", "I want to play football.", "You should wear sports shoes.", ["You should eat the ball.", "You should sleep in class.", "You should wash the sky."], "You should wear sports shoes."),
+          P("运动会", "Let's play sports!", "Great!", ["I'm a shoe.", "It's a bus.", "Good night."], "Great!"),
+          P("我会跑步", "I can ...", "run fast.", ["running fast.", "to run fast.", "runs can."], "I can run fast.")
+        ],
+        "2a-u5": [
+          P("找月亮", "Where's the moon?", "It's behind the cloud.", ["It's in the apple.", "It's a bus.", "It's on foot."], "It's behind the cloud."),
+          P("小星星", "Look at the ...", "little star.", ["big bus.", "metro fruit.", "pencil season."], "Look at the little star."),
+          P("早上好对太阳", "Good morning, Mr Sun.", "Good morning!", ["Good night!", "Hurry up, bus!", "I'm a plate."], "Good morning!"),
+          P("星星很高", "The stars are ... in the sky.", "high", ["under the bed", "in the box", "on the plate"], "The stars are high in the sky.")
+        ],
+        "2a-u6": [
+          P("看到海豚", "What do you see?", "I see a dolphin.", ["I hear a dolphin.", "I am a dolphin.", "Let's eat a dolphin."], "I see a dolphin."),
+          P("海里游泳", "I like swimming in the ...", "sea.", ["shelf.", "metro.", "pencil case."], "I like swimming in the sea."),
+          P("小丑鱼宝宝", "Look at the baby ...", "clownfish.", ["football.", "underground.", "toothbrush."], "Look at the baby clownfish."),
+          P("一起捉迷藏", "Let's play hide-and-seek ...", "together.", ["the together.", "by together.", "on together."], "Let's play hide-and-seek together.")
+        ],
+        "2a-u7": [
+          P("春天温暖", "It's ... in spring.", "warm", ["a bus", "a plate", "a metro"], "It's warm in spring."),
+          P("冬天寒冷", "It's ... in winter.", "cold", ["a kiwi", "a bus", "a shelf"], "It's cold in winter."),
+          P("夏天游泳", "I love to ... in summer.", "go swimming", ["make a snowman only", "wear a heavy coat only", "see snow only"], "I love to go swimming in summer."),
+          P("你喜欢哪个季节", "Which season do you like?", "I like autumn.", ["I am autumn.", "Autumn likes bus.", "I like the metro season."], "I like autumn.")
+        ],
+        "2a-u8": [
+          P("需要猕猴桃", "What do you need?", "I need the kiwi.", ["I am the kiwi.", "The kiwi is a bus.", "Let's play kiwi."], "I need the kiwi."),
+          P("需要橙子", "What else?", "I need the orange.", ["I need the metro.", "I need the snow.", "I need the toothbrush."], "I need the orange."),
+          P("苹果是红的", "The apple is ...", "red.", ["a bus.", "on foot.", "behind a season."], "The apple is red."),
+          P("香蕉是黄的", "The banana is ...", "yellow.", ["a metro.", "a season.", "on foot."], "The banana is yellow.")
+        ],
+        "2a-u9": [
+          P("你看见什么", "What do you see?", "I see a bird.", ["I hear with my eyes only.", "I am a bird.", "Let's drive a bird."], "I see a bird."),
+          P("尝尝水果", "What do you taste?", "I taste the fruit.", ["I hear the fruit.", "I am fruit.", "Let's tidy fruit."], "I taste the fruit."),
+          P("听听雨声", "I hear the ...", "rain.", ["metro shoes.", "pencil season.", "football plate."], "I hear the rain."),
+          P("草地软软的", "Touch the grass. It's ...", "soft.", ["a bus.", "a metro.", "a season."], "Touch the grass. It's soft.")
+        ],
+        "2a-u10": [
+          P("我会画画", "Look at me. I can ...", "draw a picture.", ["drawing a picture can.", "to drawing picture.", "drew can I."], "Look at me. I can draw a picture."),
+          P("我喜欢读书", "I love ...", "reading books.", ["read books.", "to reading books.", "reads book love."], "I love reading books."),
+          P("照顾小狗", "I can ...", "take care of my dog.", ["taking care bus.", "care take dog I.", "play the dog care."], "I can take care of my dog."),
+          P("什么让你特别", "What makes you special?", "I can make breakfast.", ["I am a bus.", "Where's the metro?", "It's winter."], "I can make breakfast.")
+        ],
+        "2b-u1": [
+          P("假期滑冰", "I often ...", "go skating.", ["go a film bus.", "skating often I the.", "visit a metro."], "I often go skating."),
+          P("和爸爸滑冰", "I skate with my ...", "dad.", ["film.", "robot.", "plate."], "I skate with my dad."),
+          P("假期真快乐", "Holiday time is my ...", "happy time.", ["dirty time.", "metro time.", "angry film."], "Holiday time is my happy time."),
+          P("去博物馆", "I often visit a ...", "museum.", ["toothbrush.", "warm-up.", "season bus."], "I often visit a museum."),
+          P("野餐", "Let's have a ...", "picnic.", ["metro.", "toilet.", "kung fu."], "Let's have a picnic."),
+          P("看烟花", "I watch ...", "fireworks.", ["a dirty hand.", "a robot only.", "housework."], "I watch fireworks.")
+        ],
+        "2b-u2": [
+          P("洗衣服", "I can ...", "wash my clothes.", ["washing clothes can.", "clothes wash I.", "play the clothes."], "I can wash my clothes."),
+          P("扫地", "Can you sweep the floor?", "Yes, I can.", ["Yes, I am floor.", "No, I'm a film.", "Yes, floor can I."], "Yes, I can."),
+          P("浇花", "Let's ... the flowers.", "water", ["watering to", "waters", "watered let's"], "Let's water the flowers."),
+          P("整理床铺", "I can ...", "make the bed.", ["making bed can.", "bed make I.", "play the bed."], "I can make the bed."),
+          P("洗碗", "Can you wash the dishes?", "No, I can't.", ["No, I isn't.", "Yes, dishes can I.", "No, I don't dishes."], "No, I can't."),
+          P("帮忙做家务", "I can do the ...", "housework.", ["holiday.", "metro.", "season."], "I can do the housework.")
+        ],
+        "2b-u3": [
+          P("很难过", "How do you feel?", "I'm upset.", ["I'm a bus.", "I'm a film.", "I'm a cow."], "I'm upset."),
+          P("生气了", "Are you angry?", "Yes, I am.", ["Yes, I film.", "No, I'm a robot only yes.", "Yes, angry I am the bus."], "Yes, I am."),
+          P("兴奋大喊", "I'm excited. I shout ...", "Hooray!", ["Good night!", "Wash the film!", "I'm a cow!"], "Hooray!"),
+          P("开心拍手", "I'm happy. I ...", "clap my hands.", ["feed a film.", "take a metro.", "wash a plate only."], "I clap my hands."),
+          P("猜你难过", "Are you upset?", "Yes, I am.", ["Yes, I'm a bus.", "No, I'm a holiday.", "Yes, upset I robot."], "Yes, I am."),
+          P("今天心情", "How do you feel today?", "I'm happy.", ["I'm a museum.", "I'm housework.", "I'm a shark."], "I'm happy.")
+        ],
+        "2b-u4": [
+          P("机器人会走路吗", "Can your robot walk?", "Yes, it can.", ["Yes, it film.", "No, I'm a cow.", "Yes, robot can I the."], "Yes, it can."),
+          P("我喜欢机器人", "I like ...", "robots.", ["robot the like I.", "a robots.", "liking robot bus."], "I like robots."),
+          P("它会跳舞", "My robot can ...", "dance.", ["dancing can.", "to dancing.", "dances can I."], "My robot can dance."),
+          P("播放音乐", "Can it play music?", "Yes, it can.", ["Yes, music I am.", "No, I'm a film.", "Yes, it music."], "Yes, it can."),
+          P("和宝宝说话", "Talk with the ...", "baby.", ["metro.", "snow.", "film only."], "Talk with the baby."),
+          P("机器人很酷", "The robot is ...", "cool.", ["a cow.", "a picnic.", "a toilet."], "The robot is cool.")
+        ],
+        "2b-u5": [
+          P("一起玩游戏", "Do you want to play a game?", "Yes. Let's play.", ["No, I'm a film.", "Yes, game I bus.", "Let's wash a shark."], "Yes. Let's play."),
+          P("把玩具给朋友", "Share your ...", "toys.", ["films only angry.", "metros.", "dirty hands."], "Share your toys."),
+          P("鼓励朋友", "Have a go!", "You can do it!", ["I'm a cow.", "Good night, robot.", "Wash the film."], "You can do it!"),
+          P("新朋友", "This is my new ...", "friend.", ["metro.", "holiday film.", "dirty plate."], "This is my new friend."),
+          P("一起分享", "Let's ...", "share.", ["sharing to", "shares", "shared let's"], "Let's share."),
+          P("轮到你了", "It's your turn. Have a ...", "go.", ["film.", "cow.", "metro."], "It's your turn. Have a go.")
+        ],
+        "2b-u6": [
+          P("母亲节", "Happy Mother's Day, Mum!", "Thank you!", ["I'm a film.", "Let's feed cows.", "I'm a robot."], "Thank you!"),
+          P("妈妈做饭", "Mum can cook yummy ...", "food.", ["metros.", "films.", "sharks."], "Mum can cook yummy food."),
+          P("妈妈很好", "Mum is great and ...", "nice.", ["a bus.", "a cow.", "a film."], "Mum is great and nice."),
+          P("给妈妈卡片", "This card is for ...", "Mum.", ["a robot.", "a shark.", "a toilet."], "This card is for Mum."),
+          P("我爱妈妈", "I love my ...", "mother.", ["film.", "metro.", "housework only."], "I love my mother."),
+          P("妈妈是厨师吗", "Is Mum a cook?", "Yes, she is.", ["Yes, she film.", "No, I'm a cow.", "Yes, cook I."], "Yes, she is.")
+        ],
+        "2b-u7": [
+          P("大树", "The tree is ...", "tall.", ["a film.", "a robot.", "a toilet."], "The tree is tall."),
+          P("一片叶子掉了", "A leaf is falling.", "Look!", ["I'm a bus.", "Wash the film.", "I'm a shark."], "Look!"),
+          P("浇花", "Please water the ...", "plant.", ["film.", "metro.", "robot."], "Please water the plant."),
+          P("草地上玩", "Let's play on the ...", "grass.", ["film.", "toilet.", "ticket."], "Let's play on the grass."),
+          P("花是什么颜色", "The flower is ...", "red.", ["a bus.", "a film.", "a robot."], "The flower is red."),
+          P("这是植物", "What's this?", "It's a plant.", ["It's a film.", "It's a shark.", "It's a toilet."], "It's a plant.")
+        ],
+        "2b-u8": [
+          P("湖边", "We are near the ...", "lake.", ["film.", "robot.", "toilet."], "We are near the lake."),
+          P("河里游泳的鱼", "Fish swim in the ...", "river.", ["pencil case.", "warm-up.", "film."], "Fish swim in the river."),
+          P("池塘里的青蛙", "I see a frog in the ...", "pond.", ["film.", "robot.", "kung fu."], "I see a frog in the pond."),
+          P("海里很大", "The sea is ...", "big.", ["a film.", "a robot.", "a toilet."], "The sea is big."),
+          P("鸭子游泳", "The duck can ...", "swim.", ["read a film.", "take a metro.", "wash a robot."], "The duck can swim."),
+          P("鲨鱼危险吗", "Is the shark dangerous?", "Yes, it is.", ["Yes, it film.", "No, I'm a plant.", "Yes, shark I."], "Yes, it is.")
+        ],
+        "2b-u9": [
+          P("洗手歌", "Wash, wash, wash your ...", "hands.", ["films.", "robots.", "sharks."], "Wash, wash, wash your hands."),
+          P("吃饭前", "Before eating, ...", "wash your hands.", ["play a film.", "feed a shark.", "take a metro only."], "Before eating, wash your hands."),
+          P("肥皂", "Use soap to make hands ...", "clean.", ["dirty films.", "angry.", "a robot."], "Use soap to make hands clean."),
+          P("脏手不能吃饭", "Don't eat with ... hands.", "dirty", ["clean always don't", "happy film", "robot"], "Don't eat with dirty hands."),
+          P("便后洗手", "After using the toilet, ...", "wash your hands.", ["see a film.", "feed cows.", "play kung fu only."], "After using the toilet, wash your hands."),
+          P("手干净了", "Are your hands clean?", "Yes, they are.", ["Yes, they film.", "No, I'm a shark.", "Yes, hands I."], "Yes, they are.")
+        ],
+        "2b-u10": [
+          P("刷牙再睡觉", "Brush your teeth and then ...", "go to bed.", ["take the metro.", "see a film only.", "feed cows."], "Brush your teeth and then go to bed."),
+          P("听故事", "Read me a ...", "story.", ["film bus.", "dirty hand.", "shark."], "Read me a story."),
+          P("关灯", "It's time to sleep. Turn off the ...", "light.", ["film.", "cow.", "metro."], "Turn off the light."),
+          P("晚安妈妈", "Good night, Mum.", "Good night. Sweet dreams.", ["Good morning!", "Let's feed cows!", "I'm a shark!"], "Good night. Sweet dreams."),
+          P("喝完牛奶", "I drink some milk, and then I ...", "sleep.", ["play football outside now.", "take the metro.", "wash a film."], "I drink some milk, and then I sleep."),
+          P("该上床了", "Go to ...", "bed.", ["the metro.", "a film.", "a shark."], "Go to bed.")
+        ],
+        "u0": [
+          P("你几岁", "How old are you?", "I'm eight.", ["I'm a farm.", "I'm Monday.", "I'm soup."], "I'm eight."),
+          P("这是谁", "Who's she?", "She's my sister.", ["She's a tractor.", "She's Monday.", "She's a ticket."], "She's my sister."),
+          P("你家在哪", "Where do you live?", "I live in a house.", ["I live on Monday.", "I live in soup.", "I live on a ticket."], "I live in a house."),
+          P("再见", "Goodbye!", "See you!", ["I'm a farm.", "It's Monday soup.", "Take a ticket cow."], "See you!"),
+          P("你好吗", "How are you?", "I'm fine, thank you.", ["I'm a tractor.", "I'm Monday.", "I'm a map."], "I'm fine, thank you."),
+          P("这是我的猫", "This is my ...", "cat.", ["Monday.", "ticket.", "soup."], "This is my cat.")
+        ],
+        "u1": [
+          P("看见湖", "Look at the ...", "lake.", ["Monday.", "ticket.", "soup."], "Look at the lake."),
+          P("森林", "The birds live in the ...", "forest.", ["cinema.", "hospital.", "map."], "The birds live in the forest."),
+          P("拖拉机", "The farmer drives a ...", "tractor.", ["ticket.", "Monday.", "fork."], "The farmer drives a tractor."),
+          P("早上淋浴", "I have a shower, and then ...", "get dressed.", ["buy a ticket.", "see a funfair.", "take a map."], "I have a shower, and then get dressed."),
+          P("河边", "We walk by the ...", "river.", ["Monday.", "ticket.", "hospital."], "We walk by the river."),
+          P("草地上", "The sheep are on the ...", "grass.", ["cinema.", "ticket.", "map."], "The sheep are on the grass.")
+        ],
+        "u2": [
+          P("今天星期二", "What day is it today?", "It's Tuesday.", ["It's a farm.", "It's soup.", "It's a ticket."], "It's Tuesday."),
+          P("周末", "I play badminton on ...", "Saturday.", ["soup.", "a farm.", "a ticket."], "I play badminton on Saturday."),
+          P("从不迟到", "I never ... late.", "am", ["is Monday", "are soup", "be ticket"], "I never am late."),
+          P("有时听音乐", "I sometimes listen to ...", "music.", ["Monday.", "a farm.", "a ticket."], "I sometimes listen to music."),
+          P("星期五", "Friday is after ...", "Thursday.", ["soup.", "a farm.", "a ticket."], "Friday is after Thursday."),
+          P("总是游泳", "I always go ...", "swimming.", ["Monday.", "a farm.", "a ticket."], "I always go swimming.")
+        ],
+        "u3": [
+          P("我想当老师", "I want to be a ...", "teacher.", ["Monday.", "farm.", "soup."], "I want to be a teacher."),
+          P("牙医", "The dentist looks at my ...", "teeth.", ["Monday.", "tractor.", "ticket."], "The dentist looks at my teeth."),
+          P("直发", "He has ... hair.", "straight", ["Monday", "soup", "ticket"], "He has straight hair."),
+          P("消防员", "The firefighter is ...", "brave.", ["Monday.", "a soup.", "a ticket."], "The firefighter is brave."),
+          P("小丑", "The clown has a red ...", "nose.", ["Monday.", "farm.", "ticket."], "The clown has a red nose."),
+          P("厨师", "The cook is in the ...", "kitchen.", ["farm field only.", "Monday.", "ticket."], "The cook is in the kitchen.")
+        ],
+        "u4": [
+          P("这是我阿姨", "This is my ...", "aunt.", ["Monday.", "tractor.", "ticket."], "This is my aunt."),
+          P("浴室", "I wash my face in the ...", "bathroom.", ["Monday.", "farm only.", "ticket."], "I wash my face in the bathroom."),
+          P("楼下", "The kitchen is ...", "downstairs.", ["a soup.", "a Monday.", "a tractor."], "The kitchen is downstairs."),
+          P("阳台", "We sit on the ...", "balcony.", ["Monday.", "ticket.", "soup."], "We sit on the balcony."),
+          P("祖父母", "My ... live with us.", "grandparents", ["Mondays", "tickets", "soups"], "My grandparents live with us."),
+          P("楼梯", "Don't run on the ...", "stairs.", ["Monday.", "soup.", "ticket."], "Don't run on the stairs.")
+        ],
+        "u5": [
+          P("狮子", "A lion can ...", "run.", ["read a ticket.", "cook pasta.", "buy a map."], "A lion can run."),
+          P("熊猫吃叶子", "A panda eats ...", "leaves.", ["tickets.", "Mondays.", "maps."], "A panda eats leaves."),
+          P("企鹅", "A penguin can ...", "swim.", ["drive a tractor.", "take the lift.", "buy a ticket."], "A penguin can swim."),
+          P("鹦鹉会说话", "A parrot can ...", "talk.", ["be Monday.", "be a soup.", "be a hospital."], "A parrot can talk."),
+          P("蝙蝠会飞", "A bat can ...", "fly.", ["cook pasta.", "buy a map.", "take a ticket."], "A bat can fly."),
+          P("熊会爬", "A bear can ...", "climb.", ["be Monday.", "be a ticket.", "be soup."], "A bear can climb.")
+        ],
+        "u6": [
+          P("多云", "What's the weather like?", "It's cloudy.", ["It's a farm.", "It's Monday soup.", "It's a ticket."], "It's cloudy."),
+          P("有风", "It's windy. Hold your ...", "hat.", ["farm.", "ticket.", "Monday."], "It's windy. Hold your hat."),
+          P("下雪", "It's snowing. Wear ...", "boots.", ["shorts only.", "a T-shirt only.", "Monday."], "It's snowing. Wear boots."),
+          P("彩虹", "Look! A ...", "rainbow.", ["Monday.", "ticket.", "farm."], "Look! A rainbow."),
+          P("晴天穿短袖", "It's sunny. Wear a ...", "T-shirt.", ["heavy coat always.", "Monday.", "ticket."], "It's sunny. Wear a T-shirt."),
+          P("围巾", "It's cold. Wear a ...", "scarf.", ["shorts only.", "Monday.", "ticket."], "It's cold. Wear a scarf.")
+        ],
+        "u7": [
+          P("做沙拉", "Let's make a ...", "salad.", ["Monday.", "farm.", "ticket."], "Let's make a salad."),
+          P("要奶酪吗", "Would you like some cheese?", "Yes, please.", ["I'm a tractor.", "It's Monday.", "Take the lift."], "Yes, please."),
+          P("切蔬菜", "Please ... the vegetables.", "cut", ["buy", "map", "ticket"], "Please cut the vegetables."),
+          P("用叉子", "Eat the pasta with a ...", "fork.", ["ticket.", "map.", "Monday."], "Eat the pasta with a fork."),
+          P("倒果汁", "Pour the juice into a ...", "glass.", ["Monday.", "farm.", "ticket."], "Pour the juice into a glass."),
+          P("三明治", "I can make a ...", "sandwich.", ["Monday.", "tractor.", "ticket."], "I can make a sandwich.")
+        ],
+        "u8": [
+          P("医院在哪", "Where's the hospital?", "It's next to the park.", ["It's a soup.", "It's Monday.", "It's a tractor."], "Where's the hospital?"),
+          P("去车站", "Let's go to the ...", "station.", ["Monday.", "tractor.", "lion."], "Let's go to the station."),
+          P("广场", "We meet in the ...", "square.", ["farm.", "kitchen farm.", "pasta."], "We meet in the square."),
+          P("游乐场", "The funfair is ...", "fun.", ["Monday.", "a ticket only.", "a farm."], "The funfair is fun."),
+          P("咖啡馆", "Let's meet at the ...", "cafe.", ["Monday.", "tractor.", "lion."], "Let's meet at the cafe."),
+          P("游泳池", "I swim at the ...", "swimming pool.", ["Monday.", "farm.", "ticket."], "I swim at the swimming pool.")
+        ],
+        "u9": [
+          P("渴了", "I'm ...", "thirsty.", ["a ticket.", "Monday.", "a map."], "I'm thirsty."),
+          P("害怕", "I'm ...", "afraid.", ["a ticket.", "Monday.", "a map."], "I'm afraid."),
+          P("露营", "Let's go ...", "camping.", ["Monday.", "a fork.", "a spoon."], "Let's go camping."),
+          P("容易吗", "Is it easy?", "Yes, it's easy.", ["It's a tractor.", "It's Monday.", "It's a spoon."], "Yes, it's easy."),
+          P("很难", "The puzzle is ...", "difficult.", ["a tractor.", "a spoon.", "a Monday."], "The puzzle is difficult."),
+          P("惊喜", "I'm ...", "surprised.", ["a ticket.", "Monday.", "a map."], "I'm surprised.")
+        ]
+      },
+      sentence: {
+        "2a-u1": [
+          S("刷牙。", "Brush your teeth."),
+          S("上学别迟到。", "Don't be late for school."),
+          S("我起床，然后吃早饭。", "I get up, and then have breakfast."),
+          S("早上好，妈妈。", "Good morning, Mum.", "listen")
+        ],
+        "2a-u2": [
+          S("我的铅笔在哪里？", "Where's my pencil?"),
+          S("铅笔在铅笔盒里。", "It's in the pencil case."),
+          S("把盒子放在书桌上。", "Put the box on the desk."),
+          S("书在架子上。", "The books are on the shelf.", "listen")
+        ],
+        "2a-u3": [
+          S("我骑自行车去学校。", "I go to school by bike."),
+          S("爸爸坐汽车去上班。", "Dad goes to work by car."),
+          S("你怎样去动物园？", "How do you go to the zoo?"),
+          S("我们坐火车去北京。", "We go to Beijing by train.", "listen")
+        ],
+        "2a-u4": [
+          S("我们打篮球吧！", "Let's play basketball!"),
+          S("我可以试一下吗？当然可以。", "Can I have a go? Yes, of course."),
+          S("我会跑得很快。", "I can run fast."),
+          S("运动前要做热身。", "You should do warm-ups before sports.", "listen")
+        ],
+        "2a-u5": [
+          S("月亮在哪里？", "Where's the moon?"),
+          S("月亮在云后面。", "The moon is behind the cloud."),
+          S("看那颗小星星。", "Look at the little star."),
+          S("星星高高地在天空中。", "The stars are high in the sky.", "listen")
+        ],
+        "2a-u6": [
+          S("我看到一只海豚。", "I see a dolphin."),
+          S("我喜欢在海里游泳。", "I like swimming in the sea."),
+          S("看小丑鱼宝宝。", "Look at the baby clownfish."),
+          S("我们一起玩捉迷藏吧。", "Let's play hide-and-seek together.", "listen")
+        ],
+        "2a-u7": [
+          S("春天是温暖的。", "It's warm in spring."),
+          S("冬天很冷。", "It's cold in winter."),
+          S("我爱在夏天去游泳。", "I love to go swimming in summer."),
+          S("我喜欢秋天。", "I like autumn.", "listen")
+        ],
+        "2a-u8": [
+          S("我需要猕猴桃。", "I need the kiwi.", "pic", { pic: "🥝" }),
+          S("我需要橙子。", "I need the orange.", "pic", { pic: "🍊" }),
+          S("苹果是红色的。", "The apple is red."),
+          S("香蕉是黄色的。", "The banana is yellow.", "listen")
+        ],
+        "2a-u9": [
+          S("你看见了什么？", "What do you see?"),
+          S("我看见一只鸟。", "I see a bird."),
+          S("我尝尝水果。", "I taste the fruit."),
+          S("我听见雨声。", "I hear the rain.", "listen")
+        ],
+        "2a-u10": [
+          S("看我，我会画画。", "Look at me. I can draw a picture."),
+          S("我喜欢读书。", "I love reading books."),
+          S("我会照顾我的狗。", "I can take care of my dog."),
+          S("什么让你与众不同？", "What makes you special?", "listen")
+        ],
+        "2b-u1": [
+          S("我经常去滑冰。", "I often go skating."),
+          S("我和爸爸一起滑冰。", "I skate with my dad."),
+          S("假期是我的快乐时光。", "Holiday time is my happy time."),
+          S("我经常参观博物馆。", "I often visit a museum.", "listen"),
+          S("我们去野餐吧。", "Let's have a picnic."),
+          S("我看烟花。", "I watch fireworks.", "listen")
+        ],
+        "2b-u2": [
+          S("我会洗衣服。", "I can wash my clothes."),
+          S("你会扫地吗？", "Can you sweep the floor?"),
+          S("我们给花浇水吧。", "Let's water the flowers."),
+          S("我会铺床。", "I can make the bed.", "listen"),
+          S("你会洗碗吗？", "Can you wash the dishes?"),
+          S("我会做家务。", "I can do the housework.", "listen")
+        ],
+        "2b-u3": [
+          S("我很难过。", "I'm upset."),
+          S("你生气了吗？是的。", "Are you angry? Yes, I am."),
+          S("我很兴奋。", "I'm excited. Hooray!"),
+          S("我很高兴，我拍手。", "I'm happy. I clap my hands.", "listen"),
+          S("你很难过吗？", "Are you upset?"),
+          S("你今天感觉怎么样？", "How do you feel today?", "listen")
+        ],
+        "2b-u4": [
+          S("你的机器人会走路吗？", "Can your robot walk?"),
+          S("我喜欢机器人。", "I like robots."),
+          S("我的机器人会跳舞。", "My robot can dance."),
+          S("它会播放音乐吗？", "Can it play music?", "listen"),
+          S("和宝宝说话。", "Talk with the baby."),
+          S("这个机器人真酷。", "The robot is cool.", "listen")
+        ],
+        "2b-u5": [
+          S("你想玩个游戏吗？", "Do you want to play a game?"),
+          S("分享你的玩具。", "Share your toys."),
+          S("你能做到！", "You can do it!"),
+          S("这是我的新朋友。", "This is my new friend.", "listen"),
+          S("我们分享吧。", "Let's share."),
+          S("轮到你了，试一试。", "It's your turn. Have a go.", "listen")
+        ],
+        "2b-u6": [
+          S("母亲节快乐，妈妈！", "Happy Mother's Day, Mum!"),
+          S("妈妈会做好吃的。", "Mum can cook yummy food."),
+          S("妈妈又棒又友善。", "Mum is great and nice."),
+          S("这张卡片是给妈妈的。", "This card is for Mum.", "listen"),
+          S("我爱我的妈妈。", "I love my mother."),
+          S("妈妈是厨师吗？", "Is Mum a cook?", "listen")
+        ],
+        "2b-u7": [
+          S("这棵树很高。", "The tree is tall."),
+          S("一片叶子正在落下。", "A leaf is falling."),
+          S("请给植物浇水。", "Please water the plant."),
+          S("我们在草地上玩吧。", "Let's play on the grass.", "listen"),
+          S("这朵花是红色的。", "The flower is red."),
+          S("这是一株植物。", "It's a plant.", "listen")
+        ],
+        "2b-u8": [
+          S("我们在湖边。", "We are near the lake."),
+          S("鱼在河里游泳。", "Fish swim in the river."),
+          S("我看见池塘里有一只青蛙。", "I see a frog in the pond."),
+          S("海很大。", "The sea is big.", "listen"),
+          S("鸭子会游泳。", "The duck can swim."),
+          S("鲨鱼危险吗？", "Is the shark dangerous?", "listen")
+        ],
+        "2b-u9": [
+          S("洗洗你的手。", "Wash, wash, wash your hands."),
+          S("吃饭前要洗手。", "Before eating, wash your hands."),
+          S("用肥皂把手洗干净。", "Use soap to make hands clean."),
+          S("不要用脏手吃饭。", "Don't eat with dirty hands.", "listen"),
+          S("便后要洗手。", "After using the toilet, wash your hands."),
+          S("你的手干净吗？", "Are your hands clean?", "listen")
+        ],
+        "2b-u10": [
+          S("刷牙，然后上床。", "Brush your teeth and then go to bed."),
+          S("给我读个故事。", "Read me a story."),
+          S("关灯，该睡觉了。", "It's time to sleep. Turn off the light."),
+          S("晚安，做个好梦。", "Good night. Sweet dreams.", "listen"),
+          S("我喝些牛奶，然后睡觉。", "I drink some milk, and then I sleep."),
+          S("上床睡觉。", "Go to bed.", "listen")
+        ],
+        "u0": [
+          S("你几岁了？", "How old are you?"),
+          S("她是我姐姐。", "She's my sister."),
+          S("我住在一所房子里。", "I live in a house."),
+          S("再见！回头见！", "Goodbye! See you!", "listen"),
+          S("你好吗？我很好，谢谢。", "How are you? I'm fine, thank you."),
+          S("这是我的猫。", "This is my cat.", "listen")
+        ],
+        "u1": [
+          S("看那个湖。", "Look at the lake."),
+          S("鸟儿住在森林里。", "The birds live in the forest."),
+          S("农民开拖拉机。", "The farmer drives a tractor."),
+          S("我淋浴，然后穿衣服。", "I have a shower, and then get dressed.", "listen"),
+          S("我们沿着河边走。", "We walk by the river."),
+          S("羊在草地上。", "The sheep are on the grass.", "listen")
+        ],
+        "u2": [
+          S("今天星期二。", "It's Tuesday."),
+          S("我星期六打羽毛球。", "I play badminton on Saturday."),
+          S("我从不迟到。", "I never am late."),
+          S("我有时听音乐。", "I sometimes listen to music.", "listen"),
+          S("星期五在星期四之后。", "Friday is after Thursday."),
+          S("我总是去游泳。", "I always go swimming.", "listen")
+        ],
+        "u3": [
+          S("我想成为一名老师。", "I want to be a teacher."),
+          S("牙医看我的牙齿。", "The dentist looks at my teeth."),
+          S("他留着直发。", "He has straight hair."),
+          S("消防员很勇敢。", "The firefighter is brave.", "listen"),
+          S("小丑有一个红鼻子。", "The clown has a red nose."),
+          S("厨师在厨房里。", "The cook is in the kitchen.", "listen")
+        ],
+        "u4": [
+          S("这是我阿姨。", "This is my aunt."),
+          S("我在浴室洗脸。", "I wash my face in the bathroom."),
+          S("厨房在楼下。", "The kitchen is downstairs."),
+          S("我们坐在阳台上。", "We sit on the balcony.", "listen"),
+          S("我的祖父母和我们住在一起。", "My grandparents live with us."),
+          S("别在楼梯上跑。", "Don't run on the stairs.", "listen")
+        ],
+        "u5": [
+          S("狮子会跑。", "A lion can run."),
+          S("熊猫吃叶子。", "A panda eats leaves."),
+          S("企鹅会游泳。", "A penguin can swim."),
+          S("鹦鹉会说话。", "A parrot can talk.", "listen"),
+          S("蝙蝠会飞。", "A bat can fly."),
+          S("熊会爬。", "A bear can climb.", "listen")
+        ],
+        "u6": [
+          S("今天多云。", "It's cloudy."),
+          S("刮风了，抓住帽子。", "It's windy. Hold your hat."),
+          S("下雪了，穿上靴子。", "It's snowing. Wear boots."),
+          S("看，彩虹！", "Look! A rainbow.", "listen"),
+          S("天晴，穿短袖。", "It's sunny. Wear a T-shirt."),
+          S("天冷，戴上围巾。", "It's cold. Wear a scarf.", "listen")
+        ],
+        "u7": [
+          S("我们做沙拉吧。", "Let's make a salad."),
+          S("你想要点奶酪吗？", "Would you like some cheese?"),
+          S("请切蔬菜。", "Please cut the vegetables."),
+          S("用意面叉吃意面。", "Eat the pasta with a fork.", "listen"),
+          S("把果汁倒进玻璃杯。", "Pour the juice into a glass."),
+          S("我会做三明治。", "I can make a sandwich.", "listen")
+        ],
+        "u8": [
+          S("医院在哪里？", "Where's the hospital?"),
+          S("我们去车站吧。", "Let's go to the station."),
+          S("我们在广场见面。", "We meet in the square."),
+          S("游乐场很好玩。", "The funfair is fun.", "listen"),
+          S("我们在咖啡馆见面吧。", "Let's meet at the cafe."),
+          S("我在游泳池游泳。", "I swim at the swimming pool.", "listen")
+        ],
+        "u9": [
+          S("我渴了。", "I'm thirsty."),
+          S("我害怕。", "I'm afraid."),
+          S("我们去露营吧。", "Let's go camping."),
+          S("这容易吗？是的，很容易。", "Is it easy? Yes, it's easy.", "listen"),
+          S("这个谜题很难。", "The puzzle is difficult."),
+          S("我很惊讶。", "I'm surprised.", "listen")
+        ]
+      },
+      grammar: {
+        "2a-u1": [
+          G("___ your teeth.", "Brush", ["Brushing", "Brushes", "To brushing"], "祈使句用动词原形。", "Brush your teeth."),
+          G("Don't ___ late.", "be", ["being", "is", "are"], "Don't + 动词原形。", "Don't be late."),
+          G("Are you ready? Yes, I ___.", "am", ["is", "are", "be"], "I am ready。", "Yes, I am."),
+          G("I get up, and then ___ breakfast.", "have", ["has", "having", "had have"], "and then 后仍用动词原形。", "I get up, and then have breakfast.")
+        ],
+        "2a-u2": [
+          G("The pencil ___ in the pencil case.", "is", ["are", "am", "be"], "单数用 is。", "The pencil is in the pencil case."),
+          G("Put the box ___ the desk.", "on", ["in the sky", "by season", "under sun only"], "on 表示在上面。", "Put the box on the desk."),
+          G("Are the books on the desk? Yes, they ___.", "are", ["is", "am", "be"], "they 用 are。", "Yes, they are."),
+          G("Where's = Where ___", "is", ["are", "am", "be"], "Where's 是 Where is 的缩写。", "Where is my pencil?")
+        ],
+        "2a-u3": [
+          G("I go to school ___ bike.", "by", ["on", "in", "at"], "by bike，不说 on bike。", "I go to school by bike."),
+          G("Dad ___ to work by car.", "goes", ["go", "going", "to go"], "第三人称单数用 goes。", "Dad goes to work by car."),
+          G("Don't say by ___ bus.", "a", ["the only always", "on", "foot"], "by 后不加 a/the。", "I go by bus."),
+          G("How do you go to the zoo? ___ bus.", "By", ["On", "In a", "At"], "回答方式用 By bus。", "By bus.")
+        ],
+        "2a-u4": [
+          G("Let's play ___.", "basketball", ["the basketball", "a basketball", "to basketball"], "play + 球类不加冠词。", "Let's play basketball."),
+          G("You should ___ sports shoes.", "wear", ["wearing", "wears", "to wearing"], "should + 动词原形。", "You should wear sports shoes."),
+          G("Can I have a go? Yes, of ___.", "course", ["bus", "foot", "season"], "Yes, of course.", "Yes, of course."),
+          G("I can run ___.", "fast", ["fastly always", "running fast can", "to fast"], "can 后动词原形，fast 可作副词。", "I can run fast.")
+        ],
+        "2a-u5": [
+          G("The moon ___ behind the cloud.", "is", ["are", "am", "be"], "单数用 is。", "The moon is behind the cloud."),
+          G("Look at the ___ star.", "little", ["littles", "a little the", "littling"], "little 修饰 star。", "Look at the little star."),
+          G("The stars are ___ in the sky.", "high", ["highs", "a high the", "highly the"], "high 描述位置。", "The stars are high in the sky."),
+          G("早上对太阳先生说：Good ___.", "morning", ["night only at dawn", "bus", "fruit"], "早上用 Good morning。", "Good morning.")
+        ],
+        "2a-u6": [
+          G("I see ___ dolphin.", "a", ["an sea", "the by", "on"], "辅音开头用 a。", "I see a dolphin."),
+          G("I like swimming ___ the sea.", "in", ["on foot", "by bus", "for mess"], "in the sea。", "I like swimming in the sea."),
+          G("Let's play hide-and-seek ___.", "together", ["the together", "by together", "on together"], "together 表示一起。", "Let's play hide-and-seek together."),
+          G("I like ___ hide-and-seek.", "playing", ["play to", "plays", "played like now"], "like + 动词-ing。", "I like playing hide-and-seek.")
+        ],
+        "2a-u7": [
+          G("It's ___ in spring.", "warm", ["a bus", "metro", "plate"], "季节天气用形容词。", "It's warm in spring."),
+          G("It's ___ in winter.", "cold", ["a kiwi", "a bus", "a shelf"], "冬天用 cold。", "It's cold in winter."),
+          G("I love to ___ swimming in summer.", "go", ["going", "goes", "went to"], "love to + 动词原形。", "I love to go swimming in summer."),
+          G("Which season do you like? I ___ autumn.", "like", ["likes I", "liking", "to like"], "I like ...", "I like autumn.")
+        ],
+        "2a-u8": [
+          G("I need ___ kiwi.", "the", ["a the kiwi bus", "on", "by"], "对话里常用 the。", "I need the kiwi."),
+          G("The apple ___ red.", "is", ["are", "am", "be"], "单数用 is。", "The apple is red."),
+          G("The banana is ___.", "yellow", ["a metro", "on foot", "a season"], "颜色用形容词。", "The banana is yellow."),
+          G("What else? I need the orange, ___.", "please", ["foot", "bus", "mess"], "请求加 please。", "I need the orange, please.")
+        ],
+        "2a-u9": [
+          G("What do you ___?", "see", ["seeing to", "saw do you", "sees what"], "What do you see?", "What do you see?"),
+          G("I ___ the fruit.", "taste", ["tasting to", "tastes I", "a taste bus"], "taste + 名词。", "I taste the fruit."),
+          G("I ___ the rain.", "hear", ["hearing to", "hears I", "a hear"], "hear 表示听见。", "I hear the rain."),
+          G("The grass is ___.", "soft", ["a bus", "on foot", "metro"], "形容词描述触感。", "The grass is soft.")
+        ],
+        "2a-u10": [
+          G("I can ___ a picture.", "draw", ["drawing", "draws", "to drawing"], "can + 动词原形。", "I can draw a picture."),
+          G("I love ___ books.", "reading", ["read", "to reading", "reads love"], "love + 动词-ing。", "I love reading books."),
+          G("I can take care ___ my dog.", "of", ["for bus", "on foot", "by"], "take care of。", "I can take care of my dog."),
+          G("What makes you ___?", "special", ["a bus", "on foot", "metro"], "special 表示特别的。", "What makes you special?")
+        ],
+        "2b-u1": [
+          G("I often ___ skating.", "go", ["going", "goes I", "to going"], "often 后动词原形。", "I often go skating."),
+          G("I skate ___ my dad.", "with", ["on foot", "by bus", "under"], "with 表示和...一起。", "I skate with my dad."),
+          G("Holiday time is ___ happy time.", "my", ["me", "I", "mine"], "my + 名词。", "Holiday time is my happy time."),
+          G("I often visit ___ museum.", "a", ["an bus", "the by", "on"], "a museum。", "I often visit a museum."),
+          G("Let's have ___ picnic.", "a", ["an bus", "the by", "on"], "a picnic。", "Let's have a picnic."),
+          G("I ___ fireworks.", "watch", ["watching", "watches I", "to watching"], "I watch ...", "I watch fireworks.")
+        ],
+        "2b-u2": [
+          G("I can wash ___ clothes.", "my", ["me", "I", "mine"], "my clothes。", "I can wash my clothes."),
+          G("Can you sweep the floor? Yes, I ___.", "can", ["am", "do floor", "sweeping"], "Can 问句用 can 回答。", "Yes, I can."),
+          G("Let's ___ the flowers.", "water", ["watering", "waters", "to watering"], "Let's + 动词原形。", "Let's water the flowers."),
+          G("I can make the ___.", "bed", ["bedding can", "beds I am", "a bed the can"], "make the bed 铺床。", "I can make the bed."),
+          G("Can you wash the dishes? No, I ___.", "can't", ["isn't", "don't can", "no can"], "否定回答 No, I can't.", "No, I can't."),
+          G("I can do the ___.", "housework", ["houseworking", "a housework the", "houseworks I"], "do the housework。", "I can do the housework.")
+        ],
+        "2b-u3": [
+          G("I ___ upset.", "am", ["is", "are", "be"], "I am ...", "I am upset."),
+          G("Are you angry? Yes, I ___.", "am", ["is", "are", "be"], "Are you ...? Yes, I am.", "Yes, I am."),
+          G("I'm excited. I ___ Hooray!", "shout", ["shouting", "shouts I", "to shouting"], "I shout ...", "I shout Hooray!"),
+          G("I'm happy. I clap ___ hands.", "my", ["me", "I", "mine"], "my hands。", "I clap my hands."),
+          G("Are you upset? Yes, I ___.", "am", ["is", "are", "be"], "Yes, I am.", "Yes, I am."),
+          G("How ___ you feel today?", "do", ["does I", "are feel", "is"], "How do you feel?", "How do you feel today?")
+        ],
+        "2b-u4": [
+          G("Can your robot walk? Yes, it ___.", "can", ["is walk", "does can", "cans"], "Can 问句用 can 回答。", "Yes, it can."),
+          G("I like ___.", "robots", ["robot the", "a robots", "roboting"], "like + 复数名词。", "I like robots."),
+          G("My robot can ___.", "dance", ["dancing", "dances can", "to dancing"], "can + 动词原形。", "My robot can dance."),
+          G("Can it play music? Yes, it ___.", "can", ["is music", "do can", "plays can"], "Yes, it can.", "Yes, it can."),
+          G("Talk ___ the baby.", "with", ["on foot", "by bus", "under"], "talk with。", "Talk with the baby."),
+          G("The robot ___ cool.", "is", ["are", "am", "be"], "单数用 is。", "The robot is cool.")
+        ],
+        "2b-u5": [
+          G("Do you want to play a game? Yes. Let's ___.", "play", ["playing", "plays", "to playing"], "Let's + 动词原形。", "Let's play."),
+          G("Share ___ toys.", "your", ["you", "yours", "you're"], "your + 名词。", "Share your toys."),
+          G("You can ___ it!", "do", ["doing", "does", "to doing"], "can + 动词原形。", "You can do it!"),
+          G("This is my ___ friend.", "new", ["news", "a new the", "newly"], "new 修饰 friend。", "This is my new friend."),
+          G("Let's ___.", "share", ["sharing", "shares", "to sharing"], "Let's + 动词原形。", "Let's share."),
+          G("Have a ___.", "go", ["going", "goes", "went"], "Have a go!", "Have a go!")
+        ],
+        "2b-u6": [
+          G("Happy Mother's Day, Mum! Thank ___.", "you", ["your", "yours", "you're"], "Thank you.", "Thank you!"),
+          G("Mum can cook yummy ___.", "food", ["foods can always", "a foods", "fooding"], "cook food。", "Mum can cook yummy food."),
+          G("Mum is great ___ nice.", "and", ["but bus", "on foot", "by"], "and 连接两个形容词。", "Mum is great and nice."),
+          G("This card is ___ Mum.", "for", ["by", "on foot", "under"], "for 表示给某人。", "This card is for Mum."),
+          G("I love ___ mother.", "my", ["me", "I", "mine"], "my mother。", "I love my mother."),
+          G("Is Mum a cook? Yes, she ___.", "is", ["are", "am", "be"], "Yes, she is.", "Yes, she is.")
+        ],
+        "2b-u7": [
+          G("The tree ___ tall.", "is", ["are", "am", "be"], "单数用 is。", "The tree is tall."),
+          G("A leaf ___ falling.", "is", ["are", "am", "be"], "正在落下用 is falling。", "A leaf is falling."),
+          G("Please ___ the plant.", "water", ["watering", "waters", "to watering"], "祈使句用动词原形。", "Please water the plant."),
+          G("Let's play ___ the grass.", "on", ["by bus", "on foot only", "for"], "on the grass。", "Let's play on the grass."),
+          G("The flower ___ red.", "is", ["are", "am", "be"], "单数用 is。", "The flower is red."),
+          G("It's ___ plant.", "a", ["an tree", "the by", "on"], "a plant。", "It's a plant.")
+        ],
+        "2b-u8": [
+          G("We are ___ the lake.", "near", ["a film", "a robot", "housework"], "near 表示在附近。", "We are near the lake."),
+          G("Fish swim ___ the river.", "in", ["on foot", "by bus", "for"], "in the river。", "Fish swim in the river."),
+          G("I see a frog ___ the pond.", "in", ["by bus", "on foot", "for mess"], "in the pond。", "I see a frog in the pond."),
+          G("The sea ___ big.", "is", ["are", "am", "be"], "单数用 is。", "The sea is big."),
+          G("The duck can ___.", "swim", ["swimming", "swims can", "to swimming"], "can + 动词原形。", "The duck can swim."),
+          G("Is the shark dangerous? Yes, it ___.", "is", ["are", "am", "be"], "Yes, it is.", "Yes, it is.")
+        ],
+        "2b-u9": [
+          G("Wash your ___.", "hands", ["hand the wash", "a hands", "handing"], "hands 用复数。", "Wash your hands."),
+          G("Before eating, ___ your hands.", "wash", ["washing", "washes", "to washing"], "祈使句用动词原形。", "Before eating, wash your hands."),
+          G("Use soap to make hands ___.", "clean", ["dirty always", "a robot", "angry"], "clean 表示干净。", "Use soap to make hands clean."),
+          G("Don't eat with ___ hands.", "dirty", ["clean don't always", "happy film", "robot"], "dirty hands 脏手。", "Don't eat with dirty hands."),
+          G("After using the toilet, wash your ___.", "hands", ["hand only", "a hands", "handing"], "wash your hands。", "After using the toilet, wash your hands."),
+          G("Are your hands clean? Yes, they ___.", "are", ["is", "am", "be"], "they 用 are。", "Yes, they are.")
+        ],
+        "2b-u10": [
+          G("Brush your teeth and then ___ to bed.", "go", ["going", "goes", "to going"], "and then 后动词原形。", "Brush your teeth and then go to bed."),
+          G("Read me a ___.", "story", ["storying", "a stories", "stories a"], "a story。", "Read me a story."),
+          G("Turn ___ the light.", "off", ["on always at sleep", "by", "foot"], "turn off 关掉。", "Turn off the light."),
+          G("Good night. Sweet ___.", "dreams", ["dreaming", "a dream the", "dream"], "Sweet dreams.", "Sweet dreams."),
+          G("I drink some milk, and then I ___.", "sleep", ["sleeping", "sleeps I", "to sleeping"], "and then 后动词原形。", "I drink some milk, and then I sleep."),
+          G("Go to ___.", "bed", ["the metro", "a film", "a shark"], "Go to bed.", "Go to bed.")
+        ],
+        "u0": [
+          G("How old are you? I'm ___.", "eight", ["a farm", "Monday", "soup"], "用数字回答年龄。", "I'm eight."),
+          G("Who's she? She's ___ sister.", "my", ["me", "I", "mine"], "my sister。", "She's my sister."),
+          G("How are you? I'm fine, thank ___.", "you", ["your", "yours", "you're"], "thank you。", "I'm fine, thank you."),
+          G("This is ___ cat.", "my", ["me", "I", "mine"], "my cat。", "This is my cat."),
+          G("Goodbye! See ___!", "you", ["your", "yours", "you're"], "See you!", "See you!"),
+          G("I live ___ a house.", "in", ["on Monday", "by soup", "at ticket"], "live in a house。", "I live in a house."),
+          G("Are you happy? Yes, I ___.", "am", ["is", "are", "be"], "Yes, I am.", "Yes, I am.")
+        ],
+        "u1": [
+          G("Look at the ___.", "lake", ["laking", "a lakes", "lake's I"], "Look at + 名词。", "Look at the lake."),
+          G("The birds live ___ the forest.", "in", ["on Monday", "by soup", "at ticket"], "in the forest。", "The birds live in the forest."),
+          G("The farmer ___ a tractor.", "drives", ["drive", "driving", "to drive"], "第三人称单数加 s。", "The farmer drives a tractor."),
+          G("I have a shower, and then ___ dressed.", "get", ["gets", "getting", "to getting"], "and then 后动词原形。", "I have a shower, and then get dressed."),
+          G("We walk ___ the river.", "by", ["on Monday only", "at ticket", "for soup"], "by the river 在河边。", "We walk by the river."),
+          G("The sheep ___ on the grass.", "are", ["is", "am", "be"], "sheep 复数意义用 are。", "The sheep are on the grass."),
+          G("I live on a ___.", "farm", ["Monday", "ticket", "soup"], "live on a farm。", "I live on a farm.")
+        ],
+        "u2": [
+          G("It's ___.", "Tuesday", ["a farm", "soup", "a ticket"], "It's + 星期。", "It's Tuesday."),
+          G("I play badminton ___ Saturday.", "on", ["in Monday", "at soup", "by ticket"], "星期前用 on。", "I play badminton on Saturday."),
+          G("I never ___ late.", "am", ["is", "are Monday", "be ticket"], "I am / I never am。二年级也常见 I'm never late。", "I am never late."),
+          G("I sometimes listen ___ music.", "to", ["at Monday", "on soup", "by ticket"], "listen to。", "I sometimes listen to music."),
+          G("Friday is ___ Thursday.", "after", ["before always", "on soup", "by ticket"], "after 在...之后。", "Friday is after Thursday."),
+          G("I always go ___.", "swimming", ["swim always go", "to swimming go", "swam"], "go swimming。", "I always go swimming."),
+          G("What day is it today? It's ___.", "Monday", ["a farm", "soup", "a ticket"], "回答星期。", "It's Monday.")
+        ],
+        "u3": [
+          G("I want to be a ___.", "teacher", ["Monday", "farm", "soup"], "want to be + 职业。", "I want to be a teacher."),
+          G("The dentist looks ___ my teeth.", "at", ["on Monday", "by soup", "for ticket"], "look at。", "The dentist looks at my teeth."),
+          G("He ___ straight hair.", "has", ["have", "having", "is have"], "he 用 has。", "He has straight hair."),
+          G("The firefighter ___ brave.", "is", ["are", "am", "be"], "单数用 is。", "The firefighter is brave."),
+          G("The clown has a red ___.", "nose", ["nosing", "noses a", "nosed"], "a red nose。", "The clown has a red nose."),
+          G("The cook is ___ the kitchen.", "in", ["on Monday", "by soup", "at ticket"], "in the kitchen。", "The cook is in the kitchen."),
+          G("She has ___ hair.", "curly", ["Monday", "soup", "ticket"], "curly hair。", "She has curly hair.")
+        ],
+        "u4": [
+          G("This is my ___.", "aunt", ["Monday", "tractor", "ticket"], "This is my + 家人。", "This is my aunt."),
+          G("I wash my face ___ the bathroom.", "in", ["on Monday", "by soup", "at ticket"], "in the bathroom。", "I wash my face in the bathroom."),
+          G("The kitchen is ___.", "downstairs", ["a soup", "a Monday", "a tractor"], "downstairs 楼下。", "The kitchen is downstairs."),
+          G("We sit ___ the balcony.", "on", ["in Monday", "by soup", "at ticket"], "on the balcony。", "We sit on the balcony."),
+          G("My grandparents ___ with us.", "live", ["lives", "living", "to living"], "复数主语用动词原形。", "My grandparents live with us."),
+          G("Don't ___ on the stairs.", "run", ["running", "runs", "to running"], "Don't + 动词原形。", "Don't run on the stairs."),
+          G("Let's take the ___.", "lift", ["Monday", "cow", "fork"], "take the lift。", "Let's take the lift.")
+        ],
+        "u5": [
+          G("A lion can ___.", "run", ["running", "runs can", "to running"], "can + 动词原形。", "A lion can run."),
+          G("A panda ___ leaves.", "eats", ["eat", "eating", "to eat"], "第三人称单数加 s。", "A panda eats leaves."),
+          G("A penguin can ___.", "swim", ["swimming", "swims can", "to swimming"], "can + 动词原形。", "A penguin can swim."),
+          G("A parrot can ___.", "talk", ["talking", "talks can", "to talking"], "can + 动词原形。", "A parrot can talk."),
+          G("A bat can ___.", "fly", ["flying", "flies can", "to flying"], "can + 动词原形。", "A bat can fly."),
+          G("A bear can ___.", "climb", ["climbing", "climbs can", "to climbing"], "can + 动词原形。", "A bear can climb."),
+          G("A bird can ___.", "fly", ["flying", "flies can", "to flying"], "can + 动词原形。", "A bird can fly.")
+        ],
+        "u6": [
+          G("It's ___.", "cloudy", ["a farm", "Monday soup", "a ticket"], "天气用形容词。", "It's cloudy."),
+          G("It's windy. Hold ___ hat.", "your", ["you", "yours", "you're"], "your hat。", "Hold your hat."),
+          G("It's snowing. Wear ___.", "boots", ["shorts only", "a T-shirt only", "Monday"], "下雪穿靴子。", "It's snowing. Wear boots."),
+          G("Look! A ___.", "rainbow", ["Monday", "ticket", "farm"], "A rainbow.", "Look! A rainbow."),
+          G("It's sunny. Wear a ___.", "T-shirt", ["heavy coat always", "Monday", "ticket"], "晴天可穿 T-shirt。", "It's sunny. Wear a T-shirt."),
+          G("It's cold. Wear a ___.", "scarf", ["shorts only", "Monday", "ticket"], "天冷戴围巾。", "It's cold. Wear a scarf."),
+          G("What's the weather like? It's ___.", "sunny", ["a farm", "Monday", "a ticket"], "回答天气。", "It's sunny.")
+        ],
+        "u7": [
+          G("Let's make a ___.", "salad", ["Monday", "farm", "ticket"], "make a salad。", "Let's make a salad."),
+          G("Would you like some cheese? Yes, ___.", "please", ["tractor", "Monday", "lift"], "Yes, please.", "Yes, please."),
+          G("Please ___ the vegetables.", "cut", ["cutting", "cuts", "to cutting"], "祈使句用动词原形。", "Please cut the vegetables."),
+          G("Eat the pasta with a ___.", "fork", ["ticket", "map", "Monday"], "with a fork。", "Eat the pasta with a fork."),
+          G("Pour the juice into a ___.", "glass", ["Monday", "farm", "ticket"], "into a glass。", "Pour the juice into a glass."),
+          G("I can make a ___.", "sandwich", ["Monday", "tractor", "ticket"], "can + 动词原形。", "I can make a sandwich."),
+          G("Can I have some soup? Here you ___.", "are", ["is", "am", "be"], "Here you are.", "Here you are.")
+        ],
+        "u8": [
+          G("Where's the hospital? It's ___ the park.", "next to", ["on Monday", "by soup", "at ticket only"], "next to 在旁边。", "It's next to the park."),
+          G("Let's go to the ___.", "station", ["Monday", "tractor", "lion"], "go to + 地点。", "Let's go to the station."),
+          G("We meet ___ the square.", "in", ["on Monday only", "by soup", "at ticket farm"], "in the square。", "We meet in the square."),
+          G("The funfair ___ fun.", "is", ["are", "am", "be"], "单数用 is。", "The funfair is fun."),
+          G("Let's meet ___ the cafe.", "at", ["on Monday farm", "by soup", "in ticket only"], "meet at the cafe。", "Let's meet at the cafe."),
+          G("I swim ___ the swimming pool.", "at", ["on Monday farm", "by soup", "in ticket only"], "at the swimming pool。", "I swim at the swimming pool."),
+          G("I need a ___.", "ticket", ["farm", "cow", "Monday"], "a ticket。", "I need a ticket.")
+        ],
+        "u9": [
+          G("I'm ___. I want some water.", "thirsty", ["a ticket", "Monday", "a map"], "thirsty 表示渴。", "I'm thirsty."),
+          G("I'm ___.", "afraid", ["a ticket", "Monday", "a map"], "afraid 表示害怕。", "I'm afraid."),
+          G("Let's go ___.", "camping", ["camp to go", "a camping", "camped let's"], "go camping。", "Let's go camping."),
+          G("Is it easy? Yes, it's ___.", "easy", ["a tractor", "Monday", "a spoon"], "easy 容易。", "Yes, it's easy."),
+          G("The puzzle ___ difficult.", "is", ["are", "am", "be"], "单数用 is。", "The puzzle is difficult."),
+          G("I'm ___.", "surprised", ["a ticket", "Monday", "a map"], "surprised 惊讶。", "I'm surprised."),
+          G("The holiday is ___.", "exciting", ["a tractor", "a spoon", "a Monday"], "exciting 令人兴奋。", "The holiday is exciting.")
+        ]
+      }
+    };
+    function normText(s) {
+      return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    }
+    function contentKey(kind, item) {
+      if (kind === "phrase") return "p|" + normText(item.answer) + "|" + normText(item.prompt);
+      if (kind === "sentence") return "s|" + normText(item.en);
+      if (kind === "grammar") return "g|" + normText(item.q);
+      return "w|" + normText(item.en);
+    }
+    function coreText(kind, item) {
+      if (kind === "phrase") return normText(item.answer);
+      if (kind === "sentence") return normText(item.en);
+      if (kind === "grammar") return normText(item.speak || item.answer);
+      return normText(item.en);
+    }
+    function pushSkill(kind, id, item) {
+      if (!SKILLS[kind][id]) SKILLS[kind][id] = [];
+      var key = contentKey(kind, item);
+      for (var i = 0; i < SKILLS[kind][id].length; i++) {
+        if (contentKey(kind, SKILLS[kind][id][i]) === key) return false;
+      }
+      SKILLS[kind][id].push(item);
+      return true;
+    }
+    function distract(correct, pool, n) {
+      var out = [];
+      pool.forEach(function (x) {
+        if (x !== correct && out.indexOf(x) < 0) out.push(x);
+      });
+      for (var i = out.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = out[i]; out[i] = out[j]; out[j] = t;
+      }
+      return out.slice(0, n || 3);
+    }
+    ["phrase", "sentence", "grammar"].forEach(function (kind) {
+      Object.keys(MORE[kind]).forEach(function (id) {
+        (MORE[kind][id] || []).forEach(function (item) { pushSkill(kind, id, item); });
+      });
+    });
+    (function expandSkillsFromWords() {
+      var seasonActs = {
+        spring: [["see pretty flowers", "看漂亮的花"], ["go to the park", "去公园"]],
+        summer: [["go swimming", "去游泳"], ["rest under trees", "在树下休息"]],
+        autumn: [["eat tasty fruit", "吃美味水果"], ["see the leaves", "看树叶"]],
+        winter: [["play with snow", "玩雪"], ["make a snowman", "堆雪人"]]
+      };
+      var weather = { spring: "warm", summer: "hot", autumn: "cool", winter: "cold" };
+      var seasonZh = { spring: "春天", summer: "夏天", autumn: "秋天", winter: "冬天" };
+      var weatherZh = { warm: "温暖的", hot: "热的", cool: "凉爽的", cold: "冷的" };
+      Object.keys(seasonActs).forEach(function (season) {
+        var others = Object.keys(seasonActs).filter(function (x) { return x !== season; });
+        pushSkill("phrase", "2a-u7", P("喜欢哪个季节", "Which season do you like?", "I like " + season + ".",
+          others.map(function (x) { return "I like " + x + "."; }), "I like " + season + "."));
+        pushSkill("sentence", "2a-u7", S("我喜欢" + seasonZh[season] + "。", "I like " + season + "."));
+        pushSkill("phrase", "2a-u7", P(seasonZh[season] + "天气", "It's ... in " + season + ".", weather[season],
+          distract(weather[season], ["warm", "hot", "cool", "cold", "a bus", "a plate"], 3),
+          "It's " + weather[season] + " in " + season + "."));
+        pushSkill("sentence", "2a-u7", S(seasonZh[season] + "是" + weatherZh[weather[season]] + "。", "It's " + weather[season] + " in " + season + "."));
+        seasonActs[season].forEach(function (pair) {
+          pushSkill("phrase", "2a-u7", P(seasonZh[season] + "喜欢做什么", "I love to ... in " + season + ".", pair[0],
+            distract(pair[0], ["make a snowman", "go swimming", "eat tasty fruit", "see pretty flowers", "wash my teeth", "take the underground"], 3),
+            "I love to " + pair[0] + " in " + season + "."));
+          pushSkill("sentence", "2a-u7", S("我爱在" + seasonZh[season] + pair[1] + "。", "I love to " + pair[0] + " in " + season + "."));
+        });
+        pushSkill("grammar", "2a-u7", G("I like ___.", season, distract(season, ["spring", "summer", "autumn", "winter", "a bus"], 3), "I like + 季节。", "I like " + season + "."));
+        pushSkill("grammar", "2a-u7", G("It's ___ in " + season + ".", weather[season], distract(weather[season], ["warm", "hot", "cool", "cold", "a bus"], 3), "季节天气用形容词。", "It's " + weather[season] + " in " + season + "."));
+      });
+
+      var fruits = [
+        ["apple", "苹果", "🍎"], ["pear", "梨", "🍐"], ["banana", "香蕉", "🍌"],
+        ["grape", "葡萄", "🍇"], ["orange", "橙子", "🍊"], ["kiwi", "猕猴桃", "🥝"]
+      ];
+      fruits.forEach(function (f) {
+        var wrongNeed = distract("I need the " + f[0] + ".", fruits.map(function (x) { return "I need the " + x[0] + "."; }).concat(["I need the metro.", "I need the snow."]), 3);
+        pushSkill("phrase", "2a-u8", P("做水果盘需要什么", "What do you need?", "I need the " + f[0] + ".", wrongNeed, "I need the " + f[0] + "."));
+        pushSkill("sentence", "2a-u8", S("我需要" + f[1] + "。", "I need the " + f[0] + ".", "pic", { pic: f[2] }));
+        pushSkill("grammar", "2a-u8", G("I need the ___.", f[0], distract(f[0], fruits.map(function (x) { return x[0]; }).concat(["metro", "snow"]), 3), "I need the + 水果。", "I need the " + f[0] + "."));
+      });
+      [["red", "红色的", "apple"], ["yellow", "黄色的", "banana"], ["sweet", "甜的", "orange"], ["yummy", "美味的", "fruit"]].forEach(function (row) {
+        pushSkill("phrase", "2a-u8", P("说说水果", "The " + row[2] + " is ...", row[0] + ".", distract(row[0] + ".", ["a bus.", "on foot.", "a metro.", "behind a season."], 3), "The " + row[2] + " is " + row[0] + "."));
+        pushSkill("sentence", "2a-u8", S(row[2] + "是" + row[1] + "。", "The " + row[2] + " is " + row[0] + "."));
+      });
+
+      var vehicles = [
+        ["bus", "公交车"], ["car", "小汽车"], ["bike", "自行车"], ["train", "火车"],
+        ["metro", "地铁"], ["taxi", "出租车"], ["plane", "飞机"]
+      ];
+      vehicles.forEach(function (v) {
+        pushSkill("phrase", "2a-u3", P("怎么去学校", "How do you go to school?", "I go to school by " + v[0] + ".",
+          distract("I go to school by " + v[0] + ".", vehicles.map(function (x) { return "I go to school by " + x[0] + "."; }).concat(["I go to school on foot.", "I like school."]), 3),
+          "I go to school by " + v[0] + "."));
+        pushSkill("sentence", "2a-u3", S("我坐" + v[1] + "去学校。", "I go to school by " + v[0] + "."));
+        pushSkill("grammar", "2a-u3", G("I go to school ___ " + v[0] + ".", "by", ["on", "in", "at"], "by + 交通工具。", "I go to school by " + v[0] + "."));
+      });
+      pushSkill("phrase", "2a-u3", P("步行上学", "How do you go to school?", "I go to school on foot.", ["I go to school by foot.", "I go to school in foot.", "I go to school at foot."], "I go to school on foot."));
+      pushSkill("sentence", "2a-u3", S("我步行去学校。", "I go to school on foot."));
+
+      var sports = [["football", "足球"], ["basketball", "篮球"], ["ping-pong", "乒乓球"]];
+      sports.forEach(function (sp) {
+        pushSkill("phrase", "2a-u4", P("一起运动", "Let's play ...", sp[0] + "!", distract(sp[0] + "!", sports.map(function (x) { return "the " + x[0] + "!"; }).concat(["a football!", "to basketball!"]), 3), "Let's play " + sp[0] + "!"));
+        pushSkill("sentence", "2a-u4", S("我们打/踢" + sp[1] + "吧！", "Let's play " + sp[0] + "!"));
+        pushSkill("grammar", "2a-u4", G("Let's play ___.", sp[0], distract(sp[0], ["football", "basketball", "ping-pong", "the football", "a basketball"], 3), "play + 球类不加冠词。", "Let's play " + sp[0] + "."));
+      });
+
+      var roomPuts = [
+        ["toys", "玩具", "in the box", "盒子里"],
+        ["books", "书", "on the shelf", "架子上"],
+        ["ball", "球", "under the bed", "床底下"],
+        ["box", "盒子", "on the desk", "书桌上"],
+        ["pencil", "铅笔", "in the pencil case", "铅笔盒里"]
+      ];
+      roomPuts.forEach(function (row) {
+        pushSkill("phrase", "2a-u2", P("整理房间", "Put the " + row[0] + " ...", row[2] + ".", distract(row[2] + ".", ["in the sky.", "under the sun.", "by the season.", "on the teeth."], 3), "Put the " + row[0] + " " + row[2] + "."));
+        pushSkill("sentence", "2a-u2", S("把" + row[1] + "放在" + row[3] + "。", "Put the " + row[0] + " " + row[2] + "."));
+      });
+
+      var morningActs = [
+        ["Get up!", "起床！", "get up"],
+        ["Brush your teeth.", "刷牙。", "brush your teeth"],
+        ["Wash your face.", "洗脸。", "wash your face"],
+        ["Get dressed.", "穿衣服。", "get dressed"],
+        ["Have breakfast.", "吃早饭。", "have breakfast"]
+      ];
+      morningActs.forEach(function (row) {
+        pushSkill("phrase", "2a-u1", P("早上该做什么", "该说哪一句？", row[0], distract(row[0], morningActs.map(function (x) { return x[0]; }).concat(["Good night!", "Let's play football!"]), 3), row[0]));
+        pushSkill("sentence", "2a-u1", S(row[1], row[0]));
+      });
+
+      var seaAnimals = [["dolphin", "海豚"], ["seahorse", "海马"], ["clownfish", "小丑鱼"]];
+      seaAnimals.forEach(function (a) {
+        pushSkill("phrase", "2a-u6", P("海里看到什么", "What do you see?", "I see a " + a[0] + ".", distract("I see a " + a[0] + ".", seaAnimals.map(function (x) { return "I see a " + x[0] + "."; }).concat(["I hear a bus.", "I am a fruit."]), 3), "I see a " + a[0] + "."));
+        pushSkill("sentence", "2a-u6", S("我看到一只" + a[1] + "。", "I see a " + a[0] + "."));
+      });
+
+      var skyThings = [["sun", "太阳"], ["moon", "月亮"], ["star", "星星"], ["cloud", "云"]];
+      skyThings.forEach(function (t) {
+        pushSkill("phrase", "2a-u5", P("找一找", "Where's the " + t[0] + "?", "It's behind the cloud.", distract("It's behind the cloud.", ["It's in the apple.", "It's a bus.", "It's on foot."], 3), "Where's the " + t[0] + "?"));
+        pushSkill("sentence", "2a-u5", S(t[1] + "在哪里？", "Where's the " + t[0] + "?"));
+      });
+
+      var senses = [
+        ["hear", "hear the birds", "听见鸟叫"],
+        ["see", "see a bird", "看见一只鸟"],
+        ["smell", "smell the flowers", "闻到花香"],
+        ["taste", "taste the fruit", "尝尝水果"],
+        ["touch", "touch the grass", "摸摸草地"]
+      ];
+      senses.forEach(function (s) {
+        pushSkill("phrase", "2a-u9", P("用感官说一说", "What do you " + s[0] + "?", "I " + s[1] + ".", distract("I " + s[1] + ".", senses.map(function (x) { return "I " + x[1] + "."; }).concat(["I am a bus."]), 3), "I " + s[1] + "."));
+        pushSkill("sentence", "2a-u9", S("我" + s[2] + "。", "I " + s[1] + "."));
+      });
+
+      var canDo = [
+        ["run", "跑"], ["jump", "跳"], ["draw a picture", "画画"],
+        ["read books", "读书"], ["do kung fu", "练功夫"], ["make breakfast", "做早饭"]
+      ];
+      canDo.forEach(function (c) {
+        pushSkill("phrase", "2a-u10", P("介绍自己", "Look at me. I can ...", c[0] + ".", distract(c[0] + ".", canDo.map(function (x) { return x[0] + "."; }).concat(["a bus.", "the metro."]), 3), "I can " + c[0] + "."));
+        pushSkill("sentence", "2a-u10", S("我会" + c[1] + "。", "I can " + c[0] + "."));
+        pushSkill("grammar", "2a-u10", G("I can ___.", c[0].split(" ")[0], distract(c[0].split(" ")[0], ["run", "jump", "draw", "read", "running", "to run"], 3), "can 后接动词原形。", "I can " + c[0] + "."));
+      });
+
+      var feelings = [["happy", "高兴"], ["excited", "兴奋"], ["upset", "难过"], ["angry", "生气"]];
+      feelings.forEach(function (f) {
+        pushSkill("phrase", "2b-u3", P("问心情", "How do you feel?", "I'm " + f[0] + ".", distract("I'm " + f[0] + ".", feelings.map(function (x) { return "I'm " + x[0] + "."; }).concat(["I'm a bus."]), 3), "I'm " + f[0] + "."));
+        pushSkill("sentence", "2b-u3", S("我很" + f[1] + "。", "I'm " + f[0] + "."));
+        pushSkill("grammar", "2b-u3", G("I ___ " + f[0] + ".", "am", ["is", "are", "be"], "I am + 情绪词。", "I am " + f[0] + "."));
+      });
+
+      var chores = [
+        ["clean the room", "打扫房间"], ["wash my clothes", "洗衣服"], ["cook rice", "煮饭"],
+        ["sweep the floor", "扫地"], ["make the bed", "铺床"], ["water the flowers", "浇花"]
+      ];
+      chores.forEach(function (c) {
+        pushSkill("phrase", "2b-u2", P("家务能力", "Can you " + c[0] + "?", "Yes, I can.", ["Yes, I am.", "No, I'm a film.", "Yes, floor can I."], "Yes, I can."));
+        pushSkill("sentence", "2b-u2", S("我会" + c[1] + "。", "I can " + c[0] + "."));
+        pushSkill("grammar", "2b-u2", G("I can ___.", c[0].split(" ")[0], distract(c[0].split(" ")[0], ["clean", "wash", "cook", "sweep", "cleaning", "to wash"], 3), "can + 动词原形。", "I can " + c[0] + "."));
+      });
+
+      var notNoun = {
+        warm: 1, hot: 1, cool: 1, cold: 1, tidy: 1, where: 1, play: 1, see: 1, swim: 1, need: 1,
+        yummy: 1, sweet: 1, red: 1, yellow: 1, blue: 1, soft: 1, wonderful: 1, special: 1, great: 1,
+        happy: 1, excited: 1, upset: 1, angry: 1, little: 1, high: 1, behind: 1, twinkle: 1,
+        morning: 1, afternoon: 1, night: 1, run: 1, jump: 1, draw: 1, read: 1, make: 1,
+        clean: 1, wash: 1, cook: 1, sweep: 1, water: 1, share: 1, talk: 1, sing: 1, dance: 1,
+        hear: 1, smell: 1, taste: 1, touch: 1, nice: 1, love: 1, dirty: 1, sleep: 1, drink: 1, eat: 1
+      };
+      UNITS.forEach(function (unit) {
+        var nouns = unit.words.filter(function (word) {
+          if (word.en.indexOf(" ") >= 0 || word.en.indexOf("-") >= 0) return false;
+          if (!/^[A-Za-z]+$/.test(word.en)) return false;
+          return !notNoun[word.en.toLowerCase()];
+        });
+        nouns.forEach(function (word) {
+          var wrong = distract(word.en, nouns.map(function (x) { return x.en; }).concat(["bus", "Monday", "ticket", "robot"]), 3);
+          pushSkill("phrase", unit.id, P("认一认：" + word.zh, "What's this?", word.en, wrong, word.en));
+          var article = /^[aeiou]/i.test(word.en) ? "an " : "a ";
+          pushSkill("sentence", unit.id, S("这是" + word.zh + "。", "It's " + article + word.en + "."));
+        });
+      });
+
+      Object.keys(SKILLS.sentence).forEach(function (id) {
+        SKILLS.sentence[id].forEach(function (item, idx) {
+          if ((item.type || "build") === "build" && idx % 4 === 3) item.type = "listen";
+        });
+      });
+    })();
+    var PRAISE = ["Great!", "Nice!", "Brilliant!", "Good job!", "Super!", "Well done!"];
+    var MODE_NAMES = {
+      phrase: "常用语", sentence: "句子", grammar: "语法", skillmix: "综合闯关",
+      listen: "听音选词", pic: "看图选词", match: "单词翻牌", spell: "拼单词", mix: "单词混合"
+    };
+    var state = {
+      track: "2a",
+      unitId: "all",
+      mode: "phrase",
+      score: 0, streak: 0, maxStreak: 0, done: 0, correct: 0,
+      roundSize: 8, current: null, locked: false, match: null, spell: null, build: null,
+      deckKey: "", queue: { phrase: [], sentence: [], grammar: [], words: [] }, lastKey: {},
+      usedRound: { phrase: {}, sentence: {}, grammar: {}, words: {} },
+      seenSession: { phrase: {}, sentence: {}, grammar: {}, words: {}, core: {} }
+    };
+
+    function w(en, zh, pic) { return { en: en, zh: zh, pic: pic }; }
+    function unitsOfTrack(track) {
+      return UNITS.filter(function (u) { return u.track === track; });
+    }
+    function unitById(id) {
+      for (var i = 0; i < UNITS.length; i++) if (UNITS[i].id === id) return UNITS[i];
+      return unitsOfTrack(state.track)[0] || UNITS[0];
+    }
+    function currentWords() {
+      if (state.unitId === "all") {
+        var all = [];
+        unitsOfTrack(state.track).forEach(function (u) { all = all.concat(u.words); });
+        return all;
+      }
+      return unitById(state.unitId).words.slice();
+    }
+    function currentSkills(kind) {
+      var bank = SKILLS[kind] || {};
+      if (state.unitId === "all") {
+        var all = [];
+        unitsOfTrack(state.track).forEach(function (u) { all = all.concat(bank[u.id] || []); });
+        return all;
+      }
+      return (bank[state.unitId] || []).slice();
+    }
+    function isWordMode(mode) {
+      return mode === "listen" || mode === "pic" || mode === "match" || mode === "spell" || mode === "mix";
+    }
+    function shuffle(arr) {
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+      }
+      return arr;
+    }
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function uniqueByContent(kind, list) {
+      var seen = {};
+      return list.filter(function (item) {
+        var key = contentKey(kind, item);
+        if (seen[key]) return false;
+        seen[key] = 1;
+        return true;
+      });
+    }
+    function uniqueWords(list) {
+      return uniqueByContent("words", list);
+    }
+    function availablePool(kind, pool) {
+      pool = uniqueByContent(kind, pool);
+      if (!state.usedRound[kind]) state.usedRound[kind] = {};
+      if (!state.seenSession[kind]) state.seenSession[kind] = {};
+      if (!state.seenSession.core) state.seenSession.core = {};
+      var fresh = pool.filter(function (item) {
+        var key = contentKey(kind, item);
+        var core = coreText(kind, item);
+        if (state.usedRound[kind][key]) return false;
+        if (state.seenSession[kind][key]) return false;
+        if (state.mode === "skillmix" && core && state.seenSession.core[core]) return false;
+        return true;
+      });
+      if (fresh.length) return fresh;
+      // 本玩法本轮还没出完，但会话里刚出过：清会话，仍避开本轮已出
+      state.seenSession[kind] = {};
+      if (state.mode === "skillmix") state.seenSession.core = {};
+      fresh = pool.filter(function (item) { return !state.usedRound[kind][contentKey(kind, item)]; });
+      if (fresh.length) return fresh;
+      state.usedRound[kind] = {};
+      return pool.slice();
+    }
+    function refillQueue(kind, pool) {
+      var q = shuffle(pool.slice());
+      if (q.length > 1 && state.lastKey[kind] && contentKey(kind, q[0]) === state.lastKey[kind]) {
+        var t = q[0]; q[0] = q[1]; q[1] = t;
+      }
+      state.queue[kind] = q;
+    }
+    function drawFrom(kind, pool) {
+      var left = availablePool(kind, pool);
+      if (!left.length) return null;
+      var leftKeys = {};
+      left.forEach(function (item) { leftKeys[contentKey(kind, item)] = 1; });
+      state.queue[kind] = (state.queue[kind] || []).filter(function (item) {
+        return leftKeys[contentKey(kind, item)];
+      });
+      if (!state.queue[kind].length) refillQueue(kind, left);
+      var item = state.queue[kind].shift();
+      if (!item) return null;
+      var key = contentKey(kind, item);
+      var core = coreText(kind, item);
+      state.usedRound[kind][key] = 1;
+      state.seenSession[kind][key] = 1;
+      if (core) state.seenSession.core[core] = 1;
+      state.lastKey[kind] = key;
+      return item;
+    }
+    function drawSkill(kind) {
+      return drawFrom(kind, currentSkills(kind));
+    }
+    function drawWord(pool) {
+      return drawFrom("words", uniqueWords(pool || currentWords()));
+    }
+    function uniqueSkillCount(kind) {
+      return uniqueByContent(kind, currentSkills(kind)).length;
+    }
+    function poolSizeForMode(mode) {
+      if (mode === "phrase") return uniqueSkillCount("phrase");
+      if (mode === "sentence") return uniqueSkillCount("sentence");
+      if (mode === "grammar") return uniqueSkillCount("grammar");
+      if (mode === "skillmix") {
+        var seen = {};
+        ["phrase", "sentence", "grammar"].forEach(function (kind) {
+          uniqueByContent(kind, currentSkills(kind)).forEach(function (item) {
+            var core = coreText(kind, item) || contentKey(kind, item);
+            seen[core] = 1;
+          });
+        });
+        return Object.keys(seen).length;
+      }
+      if (mode === "match") return Math.min(6, uniqueWords(currentWords()).length);
+      return uniqueWords(currentWords()).length;
+    }
+    function pickSkillMixMode() {
+      var modes = ["phrase", "sentence", "grammar"].filter(function (kind) {
+        return availablePool(kind, currentSkills(kind)).length > 0;
+      });
+      return pick(modes.length ? modes : ["phrase", "sentence", "grammar"]);
+    }
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+      });
+    }
+    function speak(text) {
+      try {
+        if (!window.speechSynthesis) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-GB";
+        u.rate = 0.88;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+    function confetti(n) {
+      var box = $("fx");
+      var colors = ["#1d4f8b", "#2a9d8f", "#f0a202", "#d64545"];
+      for (var i = 0; i < n; i++) {
+        var bit = document.createElement("i");
+        bit.className = "bit";
+        bit.style.left = Math.random() * 100 + "vw";
+        bit.style.background = colors[i % colors.length];
+        bit.style.animationDuration = 0.9 + Math.random() * 0.6 + "s";
+        box.appendChild(bit);
+        setTimeout(function (el) { el.remove(); }.bind(null, bit), 1500);
+      }
+    }
+    function showScorePop(n) {
+      var el = $("scorePop");
+      el.textContent = "+" + n;
+      el.classList.remove("show");
+      void el.offsetWidth;
+      el.classList.add("show");
+    }
+    function loadBest() {
+      try {
+        return {
+          score: Number(localStorage.getItem("pu2_best_score") || 0),
+          streak: Number(localStorage.getItem("pu2_best_streak") || 0),
+          learned: JSON.parse(localStorage.getItem("pu2_learned") || "[]")
+        };
+      } catch (e) {
+        return { score: 0, streak: 0, learned: [] };
+      }
+    }
+    function saveBest() {
+      var b = loadBest();
+      try {
+        if (state.score > b.score) localStorage.setItem("pu2_best_score", String(state.score));
+        if (state.maxStreak > b.streak) localStorage.setItem("pu2_best_streak", String(state.maxStreak));
+      } catch (e) {}
+      refreshHome();
+    }
+    function markLearned(en) {
+      var b = loadBest();
+      if (b.learned.indexOf(en) < 0) b.learned.push(en);
+      try { localStorage.setItem("pu2_learned", JSON.stringify(b.learned)); } catch (e) {}
+    }
+    function refreshHome() {
+      var b = loadBest();
+      $("bestScore").textContent = b.score;
+      $("bestStreak").textContent = b.streak;
+      $("learnedCount").textContent = b.learned.length;
+      var sentences = currentSkills("sentence");
+      var seed = new Date().toISOString().slice(0, 10).split("-").reduce(function (s, x) { return s + Number(x); }, 0);
+      var item = sentences[seed % Math.max(1, sentences.length)];
+      $("dailyTip").textContent = item ? ("今日句子： " + item.en + "  ·  " + item.zh) : "今日句子加载中…";
+    }
+    function renderTracks() {
+      var box = $("trackRow");
+      box.innerHTML = TRACKS.map(function (t) {
+        return '<button type="button" class="track-btn' + (state.track === t.id ? " active" : "") + '" data-track="' + t.id + '">' +
+          esc(t.name) + "</button>";
+      }).join("");
+      box.querySelectorAll("[data-track]").forEach(function (btn) {
+        btn.onclick = function () {
+          state.track = btn.getAttribute("data-track");
+          state.unitId = "all";
+          renderTracks();
+          renderUnits();
+          refreshHome();
+        };
+      });
+    }
+    function renderUnits() {
+      var box = $("unitGrid");
+      var html = unitsOfTrack(state.track).map(function (u) {
+        return '<button type="button" class="unit-btn' + (state.unitId === u.id ? " active" : "") + '" data-unit="' + u.id + '"><b>' +
+          esc(u.name) + "</b><span>" + esc(u.title) + "</span></button>";
+      }).join("");
+      html += '<button type="button" class="unit-btn' + (state.unitId === "all" ? " active" : "") + '" data-unit="all"><b>本册混合</b><span>Mix this book</span></button>';
+      box.innerHTML = html;
+      box.querySelectorAll("[data-unit]").forEach(function (btn) {
+        btn.onclick = function () {
+          state.unitId = btn.getAttribute("data-unit");
+          renderUnits();
+          refreshHome();
+        };
+      });
+    }
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(function (el) { el.classList.remove("active"); });
+      $(id).classList.add("active");
+    }
+    function updateStats() {
+      $("score").textContent = state.score;
+      $("streak").textContent = state.streak;
+      $("done").textContent = state.done;
+      var pct;
+      if (state.mode === "match" && state.match) {
+        var pairs = state.match.cards.filter(function (c) { return c.done && c.kind === "en"; }).length;
+        pct = Math.min(100, pairs / Math.max(1, state.match.need || 6) * 100);
+      } else {
+        pct = Math.min(100, state.done / Math.max(1, state.roundSize) * 100);
+      }
+      $("progressFill").style.width = pct + "%";
+    }
+    function resetRun() {
+      state.score = 0; state.streak = 0; state.maxStreak = 0; state.done = 0; state.correct = 0;
+      state.locked = false; state.match = null; state.spell = null; state.build = null; state.current = null;
+      state.usedRound = { phrase: {}, sentence: {}, grammar: {}, words: {} };
+      $("resultCard").classList.remove("show");
+      $("stamp").classList.remove("show");
+      $("btnNext").hidden = true;
+      $("btnSkip").hidden = false;
+      $("feedback").textContent = "";
+      $("feedback").className = "feedback";
+      $("btnSpeak").hidden = true;
+    }
+    function startMode(mode) {
+      var key = state.track + "|" + state.unitId + "|" + mode;
+      if (state.deckKey !== key) {
+        state.deckKey = key;
+        state.queue = { phrase: [], sentence: [], grammar: [], words: [] };
+        state.lastKey = {};
+        state.seenSession = { phrase: {}, sentence: {}, grammar: {}, words: {}, core: {} };
+      }
+      resetRun();
+      state.mode = mode;
+      state.roundSize = Math.max(1, Math.min(8, poolSizeForMode(mode) || 8));
+      var u = state.unitId === "all" ? { name: "本册混合", title: TRACKS.filter(function (t) { return t.id === state.track; })[0].name } : unitById(state.unitId);
+      $("unitBadge").textContent = u.name + " · " + u.title;
+      $("modeTitle").textContent = MODE_NAMES[mode] || mode;
+      showScreen("screen-play");
+      if (mode === "match") startMatch();
+      else nextQuestion();
+    }
+    function nextQuestion() {
+      if (state.mode === "match") return;
+      state.locked = false;
+      $("feedback").textContent = "";
+      $("feedback").className = "feedback";
+      $("btnNext").hidden = true;
+      $("stamp").classList.remove("show");
+      $("resultCard").classList.remove("show");
+      $("cheer").textContent = state.streak >= 3 ? PRAISE[state.streak % PRAISE.length] : "听一听，想一想！";
+      var mode = state.mode;
+      if (mode === "skillmix") mode = pickSkillMixMode();
+      if (mode === "mix") mode = pick(["listen", "pic", "spell"]);
+      if (mode === "phrase") return nextPhrase();
+      if (mode === "sentence") return nextSentence();
+      if (mode === "grammar") return nextGrammar();
+      if (mode === "spell") return nextSpell();
+      nextChoice(mode);
+    }
+    function choiceButtons(options, key) {
+      return '<div class="choice-grid" id="choiceGrid">' +
+        options.map(function (o) {
+          return '<button type="button" class="choice" data-key="' + esc(o[key]) + '">' + esc(o.label) + "</button>";
+        }).join("") + "</div>";
+    }
+    function bindChoice(correct, onPick) {
+      $("choiceGrid").onclick = function (e) {
+        var btn = e.target.closest(".choice");
+        if (!btn || state.locked) return;
+        var got = btn.getAttribute("data-key");
+        var ok = got === correct;
+        btn.classList.add(ok ? "ok" : "bad");
+        if (!ok) {
+          Array.prototype.forEach.call($("choiceGrid").children, function (el) {
+            if (el.getAttribute("data-key") === correct) el.classList.add("ok");
+          });
+        }
+        onPick(ok, got);
+      };
+    }
+    function nextPhrase() {
+      var pool = currentSkills("phrase");
+      if (!pool.length) return nextChoice("listen");
+      var item = drawSkill("phrase");
+      if (!item) return nextChoice("listen");
+      var opts = [{ key: item.answer, label: item.answer }];
+      shuffle(item.wrong.slice()).forEach(function (w) {
+        if (opts.length < 4 && w !== item.answer) opts.push({ key: w, label: w });
+      });
+      shuffle(opts);
+      state.current = { kind: "phrase", speak: item.speak || item.answer, hint: item.answer, label: item.answer };
+      $("promptLabel").textContent = item.scene;
+      $("prompt").className = "prompt talk";
+      $("prompt").textContent = item.prompt;
+      var speakPrompt = /[A-Za-z]/.test(item.prompt) && item.prompt.indexOf("...") < 0;
+      $("btnSpeak").hidden = !speakPrompt;
+      if (speakPrompt) speak(item.prompt);
+      $("inputArea").innerHTML = choiceButtons(opts, "key");
+      bindChoice(item.answer, function (ok) {
+        speak(item.answer);
+        markDone(ok, ok ? item.answer : ("应说：" + item.answer));
+      });
+      updateStats();
+    }
+    function nextSentence() {
+      var pool = currentSkills("sentence");
+      if (!pool.length) return nextChoice("listen");
+      var item = drawSkill("sentence");
+      if (!item) return nextChoice("listen");
+      if (item.type === "listen") return nextSentenceListen(item);
+      if (item.type === "pic") return nextSentencePic(item);
+      nextSentenceBuild(item);
+    }
+    function nextSentenceListen(item) {
+      var pool = currentSkills("sentence");
+      var opts = [{ key: item.zh, label: item.zh }];
+      shuffle(pool).forEach(function (x) {
+        if (opts.length < 4 && x.zh !== item.zh) opts.push({ key: x.zh, label: x.zh });
+      });
+      shuffle(opts);
+      state.current = { kind: "sentence", speak: item.en, hint: item.en + " = " + item.zh, label: item.en };
+      $("promptLabel").textContent = "听句子，选出意思";
+      $("prompt").className = "prompt";
+      $("prompt").innerHTML = "🔊";
+      $("btnSpeak").hidden = false;
+      speak(item.en);
+      $("inputArea").innerHTML = choiceButtons(opts, "key");
+      bindChoice(item.zh, function (ok) {
+        speak(item.en);
+        markDone(ok, ok ? (item.en + " = " + item.zh) : ("再听：" + item.en + " = " + item.zh));
+      });
+      updateStats();
+    }
+    function nextSentencePic(item) {
+      var pool = currentSkills("sentence");
+      var opts = [{ key: item.en, label: item.en }];
+      shuffle(pool).forEach(function (x) {
+        if (opts.length < 4 && x.en !== item.en) opts.push({ key: x.en, label: x.en });
+      });
+      shuffle(opts);
+      state.current = { kind: "sentence", speak: item.en, hint: item.en, label: item.en };
+      $("promptLabel").textContent = "看图，选出正确句子";
+      $("prompt").className = "prompt";
+      $("prompt").innerHTML = '<span class="pic">' + esc(item.pic || "🖼️") + "</span>" + esc(item.zh);
+      $("btnSpeak").hidden = true;
+      $("inputArea").innerHTML = choiceButtons(opts, "key");
+      bindChoice(item.en, function (ok) {
+        speak(item.en);
+        markDone(ok, ok ? item.en : ("正确句子：" + item.en));
+      });
+      updateStats();
+    }
+    function nextSentenceBuild(item) {
+      var tiles = shuffle(item.tokens.slice());
+      state.current = { kind: "build", speak: item.en, hint: item.en, label: item.en };
+      state.build = { need: item.tokens.slice(), got: [], used: {} };
+      $("promptLabel").textContent = "按顺序点词块，连成句子";
+      $("prompt").className = "prompt talk";
+      $("prompt").textContent = item.zh;
+      $("btnSpeak").hidden = false;
+      speak(item.en);
+      renderBuild(tiles);
+      updateStats();
+    }
+    function renderBuild(tiles) {
+      var b = state.build;
+      $("inputArea").innerHTML =
+        '<div class="spell-wrap"><div class="built-row" id="builtRow">' +
+        b.got.map(function (t) { return '<span class="chunk">' + esc(t) + "</span>"; }).join("") +
+        '</div><div class="chunk-row" id="chunkRow">' +
+        tiles.map(function (t, idx) {
+          return '<button type="button" class="chunk' + (b.used[idx] ? " used" : "") + '" data-i="' + idx + '">' + esc(t) + "</button>";
+        }).join("") +
+        '</div><div class="play-actions" style="margin-top:10px"><button class="btn btn-muted" id="btnBuildClear" type="button">重来</button></div></div>';
+      $("chunkRow").onclick = function (e) {
+        var btn = e.target.closest(".chunk");
+        if (!btn || state.locked || btn.classList.contains("used")) return;
+        var idx = btn.getAttribute("data-i");
+        b.used[idx] = 1;
+        b.got.push(tiles[idx]);
+        renderBuild(tiles);
+        if (b.got.length === b.need.length) {
+          var ok = b.got.join(" ") === b.need.join(" ");
+          speak(state.current.speak);
+          markDone(ok, ok ? state.current.speak : ("正确句子：" + state.current.speak));
+        }
+      };
+      $("btnBuildClear").onclick = function () {
+        if (state.locked) return;
+        b.got = [];
+        b.used = {};
+        renderBuild(tiles);
+      };
+    }
+    function nextGrammar() {
+      var pool = currentSkills("grammar");
+      if (!pool.length) return nextChoice("listen");
+      var item = drawSkill("grammar");
+      if (!item) return nextChoice("listen");
+      var opts = [{ key: item.answer, label: item.answer }];
+      shuffle(item.wrong.slice()).forEach(function (w) {
+        if (opts.length < 4 && w !== item.answer) opts.push({ key: w, label: w });
+      });
+      shuffle(opts);
+      state.current = { kind: "grammar", speak: item.speak, hint: item.tip, label: item.speak };
+      $("promptLabel").textContent = "选出合适的用法";
+      $("prompt").className = "prompt talk";
+      $("prompt").textContent = item.q;
+      $("btnSpeak").hidden = true;
+      $("inputArea").innerHTML = choiceButtons(opts, "key");
+      bindChoice(item.answer, function (ok) {
+        speak(item.speak);
+        markDone(ok, (ok ? "对了。" : "再记一下。") + item.tip);
+      });
+      updateStats();
+    }
+    function nextChoice(mode) {
+      var words = currentWords();
+      var target = drawWord(words);
+      if (!target) target = pick(words);
+      var opts = [target];
+      shuffle(words).forEach(function (x) {
+        if (opts.length < 4 && x.en !== target.en) opts.push(x);
+      });
+      shuffle(opts);
+      state.current = { kind: mode, word: target, options: opts };
+      $("prompt").className = "prompt";
+      $("promptLabel").textContent = mode === "listen" ? "听一听，选出正确单词" : "看图，选出正确单词";
+      $("btnSpeak").hidden = mode !== "listen";
+      if (mode === "listen") {
+        $("prompt").innerHTML = "🔊";
+        speak(target.en);
+      } else {
+        $("prompt").innerHTML = '<span class="pic">' + esc(target.pic) + "</span>";
+      }
+      $("inputArea").innerHTML = '<div class="choice-grid" id="choiceGrid">' +
+        opts.map(function (o) {
+          return '<button type="button" class="choice" data-en="' + esc(o.en) + '">' +
+            (mode === "pic" ? esc(o.en) : ('<span class="pic">' + esc(o.pic) + "</span>" + esc(o.en))) +
+            "</button>";
+        }).join("") + "</div>";
+      $("choiceGrid").onclick = function (e) {
+        var btn = e.target.closest(".choice");
+        if (!btn || state.locked) return;
+        var got = btn.getAttribute("data-en");
+        var ok = got === target.en;
+        btn.classList.add(ok ? "ok" : "bad");
+        if (!ok) {
+          Array.prototype.forEach.call($("choiceGrid").children, function (el) {
+            if (el.getAttribute("data-en") === target.en) el.classList.add("ok");
+          });
+        }
+        speak(target.en);
+        markDone(ok, ok ? (target.en + " = " + target.zh) : ("再记一下：" + target.en + " = " + target.zh));
+      };
+      updateStats();
+    }
+    function nextSpell() {
+      var pool = currentWords().filter(function (x) { return /^[A-Za-z]+$/.test(x.en.replace(/-/g, "")); });
+      if (!pool.length) pool = currentWords();
+      var target = drawWord(pool);
+      if (!target) target = pick(pool);
+      var raw = target.en.replace(/[^A-Za-z]/g, "").toLowerCase();
+      if (raw.length < 2) raw = "cat";
+      var letters = raw.split("");
+      var extras = "abcdefghijklmnopqrstuvwxyz".split("").filter(function (ch) { return letters.indexOf(ch) < 0; });
+      shuffle(extras);
+      var tiles = shuffle(letters.concat(extras.slice(0, Math.min(3, extras.length))));
+      state.current = { kind: "spell", word: target, raw: raw };
+      state.spell = { need: raw, got: "", used: {} };
+      $("prompt").className = "prompt";
+      $("promptLabel").textContent = "看图听词，按顺序点字母";
+      $("btnSpeak").hidden = false;
+      $("prompt").innerHTML = '<span class="pic">' + esc(target.pic) + "</span>" + esc(target.zh);
+      speak(target.en);
+      renderSpell(tiles);
+      updateStats();
+    }
+    function renderSpell(tiles) {
+      var sp = state.spell;
+      var slots = "";
+      for (var i = 0; i < sp.need.length; i++) slots += '<div class="slot">' + esc(sp.got[i] || "") + "</div>";
+      $("inputArea").innerHTML =
+        '<div class="spell-wrap"><div class="spell-slots" id="spellSlots">' + slots + '</div>' +
+        '<div class="letter-row" id="letterRow">' +
+        tiles.map(function (ch, idx) {
+          return '<button type="button" class="letter' + (sp.used[idx] ? " used" : "") + '" data-i="' + idx + '" data-ch="' + ch + '">' + ch + "</button>";
+        }).join("") +
+        '</div><div class="play-actions" style="margin-top:10px"><button class="btn btn-muted" id="btnSpellClear" type="button">重来</button></div></div>';
+      $("letterRow").onclick = function (e) {
+        var btn = e.target.closest(".letter");
+        if (!btn || state.locked || btn.classList.contains("used")) return;
+        var idx = btn.getAttribute("data-i");
+        if (sp.got.length >= sp.need.length) return;
+        sp.used[idx] = 1;
+        sp.got += btn.getAttribute("data-ch");
+        renderSpell(tiles);
+        if (sp.got.length === sp.need.length) {
+          var ok = sp.got === sp.need;
+          speak(state.current.word.en);
+          markDone(ok, ok ? (state.current.word.en + " = " + state.current.word.zh) : ("正确拼写是 " + state.current.word.en));
+        }
+      };
+      $("btnSpellClear").onclick = function () {
+        if (state.locked) return;
+        sp.got = "";
+        sp.used = {};
+        renderSpell(tiles);
+      };
+    }
+    function markDone(ok, msg) {
+      state.locked = true;
+      state.done += 1;
+      if (ok) {
+        state.correct += 1;
+        var bonus = 10 + Math.min(state.streak, 6) * 3;
+        state.streak += 1;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        state.score += bonus;
+        $("stamp").textContent = state.streak >= 5 ? "连击" : "正确";
+        $("stamp").classList.add("show");
+        $("cheer").textContent = pick(PRAISE);
+        showScorePop(bonus);
+        if (state.current) markLearned(state.current.label || (state.current.word && state.current.word.en) || "");
+        if (state.streak === 3 || state.streak === 5) confetti(18);
+        if (state.done < state.roundSize) {
+          setTimeout(function () { if (state.locked && state.done < state.roundSize) nextQuestion(); }, 850);
+        }
+      } else {
+        state.streak = 0;
+        $("cheer").textContent = "再听一遍，记住它";
+      }
+      $("feedback").className = ok ? "feedback ok" : "feedback bad";
+      $("feedback").textContent = msg;
+      updateStats();
+      saveBest();
+      if (state.done >= state.roundSize) finishRound();
+      else if (!ok) {
+        $("btnNext").hidden = false;
+        $("btnNext").textContent = "下一题";
+      }
+    }
+    function finishRound() {
+      state.locked = true;
+      $("btnNext").hidden = false;
+      $("btnNext").textContent = "再来一轮";
+      $("btnSkip").hidden = true;
+      var acc = state.correct / Math.max(1, state.done);
+      var stars = acc >= 0.85 ? 3 : acc >= 0.6 ? 2 : 1;
+      $("titleName").textContent = stars === 3 ? "英语小达人" : stars === 2 ? (isWordMode(state.mode) ? "单词小能手" : "句子小能手") : "继续加油";
+      $("stars").textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
+      $("resultText").innerHTML = "本轮得分 <b>" + state.score + "</b> · 答对 <b>" + state.correct + "/" + state.done +
+        "</b> · 最长连对 <b>" + state.maxStreak + "</b>";
+      $("resultCard").classList.add("show");
+      $("feedback").className = "feedback ok";
+      $("feedback").textContent = "本轮完成，看看成绩！";
+      confetti(stars >= 3 ? 40 : 24);
+      saveBest();
+    }
+    function startMatch() {
+      var words = [];
+      var pool = uniqueWords(currentWords());
+      while (words.length < Math.min(6, pool.length)) {
+        var next = drawWord(pool);
+        if (!next) break;
+        if (!words.some(function (w) { return w.en === next.en; })) words.push(next);
+      }
+      if (!words.length) words = pool.slice(0, Math.min(6, pool.length));
+      var cards = [];
+      words.forEach(function (item, i) {
+        cards.push({ key: "p" + i, kind: "en", text: item.en, word: item, open: false, done: false });
+        cards.push({ key: "p" + i, kind: "zh", text: item.zh, word: item, open: false, done: false });
+      });
+      shuffle(cards);
+      state.match = { cards: cards, opened: [], busy: false, need: words.length };
+      $("promptLabel").textContent = "翻开英文和中文，配成一对";
+      $("prompt").className = "prompt";
+      $("prompt").textContent = "Match!";
+      $("btnSpeak").hidden = true;
+      renderMatch();
+      updateStats();
+    }
+    function renderMatch() {
+      var m = state.match;
+      if (!m) return;
+      var html = '<div class="match-grid" id="matchGrid">';
+      m.cards.forEach(function (c, idx) {
+        var cls = "mcard";
+        if (c.done) cls += " done";
+        else if (c.open) cls += " open";
+        if (c.flip) cls += " flip";
+        html += '<button type="button" class="' + cls + '" data-i="' + idx + '">' +
+          (c.open || c.done ? esc(c.text) : "?") + "</button>";
+      });
+      html += "</div>";
+      $("inputArea").innerHTML = html;
+      $("matchGrid").onclick = onMatchClick;
+      m.cards.forEach(function (c) { c.flip = false; });
+    }
+    function onMatchClick(e) {
+      var btn = e.target.closest("[data-i]");
+      if (!btn) return;
+      var m = state.match;
+      if (!m || m.busy) return;
+      var idx = Number(btn.getAttribute("data-i"));
+      var card = m.cards[idx];
+      if (!card || card.open || card.done) return;
+      card.open = true;
+      card.flip = true;
+      if (card.kind === "en") speak(card.text);
+      m.opened.push(idx);
+      renderMatch();
+      if (m.opened.length < 2) return;
+      m.busy = true;
+      var i0 = m.opened[0], i1 = m.opened[1];
+      var a = m.cards[i0], b = m.cards[i1];
+      var ok = a.key === b.key && a.kind !== b.kind;
+      setTimeout(function () {
+        a = m.cards[i0]; b = m.cards[i1];
+        if (ok) {
+          a.done = b.done = true;
+          a.open = b.open = true;
+          a.flip = b.flip = true;
+          state.correct += 1;
+          state.done += 1;
+          var bonus = 12 + Math.min(state.streak, 6) * 2;
+          state.streak += 1;
+          if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+          state.score += bonus;
+          showScorePop(bonus);
+          $("cheer").textContent = pick(PRAISE);
+          $("feedback").className = "feedback ok";
+          $("feedback").textContent = "配对成功：" + (a.kind === "en" ? a.text : b.text);
+          markLearned((a.word && a.word.en) || a.text);
+          if (state.streak % 3 === 0) confetti(14);
+        } else {
+          a.open = false; b.open = false;
+          a.flip = true; b.flip = true;
+          state.done += 1;
+          state.streak = 0;
+          $("cheer").textContent = "不是一对，再记一下";
+          $("feedback").className = "feedback bad";
+          $("feedback").textContent = "翻回去再试";
+        }
+        m.opened = [];
+        m.busy = false;
+        updateStats();
+        saveBest();
+        renderMatch();
+        if (!m.cards.some(function (c) { return !c.done; })) finishRound();
+      }, ok ? 280 : 650);
+    }
+
+    document.querySelectorAll("[data-start]").forEach(function (btn) {
+      btn.onclick = function () {
+        speak("Let's go");
+        startMode(btn.getAttribute("data-start"));
+      };
+    });
+    $("btnHome").onclick = function () {
+      try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+      showScreen("screen-home");
+      refreshHome();
+    };
+    $("btnSpeak").onclick = function () {
+      if (state.current) speak(state.current.speak || (state.current.word && state.current.word.en) || "");
+    };
+    $("btnNext").onclick = function () {
+      if (state.mode === "match") {
+        if (state.done && $("resultCard").classList.contains("show")) startMode("match");
+        else startMatch();
+        return;
+      }
+      if (state.done >= state.roundSize) startMode(state.mode);
+      else nextQuestion();
+    };
+    $("btnSkip").onclick = function () {
+      if (state.mode === "match" || state.locked) {
+        if (state.locked && state.done >= state.roundSize) startMode(state.mode);
+        return;
+      }
+      var cur = state.current || {};
+      var word = cur.word;
+      var msg = cur.hint || (word ? (word.en + " = " + word.zh) : "已跳过");
+      markDone(false, "先记下：" + msg);
+    };
+    $("mascot").onclick = function () {
+      var text = $("dailyTip").textContent.replace(/^今日句子：\s*/, "").split("·")[0].trim();
+      speak(text || "Good morning");
+    };
+
+    renderTracks();
+    renderUnits();
+    refreshHome();
+  </script>
+</body>
+</html>
