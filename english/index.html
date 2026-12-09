@@ -2190,15 +2190,143 @@
         return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
       });
     }
-    function speak(text) {
+    var ttsAudio = null;
+    var ttsUnlocked = false;
+    var ttsSeq = 0;
+    var ttsFallbackTimer = null;
+    var SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+
+    function getTtsAudio() {
+      if (!ttsAudio) {
+        ttsAudio = new Audio();
+        ttsAudio.preload = "auto";
+        ttsAudio.setAttribute("playsinline", "");
+        ttsAudio.setAttribute("webkit-playsinline", "");
+      }
+      return ttsAudio;
+    }
+
+    function unlockAudio() {
+      if (ttsUnlocked) return;
       try {
-        if (!window.speechSynthesis) return;
-        window.speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = "en-GB";
-        u.rate = 0.88;
-        window.speechSynthesis.speak(u);
+        var a = getTtsAudio();
+        a.src = SILENT_WAV;
+        a.volume = 0.01;
+        var p = a.play();
+        if (p && typeof p.then === "function") {
+          p.then(function () {
+            a.pause();
+            a.volume = 1;
+            ttsUnlocked = true;
+          }).catch(function () {
+            a.volume = 1;
+          });
+        } else {
+          ttsUnlocked = true;
+          a.volume = 1;
+        }
       } catch (e) {}
+    }
+
+    function stopSpeak() {
+      ttsSeq++;
+      if (ttsFallbackTimer) {
+        clearTimeout(ttsFallbackTimer);
+        ttsFallbackTimer = null;
+      }
+      if (ttsAudio) {
+        try {
+          ttsAudio.onplaying = null;
+          ttsAudio.onerror = null;
+          ttsAudio.pause();
+        } catch (e) {}
+      }
+      try {
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+      } catch (e) {}
+    }
+
+    function pickEnglishVoice() {
+      try {
+        if (!window.speechSynthesis || !window.speechSynthesis.getVoices) return null;
+        var voices = window.speechSynthesis.getVoices() || [];
+        var exactGb = voices.find(function (v) { return /^en[-_]GB/i.test(v.lang || ""); });
+        if (exactGb) return exactGb;
+        var exactUs = voices.find(function (v) { return /^en[-_]US/i.test(v.lang || ""); });
+        if (exactUs) return exactUs;
+        return voices.find(function (v) { return /^en\b/i.test(v.lang || ""); }) || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function speakBySystem(cleanText, seq) {
+      try {
+        if (seq !== ttsSeq || !window.speechSynthesis) return;
+        window.speechSynthesis.cancel();
+        setTimeout(function () {
+          if (seq !== ttsSeq) return;
+          try {
+            var u = new SpeechSynthesisUtterance(cleanText);
+            var voice = pickEnglishVoice();
+            if (voice) {
+              u.voice = voice;
+              u.lang = voice.lang;
+            } else {
+              u.lang = "en-US";
+            }
+            u.rate = 0.88;
+            window.speechSynthesis.speak(u);
+          } catch (e) {}
+        }, 60);
+      } catch (e) {}
+    }
+
+    function speak(text) {
+      var clean = String(text || "").replace(/_+/g, " ").replace(/\s+/g, " ").trim();
+      if (!clean) return;
+      stopSpeak();
+      var seq = ttsSeq;
+      var started = false;
+      var fellBack = false;
+
+      function fallback() {
+        if (fellBack || started || seq !== ttsSeq) return;
+        fellBack = true;
+        if (ttsFallbackTimer) {
+          clearTimeout(ttsFallbackTimer);
+          ttsFallbackTimer = null;
+        }
+        speakBySystem(clean, seq);
+      }
+
+      try {
+        var a = getTtsAudio();
+        a.volume = 1;
+        a.onplaying = function () {
+          if (seq !== ttsSeq) return;
+          started = true;
+          ttsUnlocked = true;
+          if (ttsFallbackTimer) {
+            clearTimeout(ttsFallbackTimer);
+            ttsFallbackTimer = null;
+          }
+        };
+        a.onerror = function () {
+          fallback();
+        };
+        a.src = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(clean) + "&type=1";
+        ttsFallbackTimer = setTimeout(fallback, 2200);
+        var p = a.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            fallback();
+          });
+        }
+      } catch (e) {
+        fallback();
+      }
     }
     function confetti(n) {
       var box = $("fx");
@@ -2747,12 +2875,13 @@
 
     document.querySelectorAll("[data-start]").forEach(function (btn) {
       btn.onclick = function () {
-        speak("Let's go");
+        var beforeSeq = ttsSeq;
         startMode(btn.getAttribute("data-start"));
+        if (ttsSeq === beforeSeq) unlockAudio();
       };
     });
     $("btnHome").onclick = function () {
-      try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+      stopSpeak();
       showScreen("screen-home");
       refreshHome();
     };
