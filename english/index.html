@@ -198,10 +198,116 @@
       .match-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .choice { min-height: 70px; font-size: .95rem; }
     }
+    .pet-box {
+      margin: 10px auto 0;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #fffdf6 0%, #f5f9ff 100%);
+      border: 1px solid #dbe6f3;
+      text-align: left;
+    }
+    .pet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .pet-head strong { color: var(--brand); }
+    .pet-next { font-size: 12px; color: var(--muted); }
+    .pet-bar {
+      height: 8px;
+      margin: 7px 0 9px;
+      border-radius: 999px;
+      background: #e4ecf5;
+      overflow: hidden;
+    }
+    .pet-bar i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f0a202, #2a9d8f);
+      transition: width .35s ease;
+    }
+    .pet-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .pet-item {
+      border: 1.5px solid #dce6f2;
+      border-radius: 12px;
+      background: #fff;
+      padding: 6px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+      font-family: inherit;
+    }
+    .pet-item:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--brand); }
+    .pet-item.active {
+      border-color: var(--brand);
+      background: #eaf3ff;
+      box-shadow: 0 2px 8px rgba(29, 79, 139, 0.14);
+    }
+    .pet-item.locked {
+      opacity: .55;
+      background: #f3f6fa;
+      cursor: default;
+    }
+    .pet-emoji { display: block; font-size: 22px; line-height: 1.15; }
+    .pet-name { display: block; font-size: 11px; color: var(--ink); margin-top: 2px; font-weight: 600; }
+    .pet-need { display: block; font-size: 10px; color: var(--muted); }
+    .play-title-wrap { display: flex; align-items: center; gap: 8px; }
+    .play-pet {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fff7e0;
+      border: 2px solid #f0c36d;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .hop { animation: petHop .45s ease; }
+    @keyframes petHop {
+      0% { transform: scale(1) translateY(0); }
+      35% { transform: scale(1.18) translateY(-7px); }
+      70% { transform: scale(0.95) translateY(1px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    .evolve-toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translate(-50%, -120%);
+      z-index: 60;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1d4f8b, #2a9d8f);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(22, 50, 79, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.2), opacity .3s ease;
+      white-space: nowrap;
+    }
+    .evolve-toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
   <div class="fx" id="fx"></div>
+  <div class="evolve-toast" id="evolveToast"></div>
   <div class="app">
     <section id="screen-home" class="screen active">
       <div class="hero">
@@ -211,6 +317,7 @@
         <p>先选课内或课外，再选单元。默认本册混合，重复更少；同一句不会换个玩法再出一遍。</p>
         <div class="best-pill">历史最高分 <strong id="bestScore">0</strong> · 最长连对 <strong id="bestStreak">0</strong> · 已学 <strong id="learnedCount">0</strong> 条</div>
         <div class="daily-tip" id="dailyTip">今日句子加载中…</div>
+        <div class="pet-box" id="petBox"></div>
         <div class="track-row" id="trackRow"></div>
         <div class="unit-grid" id="unitGrid"></div>
         <p class="skill-note">常用语练该说什么，句子练听懂和连词成句，语法练课本里的用法。</p>
@@ -238,9 +345,12 @@
       <div class="play-shell">
         <div class="stamp" id="stamp">正确</div>
         <div class="topbar">
-          <div>
-            <div class="mode-name" id="modeTitle">听音选词</div>
-            <span class="range-badge" id="unitBadge">Unit 1</span>
+          <div class="play-title-wrap">
+            <span class="play-pet" id="playPet" title="我的小伙伴">🦊</span>
+            <div>
+              <div class="mode-name" id="modeTitle">听音选词</div>
+              <span class="range-badge" id="unitBadge">Unit 1</span>
+            </div>
           </div>
           <div class="stats">
             <span>得分 <strong id="score">0</strong></span>
@@ -2366,16 +2476,122 @@
       void el.offsetWidth;
       el.classList.add("show");
     }
+    var PETS = [
+      { id: "fox", emoji: "🦊", name: "小狐狸", need: 0 },
+      { id: "chick", emoji: "🐣", name: "小鸡仔", need: 5 },
+      { id: "rabbit", emoji: "🐰", name: "小兔子", need: 12 },
+      { id: "panda", emoji: "🐼", name: "大熊猫", need: 25 },
+      { id: "lion", emoji: "🦁", name: "小狮子", need: 40 },
+      { id: "dolphin", emoji: "🐬", name: "小海豚", need: 60 },
+      { id: "unicorn", emoji: "🦄", name: "独角兽", need: 85 },
+      { id: "dragon", emoji: "🐉", name: "小龙王", need: 120 }
+    ];
+    var evolveToastTimer = null;
+
     function loadBest() {
       try {
         return {
           score: Number(localStorage.getItem("pu2_best_score") || 0),
           streak: Number(localStorage.getItem("pu2_best_streak") || 0),
-          learned: JSON.parse(localStorage.getItem("pu2_learned") || "[]")
+          learned: JSON.parse(localStorage.getItem("pu2_learned") || "[]"),
+          totalRight: Number(localStorage.getItem("pu2_total_right") || 0),
+          petId: localStorage.getItem("pu2_pet_id") || ""
         };
       } catch (e) {
-        return { score: 0, streak: 0, learned: [] };
+        return { score: 0, streak: 0, learned: [], totalRight: 0, petId: "" };
       }
+    }
+    function highestUnlockedPet(totalRight) {
+      var best = PETS[0];
+      PETS.forEach(function (p) {
+        if (totalRight >= p.need) best = p;
+      });
+      return best;
+    }
+    function currentPet(b) {
+      var info = b || loadBest();
+      var chosen = PETS.find(function (p) { return p.id === info.petId && info.totalRight >= p.need; });
+      return chosen || highestUnlockedPet(info.totalRight);
+    }
+    function hopEl(el) {
+      if (!el) return;
+      el.classList.remove("hop");
+      void el.offsetWidth;
+      el.classList.add("hop");
+    }
+    function showEvolveToast(pet) {
+      var el = $("evolveToast");
+      if (!el) return;
+      el.textContent = "✨ 变身成功！解锁 " + pet.emoji + " " + pet.name;
+      el.classList.add("show");
+      if (evolveToastTimer) clearTimeout(evolveToastTimer);
+      evolveToastTimer = setTimeout(function () {
+        el.classList.remove("show");
+      }, 2800);
+    }
+    function syncPetAvatar(b) {
+      var pet = currentPet(b);
+      if ($("mascot")) $("mascot").textContent = pet.emoji;
+      if ($("playPet")) {
+        $("playPet").textContent = pet.emoji;
+        $("playPet").title = pet.name;
+      }
+      return pet;
+    }
+    function renderPetBox(b) {
+      var box = $("petBox");
+      if (!box) return;
+      var info = b || loadBest();
+      var pet = syncPetAvatar(info);
+      var nextPet = PETS.find(function (p) { return info.totalRight < p.need; });
+      var pct = 100;
+      var nextText = "已解锁全部小动物，太厉害啦！";
+      if (nextPet) {
+        var idx = PETS.indexOf(nextPet);
+        var prevNeed = idx > 0 ? PETS[idx - 1].need : 0;
+        pct = Math.max(0, Math.min(100, Math.round((info.totalRight - prevNeed) / Math.max(1, nextPet.need - prevNeed) * 100)));
+        nextText = "再答对 " + (nextPet.need - info.totalRight) + " 题变身 " + nextPet.emoji + " " + nextPet.name;
+      }
+      var gridHtml = PETS.map(function (p) {
+        var unlocked = info.totalRight >= p.need;
+        var active = unlocked && pet.id === p.id;
+        return '<button type="button" class="pet-item' + (active ? " active" : "") + (unlocked ? "" : " locked") +
+          '" data-pet="' + p.id + '"' + (unlocked ? "" : " disabled") + '>' +
+          '<span class="pet-emoji">' + (unlocked ? p.emoji : "🔒") + '</span>' +
+          '<span class="pet-name">' + esc(p.name) + '</span>' +
+          '<span class="pet-need">' + (unlocked ? (active ? "当前变身" : "点我切换") : (p.need + "题解锁")) + '</span>' +
+          '</button>';
+      }).join("");
+      box.innerHTML =
+        '<div class="pet-head"><span>当前伙伴：<strong>' + pet.emoji + ' ' + esc(pet.name) +
+        '</strong>（累计答对 ' + info.totalRight + ' 题）</span><span class="pet-next">' + esc(nextText) + '</span></div>' +
+        '<div class="pet-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="pet-grid">' + gridHtml + '</div>';
+      box.querySelectorAll("[data-pet]").forEach(function (btn) {
+        btn.onclick = function () {
+          var id = btn.getAttribute("data-pet");
+          try { localStorage.setItem("pu2_pet_id", id); } catch (e) {}
+          renderPetBox();
+          hopEl($("mascot"));
+        };
+      });
+    }
+    function recordCorrectAndCheckPet() {
+      var b = loadBest();
+      var prev = b.totalRight;
+      var next = prev + 1;
+      var unlocked = PETS.find(function (p) { return prev < p.need && next >= p.need; });
+      try {
+        localStorage.setItem("pu2_total_right", String(next));
+        if (unlocked) localStorage.setItem("pu2_pet_id", unlocked.id);
+      } catch (e) {}
+      syncPetAvatar();
+      hopEl($("playPet"));
+      if (unlocked) {
+        showEvolveToast(unlocked);
+        confetti(32);
+      }
+      return unlocked || null;
     }
     function saveBest() {
       var b = loadBest();
@@ -2395,6 +2611,7 @@
       $("bestScore").textContent = b.score;
       $("bestStreak").textContent = b.streak;
       $("learnedCount").textContent = b.learned.length;
+      renderPetBox(b);
       var sentences = currentSkills("sentence");
       var seed = new Date().toISOString().slice(0, 10).split("-").reduce(function (s, x) { return s + Number(x); }, 0);
       var item = sentences[seed % Math.max(1, sentences.length)];
@@ -2757,9 +2974,11 @@
         state.streak += 1;
         if (state.streak > state.maxStreak) state.maxStreak = state.streak;
         state.score += bonus;
+        var newPet = recordCorrectAndCheckPet();
+        var petNow = currentPet();
         $("stamp").textContent = state.streak >= 5 ? "连击" : "正确";
         $("stamp").classList.add("show");
-        $("cheer").textContent = pick(PRAISE);
+        $("cheer").textContent = newPet ? ("变身 " + newPet.emoji + " " + newPet.name + "！") : (petNow.emoji + " " + pick(PRAISE));
         showScorePop(bonus);
         if (state.current) markLearned(state.current.label || (state.current.word && state.current.word.en) || "");
         if (state.streak === 3 || state.streak === 5) confetti(18);
@@ -2926,6 +3145,7 @@
       markDone(false, "先记下：" + msg);
     };
     $("mascot").onclick = function () {
+      hopEl($("mascot"));
       var text = $("dailyTip").textContent.replace(/^今日句子：\s*/, "").split("·")[0].trim();
       speak(text || "Good morning");
     };
