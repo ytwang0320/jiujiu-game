@@ -846,21 +846,47 @@
     }
 
     function genPattern(isG3) {
-      var type = pick(["cycle", "diffinc", "fib"]);
+      var types = isG3
+        ? ["cycle", "cycleSum", "diffinc", "fib", "doubleSeq", "mulSeq", "altOp", "square"]
+        : ["cycle", "diffinc", "fib", "doubleSeq", "mulSeq", "altOp", "square"];
+      var type = pick(types);
       if (type === "cycle") {
-        var colors = ["🔴红", "🟡黄", "🔵蓝", "🟢绿"];
+        var themes = [
+          { name: "彩旗", unit: "面", items: ["🔴红", "🟡黄", "🔵蓝", "🟢绿"] },
+          { name: "水果", unit: "个", items: ["🍎苹果", "🍌香蕉", "🍇葡萄", "🍊橘子"] },
+          { name: "灯笼", unit: "盏", items: ["🏮红灯", "💛黄灯", "💙蓝灯", "💜紫灯"] }
+        ];
+        var th = pick(themes);
         var k = isG3 ? 4 : pick([3, 4]);
-        var group = colors.slice(0, k);
+        var group = th.items.slice(0, k);
         var n = rand(k * 3 + 1, isG3 ? k * 9 + k : k * 6 + k);
         var rem = n % k;
         var ans = group[rem === 0 ? k - 1 : rem - 1];
         return {
           tag: "周期问题",
-          text: "彩旗按「" + group.join("、") + "」的顺序循环排列，第 " + n + " 面彩旗是什么颜色？",
-          hint: "每 " + k + " 面为一组，用 " + n + " ÷ " + k + " 看余数（没有余数就是每组最后一个）。",
-          explain: n + " ÷ " + k + " = " + Math.floor(n / k) + " 组余 " + rem + "，所以第 " + n + " 面是" + ans + "。",
+          text: th.name + "按「" + group.join("、") + "」的顺序循环排列，第 " + n + " " + th.unit + "是什么？",
+          hint: "每 " + k + " " + th.unit + "为一组，用 " + n + " ÷ " + k + " 看余数（没有余数就是每组最后一个）。",
+          explain: n + " ÷ " + k + " = " + Math.floor(n / k) + " 组余 " + rem + "，所以第 " + n + " " + th.unit + "是" + ans + "。",
           answer: ans,
-          choices: shuffle(colors.slice()).map(function (c) { return { key: c, label: c }; })
+          choices: shuffle(th.items.slice()).map(function (c) { return { key: c, label: c }; })
+        };
+      }
+      if (type === "cycleSum") {
+        var a = rand(1, 3), b = rand(2, 4), c = rand(1, 3);
+        var grp = [a, b, c];
+        var gSum = a + b + c;
+        var groups = rand(4, 7);
+        var rem = pick([1, 2]);
+        var n = groups * 3 + rem;
+        var remSum = rem === 1 ? a : (a + b);
+        var ans = groups * gSum + remSum;
+        return {
+          tag: "周期求和",
+          text: "数列 " + grp.concat(grp).join("，") + "…… 按「" + grp.join("、") + "」循环，前 " + n + " 个数的和是多少？",
+          hint: "先算每组 3 个数的和，再算有几组、余下几个数！",
+          explain: "每组和是 " + gSum + "，" + n + " ÷ 3 = " + groups + " 组余 " + rem + " 个，总和 = " + groups + " × " + gSum + " + " + remSum + " = " + ans + "。",
+          answer: String(ans),
+          choices: numChoices(ans, [groups * gSum, (groups + 1) * gSum, ans + 2, ans - 2])
         };
       }
       if (type === "diffinc") {
@@ -872,7 +898,7 @@
         }
         var ans = seq[5];
         return {
-          tag: "数列找规律",
+          tag: "递增差数列",
           text: "找规律填数：" + seq.slice(0, 5).join("，") + "，( ? )",
           hint: "算一算相邻两个数之间分别加了几？",
           explain: "相邻两数依次多加 " + step + "、" + (step * 2) + "、" + (step * 3) + "、" + (step * 4) + "，接下来加 " + (step * 5) + "，得 " + ans + "。",
@@ -880,15 +906,85 @@
           choices: numChoices(ans, [ans - step, ans + step, seq[4] + step * 4, ans + 2])
         };
       }
-      var a = rand(1, 3), b = rand(2, 5);
-      var c = a + b, d = b + c, e = c + d, ans = d + e;
+      if (type === "fib") {
+        var a = rand(1, 3), b = rand(2, 5);
+        var c = a + b, d = b + c, e = c + d, ans = d + e;
+        return {
+          tag: "前两数之和",
+          text: "找规律填数：" + [a, b, c, d, e].join("，") + "，( ? )",
+          hint: "看看前面两个数加起来，是不是等于第三个数？",
+          explain: "从第 3 个数起，每个数等于前两个数之和：" + d + " + " + e + " = " + ans + "。",
+          answer: String(ans),
+          choices: numChoices(ans, [e + c, ans + 2, ans - 2, e * 2])
+        };
+      }
+      if (type === "doubleSeq") {
+        var a0 = rand(1, 5), da = rand(2, 4);
+        var b0 = rand(20, 35), db = rand(2, 4);
+        var seq = [a0, b0, a0 + da, b0 - db, a0 + 2 * da, b0 - 2 * db, a0 + 3 * da];
+        var ans = b0 - 3 * db;
+        return {
+          tag: "双数列交替",
+          text: "找规律填数：" + seq.join("，") + "，( ? )",
+          hint: "试着「跳着看」：第 1、3、5、7 个数是一组，第 2、4、6、8 个数是另一组！",
+          explain: "偶数位依次减 " + db + "：" + b0 + " → " + (b0 - db) + " → " + (b0 - 2 * db) + " → " + ans + "。",
+          answer: String(ans),
+          choices: numChoices(ans, [a0 + 4 * da, ans + db, ans - db, ans + 2])
+        };
+      }
+      if (type === "mulSeq") {
+        if (isG3 && Math.random() < 0.5) {
+          var s0 = rand(1, 2);
+          var seq = [s0];
+          for (var j = 1; j <= 4; j++) seq.push(seq[j - 1] * 2 + 1);
+          var ans = seq[4] * 2 + 1;
+          return {
+            tag: "倍增规律",
+            text: "找规律填数：" + seq.join("，") + "，( ? )",
+            hint: "每个数和前一个数的 2 倍比一比，多几还是少几？",
+            explain: "规律是「前一个数 × 2 + 1」：" + seq[4] + " × 2 + 1 = " + ans + "。",
+            answer: String(ans),
+            choices: numChoices(ans, [seq[4] * 2, seq[4] * 2 + 2, ans + 4, ans - 2])
+          };
+        }
+        var s0 = rand(1, 3);
+        var seq = [s0, s0 * 2, s0 * 4, s0 * 8, s0 * 16];
+        var ans = s0 * 32;
+        return {
+          tag: "倍增规律",
+          text: "找规律填数：" + seq.join("，") + "，( ? )",
+          hint: "后一个数是前一个数的几倍？",
+          explain: "每个数都是前一个数的 2 倍：" + seq[4] + " × 2 = " + ans + "。",
+          answer: String(ans),
+          choices: numChoices(ans, [seq[4] + 8, seq[4] + 16, ans + 4, ans - 4])
+        };
+      }
+      if (type === "altOp") {
+        var s0 = rand(8, 18);
+        var plus = rand(4, 7);
+        var minus = rand(1, 3);
+        var seq = [s0, s0 + plus, s0 + plus - minus, s0 + 2 * plus - minus, s0 + 2 * plus - 2 * minus, s0 + 3 * plus - 2 * minus];
+        var ans = seq[5] - minus;
+        return {
+          tag: "加减交替",
+          text: "找规律填数：" + seq.join("，") + "，( ? )",
+          hint: "看看数字是不是一会变大、一会变小？分别加几、减几？",
+          explain: "规律是「+" + plus + "，-" + minus + "」交替出现，上一步是 +" + plus + "，这一步 -" + minus + "：" + seq[5] + " - " + minus + " = " + ans + "。",
+          answer: String(ans),
+          choices: numChoices(ans, [seq[5] + plus, ans + 1, ans - 1, seq[5] - minus - 1])
+        };
+      }
+      var k = rand(5, isG3 ? 8 : 6);
+      var shown = [];
+      for (var m = 1; m < k; m++) shown.push(m * m);
+      var ans = k * k;
       return {
-        tag: "数列找规律",
-        text: "找规律填数：" + [a, b, c, d, e].join("，") + "，( ? )",
-        hint: "看看前面两个数加起来，是不是等于第三个数？",
-        explain: "从第 3 个数起，每个数等于前两个数之和：" + d + " + " + e + " = " + ans + "。",
+        tag: "图形点阵规律",
+        text: "正方形点阵的点子数依次是：" + shown.join("，") + "，第 " + k + " 个图有 ( ? ) 个点",
+        hint: "看看每个数是不是「自己乘自己」：1×1，2×2，3×3……",
+        explain: "第 " + k + " 个正方形点阵是 " + k + " × " + k + " = " + ans + " 个点。",
         answer: String(ans),
-        choices: numChoices(ans, [e + c, ans + 2, ans - 2, e * 2])
+        choices: numChoices(ans, [shown[shown.length - 1] + k, (k - 1) * k, ans + 2, ans - 2], " 个")
       };
     }
 
