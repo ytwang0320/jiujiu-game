@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="format-detection" content="telephone=no" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="description" content="上海二年级英语闯关：沪教五四制 2024 常用语、句子、语法，单词练习作为补充。" />
   <meta name="theme-color" content="#1d4f8b" />
   <title>二年级英语闯关</title>
@@ -2282,51 +2283,68 @@
       } catch (e) {}
     }
 
+    function buildTtsUrls(clean) {
+      var enc = encodeURIComponent(clean);
+      var youdao = "https://dict.youdao.com/dictvoice?audio=" + enc + "&type=1";
+      var baidu = "https://fanyi.baidu.com/gettts?lan=uk&text=" + enc + "&spd=3&source=web";
+      var wordCount = clean.split(/\s+/).filter(Boolean).length;
+      return wordCount <= 2 ? [youdao, baidu] : [baidu, youdao];
+    }
+
     function speak(text) {
       var clean = String(text || "").replace(/_+/g, " ").replace(/\s+/g, " ").trim();
       if (!clean) return;
       stopSpeak();
       var seq = ttsSeq;
-      var started = false;
-      var fellBack = false;
+      var urls = buildTtsUrls(clean);
 
-      function fallback() {
-        if (fellBack || started || seq !== ttsSeq) return;
-        fellBack = true;
-        if (ttsFallbackTimer) {
-          clearTimeout(ttsFallbackTimer);
-          ttsFallbackTimer = null;
+      function tryUrl(idx) {
+        if (seq !== ttsSeq) return;
+        if (idx >= urls.length) {
+          speakBySystem(clean, seq);
+          return;
         }
-        speakBySystem(clean, seq);
-      }
-
-      try {
-        var a = getTtsAudio();
-        a.volume = 1;
-        a.onplaying = function () {
-          if (seq !== ttsSeq) return;
-          started = true;
-          ttsUnlocked = true;
+        var started = false;
+        var moved = false;
+        function next() {
+          if (moved || started || seq !== ttsSeq) return;
+          moved = true;
           if (ttsFallbackTimer) {
             clearTimeout(ttsFallbackTimer);
             ttsFallbackTimer = null;
           }
-        };
-        a.onerror = function () {
-          fallback();
-        };
-        a.src = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(clean) + "&type=1";
-        ttsFallbackTimer = setTimeout(fallback, 2200);
-        var p = a.play();
-        if (p && typeof p.catch === "function") {
-          p.catch(function (err) {
-            if (err && err.name === "AbortError") return;
-            fallback();
-          });
+          tryUrl(idx + 1);
         }
-      } catch (e) {
-        fallback();
+        try {
+          var a = getTtsAudio();
+          a.volume = 1;
+          a.onplaying = function () {
+            if (seq !== ttsSeq) return;
+            started = true;
+            ttsUnlocked = true;
+            if (ttsFallbackTimer) {
+              clearTimeout(ttsFallbackTimer);
+              ttsFallbackTimer = null;
+            }
+          };
+          a.onerror = function () {
+            next();
+          };
+          a.src = urls[idx];
+          ttsFallbackTimer = setTimeout(next, 2400);
+          var p = a.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(function (err) {
+              if (err && err.name === "AbortError") return;
+              next();
+            });
+          }
+        } catch (e) {
+          next();
+        }
       }
+
+      tryUrl(0);
     }
     function confetti(n) {
       var box = $("fx");
