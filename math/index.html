@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="二三年级数学思维小闯关：巧算凑整、和差倍、植树排队、周期规律、时间单位、还原年龄与鸡兔同笼。" />
+  <meta name="theme-color" content="#1f5f5b" />
+  <title>二三年级数学思维小闯关</title>
+  <style>
+    :root {
+      --ink: #17343a;
+      --muted: #5b7278;
+      --bg: #f3f8f7;
+      --card: #ffffff;
+      --brand: #1f5f5b;
+      --brand-2: #2a8c82;
+      --gold: #e69a10;
+      --ok: #1f8a5b;
+      --bad: #d64545;
+      --line: #d8e7e5;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top, #e7f4f1 0%, var(--bg) 55%, #edf5f9 100%);
+      min-height: 100vh;
+    }
+    .app { max-width: 720px; margin: 0 auto; padding: 14px 14px 28px; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .hero, .play-shell {
+      background: var(--card);
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(23, 52, 58, 0.08);
+      padding: 18px 16px 20px;
+    }
+    .hero { text-align: center; }
+    .mascot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #fff7e0;
+      border: 3px solid #f2c66d;
+      font-size: 38px;
+      cursor: pointer;
+      user-select: none;
+    }
+    h1 { margin: 8px 0 4px; font-size: 24px; color: var(--brand); }
+    .sub { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+    .best-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #eef7f6;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .best-pill strong { color: var(--brand); }
+    .grade-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px 0 6px;
+    }
+    .grade-btn {
+      border: 1.5px solid var(--line);
+      background: #f7fbfa;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .grade-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+    .pet-box {
+      margin: 12px auto 0;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #fffdf6 0%, #f3faf8 100%);
+      border: 1px solid var(--line);
+      text-align: left;
+    }
+    .pet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .pet-head strong { color: var(--brand); }
+    .pet-next { font-size: 12px; color: var(--muted); }
+    .pet-bar {
+      height: 8px;
+      margin: 7px 0 9px;
+      border-radius: 999px;
+      background: #e2eeec;
+      overflow: hidden;
+    }
+    .pet-bar i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e69a10, #2a8c82);
+      transition: width .35s ease;
+    }
+    .pet-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .pet-item {
+      border: 1.5px solid #dcebe8;
+      border-radius: 12px;
+      background: #fff;
+      padding: 6px 4px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .pet-item:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--brand); }
+    .pet-item.active {
+      border-color: var(--brand);
+      background: #e8f6f4;
+      box-shadow: 0 2px 8px rgba(31, 95, 91, 0.14);
+    }
+    .pet-item.locked { opacity: .55; background: #f3f7f6; cursor: default; }
+    .pet-emoji { display: block; font-size: 22px; line-height: 1.15; }
+    .pet-name { display: block; font-size: 11px; color: var(--ink); margin-top: 2px; font-weight: 600; }
+    .pet-need { display: block; font-size: 10px; color: var(--muted); }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+      text-align: left;
+    }
+    .topic-btn {
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      padding: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    .topic-btn:hover { transform: translateY(-2px); border-color: var(--brand-2); box-shadow: 0 6px 14px rgba(31,95,91,.09); }
+    .topic-btn b { display: block; font-size: 15px; color: var(--ink); margin-bottom: 3px; }
+    .topic-btn span { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; }
+    .topic-mix {
+      grid-column: 1 / -1;
+      background: linear-gradient(90deg, #1f5f5b, #2a8c82);
+      border-color: transparent;
+      color: #fff;
+      text-align: center;
+    }
+    .topic-mix b, .topic-mix span { color: #fff; }
+    .topic-mix span { opacity: .9; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .play-title-wrap { display: flex; align-items: center; gap: 8px; }
+    .play-pet {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fff7e0;
+      border: 2px solid #f0c36d;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .mode-name { font-size: 17px; font-weight: 800; color: var(--brand); }
+    .range-badge {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+      background: #eef7f6;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .stats { display: flex; gap: 10px; font-size: 13px; color: var(--muted); }
+    .stats strong { color: var(--ink); font-size: 15px; }
+    .progress {
+      height: 8px;
+      border-radius: 999px;
+      background: #e4efed;
+      overflow: hidden;
+      margin: 12px 0 14px;
+    }
+    .progress i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2a8c82, #e69a10);
+      transition: width .3s ease;
+    }
+    .q-card {
+      position: relative;
+      background: #f8fcfb;
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
+    }
+    .q-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      background: #e5f4f2;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .cheer { float: right; font-size: 13px; color: var(--gold); font-weight: 700; }
+    .q-text {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--ink);
+      margin: 4px 0 10px;
+      word-break: break-word;
+    }
+    .hint-btn {
+      border: 1px dashed #9ec2bd;
+      background: #fff;
+      color: var(--brand);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .hint-box {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #fff9e8;
+      border: 1px solid #f3dc9d;
+      font-size: 13px;
+      color: #6b4e12;
+      line-height: 1.5;
+    }
+    .hint-box.show { display: block; }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .choice {
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      padding: 14px 10px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform .12s ease, border-color .15s ease, background .15s ease;
+    }
+    .choice:hover:not(:disabled) { border-color: var(--brand-2); transform: translateY(-1px); }
+    .choice.ok { background: #e6f7ef; border-color: var(--ok); color: var(--ok); }
+    .choice.bad { background: #fdecec; border-color: var(--bad); color: var(--bad); }
+    .feedback {
+      min-height: 24px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: #eaf8f1; border: 1px solid #bce4d0; color: #165e3e; }
+    .feedback.bad { background: #fff1f1; border: 1px solid #f3c4c4; color: #8c2626; }
+    .result-card {
+      display: none;
+      text-align: center;
+      padding: 18px 14px;
+      margin-top: 12px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #fffdf4 0%, #eef8f6 100%);
+      border: 1.5px solid #e6d39c;
+    }
+    .result-card.show { display: block; }
+    .title-name { font-size: 20px; font-weight: 800; color: var(--brand); }
+    .stars { font-size: 28px; color: var(--gold); margin: 4px 0 6px; letter-spacing: 4px; }
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-main { background: var(--brand); color: #fff; }
+    .btn-muted { background: #e8f1f0; color: var(--ink); }
+    .foot-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+    .hop { animation: petHop .45s ease; }
+    @keyframes petHop {
+      0% { transform: scale(1) translateY(0); }
+      35% { transform: scale(1.18) translateY(-7px); }
+      70% { transform: scale(0.95) translateY(1px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    .fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+    .bit {
+      position: absolute;
+      top: -12px;
+      width: 9px;
+      height: 14px;
+      border-radius: 2px;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(540deg); opacity: 0.2; }
+    }
+    .evolve-toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translate(-50%, -120%);
+      z-index: 60;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1f5f5b, #e69a10);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(23, 52, 58, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.2), opacity .3s ease;
+      white-space: nowrap;
+    }
+    .evolve-toast.show { transform: translate(-50%, 0); opacity: 1; }
+    @media (max-width: 480px) {
+      .q-text { font-size: 18px; }
+      .choice { font-size: 17px; padding: 12px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="fx" id="fx"></div>
+  <div class="evolve-toast" id="evolveToast"></div>
+  <div class="app">
+    <section id="screen-home" class="screen active">
+      <div class="hero">
+        <div class="mascot" id="mascot" title="点我跳一跳">🦊</div>
+        <h1>数学思维小闯关</h1>
+        <p class="sub">二三年级高频思维专题 · 动态出题不重样 · 每题配思路解析</p>
+        <div class="best-pill">最高分 <strong id="bestScore">0</strong> · 最长连对 <strong id="bestStreak">0</strong> · 累计答对 <strong id="totalRight">0</strong> 题</div>
+        <div class="grade-row">
+          <button type="button" class="grade-btn active" data-grade="g2">二年级（基础）</button>
+          <button type="button" class="grade-btn" data-grade="g3">三年级（进阶）</button>
+        </div>
+        <div class="pet-box" id="petBox"></div>
+        <div class="topic-grid">
+          <button type="button" class="topic-btn" data-topic="calc">
+            <b>⚡ 巧算凑整</b>
+            <span>凑整百、减法性质、乘法巧算与分配律</span>
+          </button>
+          <button type="button" class="topic-btn" data-topic="sumdiff">
+            <b>📏 和差倍与移多补少</b>
+            <span>移多补少、和差问题、倍数关系</span>
+          </button>
+          <button type="button" class="topic-btn" data-topic="interval">
+            <b>🌳 植树与排队间隔</b>
+            <span>排队计数、锯木头、爬楼梯、两端植树</span>
+          </button>
+          <button type="button" class="topic-btn" data-topic="pattern">
+            <b>🔄 周期与找规律</b>
+            <span>循环周期推算、等差与递增数列</span>
+          </button>
+          <button type="button" class="topic-btn" data-topic="timeunit">
+            <b>⏰ 时间与单位换算</b>
+            <span>经过时间计算、长度/时间/质量换算</span>
+          </button>
+          <button type="button" class="topic-btn" data-topic="logic">
+            <b>🧩 还原、年龄与鸡兔</b>
+            <span>倒推还原、年龄差不变、鸡兔同笼入门</span>
+          </button>
+          <button type="button" class="topic-btn topic-mix" data-topic="mix">
+            <b>🏆 综合思维闯关（推荐）</b>
+            <span>六大专题随机混合，每轮 8 题，答对解锁小动物变身</span>
+          </button>
+        </div>
+      </div>
+      <p class="foot-note">玩法完全免费，进度只保存在本机浏览器。卡壳时可以点「💡 看思路」再作答。</p>
+    </section>
+
+    <section id="screen-play" class="screen">
+      <div class="play-shell">
+        <div class="topbar">
+          <div class="play-title-wrap">
+            <span class="play-pet" id="playPet">🦊</span>
+            <div>
+              <div class="mode-name" id="modeTitle">综合思维闯关</div>
+              <span class="range-badge" id="gradeBadge">二年级（基础）</span>
+            </div>
+          </div>
+          <div class="stats">
+            <span>得分 <strong id="score">0</strong></span>
+            <span>连对 <strong id="streak">0</strong></span>
+            <span>题数 <strong id="done">0/8</strong></span>
+          </div>
+        </div>
+        <div class="progress"><i id="progressFill"></i></div>
+        <div class="q-card">
+          <span class="cheer" id="cheer">开动小脑筋！</span>
+          <span class="q-tag" id="qTag">巧算凑整</span>
+          <div class="q-text" id="qText">题目加载中…</div>
+          <button type="button" class="hint-btn" id="btnHint">💡 看思路提示</button>
+          <div class="hint-box" id="hintBox"></div>
+        </div>
+        <div class="choice-grid" id="choiceGrid"></div>
+        <div class="feedback" id="feedback"></div>
+        <div class="result-card" id="resultCard">
+          <div class="title-name" id="titleName">思维小达人</div>
+          <div class="stars" id="stars">★★★</div>
+          <div id="resultText"></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-main" id="btnNext" hidden>下一题</button>
+          <button type="button" class="btn btn-muted" id="btnHome">回首页</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function $(id) { return document.getElementById(id); }
+    function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function shuffle(arr) {
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+      }
+      return arr;
+    }
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+      });
+    }
+
+    var PETS = [
+      { id: "fox", emoji: "🦊", name: "小狐狸", need: 0 },
+      { id: "chick", emoji: "🐣", name: "小鸡仔", need: 5 },
+      { id: "rabbit", emoji: "🐰", name: "小兔子", need: 12 },
+      { id: "panda", emoji: "🐼", name: "大熊猫", need: 25 },
+      { id: "lion", emoji: "🦁", name: "小狮子", need: 40 },
+      { id: "dolphin", emoji: "🐬", name: "小海豚", need: 60 },
+      { id: "unicorn", emoji: "🦄", name: "独角兽", need: 85 },
+      { id: "dragon", emoji: "🐉", name: "数学龙王", need: 120 }
+    ];
+    var TOPIC_NAMES = {
+      calc: "⚡ 巧算凑整",
+      sumdiff: "📏 和差倍与移多补少",
+      interval: "🌳 植树与排队间隔",
+      pattern: "🔄 周期与找规律",
+      timeunit: "⏰ 时间与单位换算",
+      logic: "🧩 还原、年龄与鸡兔",
+      mix: "🏆 综合思维闯关"
+    };
+    var PRAISE = ["太棒啦！", "思路真清晰！", "算得又快又准！", "小数学家！", "继续连击！"];
+
+    var state = {
+      grade: "g2",
+      topic: "mix",
+      roundSize: 8,
+      done: 0,
+      correct: 0,
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      locked: false,
+      current: null
+    };
+    var evolveToastTimer = null;
+
+    function loadSave() {
+      try {
+        return {
+          score: Number(localStorage.getItem("mathq_best_score") || 0),
+          streak: Number(localStorage.getItem("mathq_best_streak") || 0),
+          totalRight: Number(localStorage.getItem("mathq_total_right") || 0),
+          petId: localStorage.getItem("mathq_pet_id") || ""
+        };
+      } catch (e) {
+        return { score: 0, streak: 0, totalRight: 0, petId: "" };
+      }
+    }
+    function saveProgress() {
+      var s = loadSave();
+      try {
+        if (state.score > s.score) localStorage.setItem("mathq_best_score", String(state.score));
+        if (state.maxStreak > s.streak) localStorage.setItem("mathq_best_streak", String(state.maxStreak));
+      } catch (e) {}
+    }
+    function highestUnlockedPet(totalRight) {
+      var best = PETS[0];
+      PETS.forEach(function (p) { if (totalRight >= p.need) best = p; });
+      return best;
+    }
+    function currentPet(s) {
+      var info = s || loadSave();
+      return PETS.find(function (p) { return p.id === info.petId && info.totalRight >= p.need; }) || highestUnlockedPet(info.totalRight);
+    }
+    function hopEl(el) {
+      if (!el) return;
+      el.classList.remove("hop");
+      void el.offsetWidth;
+      el.classList.add("hop");
+    }
+    function confetti(n) {
+      var box = $("fx");
+      var colors = ["#1f5f5b", "#2a8c82", "#e69a10", "#d64545"];
+      for (var i = 0; i < n; i++) {
+        var bit = document.createElement("i");
+        bit.className = "bit";
+        bit.style.left = Math.random() * 100 + "vw";
+        bit.style.background = colors[i % colors.length];
+        bit.style.animationDuration = (0.9 + Math.random() * 0.6) + "s";
+        box.appendChild(bit);
+        setTimeout(function (el) { el.remove(); }.bind(null, bit), 1500);
+      }
+    }
+    function showEvolveToast(pet) {
+      var el = $("evolveToast");
+      el.textContent = "✨ 变身成功！解锁 " + pet.emoji + " " + pet.name;
+      el.classList.add("show");
+      if (evolveToastTimer) clearTimeout(evolveToastTimer);
+      evolveToastTimer = setTimeout(function () { el.classList.remove("show"); }, 2800);
+    }
+    function syncPetAvatar(s) {
+      var pet = currentPet(s);
+      $("mascot").textContent = pet.emoji;
+      $("playPet").textContent = pet.emoji;
+      return pet;
+    }
+    function renderHome() {
+      var s = loadSave();
+      $("bestScore").textContent = s.score;
+      $("bestStreak").textContent = s.streak;
+      $("totalRight").textContent = s.totalRight;
+      var pet = syncPetAvatar(s);
+      var nextPet = PETS.find(function (p) { return s.totalRight < p.need; });
+      var pct = 100;
+      var nextText = "已解锁全部小动物，太厉害啦！";
+      if (nextPet) {
+        var idx = PETS.indexOf(nextPet);
+        var prevNeed = idx > 0 ? PETS[idx - 1].need : 0;
+        pct = Math.max(0, Math.min(100, Math.round((s.totalRight - prevNeed) / Math.max(1, nextPet.need - prevNeed) * 100)));
+        nextText = "再答对 " + (nextPet.need - s.totalRight) + " 题变身 " + nextPet.emoji + " " + nextPet.name;
+      }
+      var gridHtml = PETS.map(function (p) {
+        var unlocked = s.totalRight >= p.need;
+        var active = unlocked && pet.id === p.id;
+        return '<button type="button" class="pet-item' + (active ? " active" : "") + (unlocked ? "" : " locked") +
+          '" data-pet="' + p.id + '"' + (unlocked ? "" : " disabled") + '>' +
+          '<span class="pet-emoji">' + (unlocked ? p.emoji : "🔒") + '</span>' +
+          '<span class="pet-name">' + esc(p.name) + '</span>' +
+          '<span class="pet-need">' + (unlocked ? (active ? "当前变身" : "点我切换") : (p.need + "题解锁")) + '</span>' +
+          '</button>';
+      }).join("");
+      $("petBox").innerHTML =
+        '<div class="pet-head"><span>当前伙伴：<strong>' + pet.emoji + ' ' + esc(pet.name) +
+        '</strong></span><span class="pet-next">' + esc(nextText) + '</span></div>' +
+        '<div class="pet-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="pet-grid">' + gridHtml + '</div>';
+      $("petBox").querySelectorAll("[data-pet]").forEach(function (btn) {
+        btn.onclick = function () {
+          try { localStorage.setItem("mathq_pet_id", btn.getAttribute("data-pet")); } catch (e) {}
+          renderHome();
+          hopEl($("mascot"));
+        };
+      });
+    }
+    function recordCorrect() {
+      var s = loadSave();
+      var prev = s.totalRight;
+      var next = prev + 1;
+      var unlocked = PETS.find(function (p) { return prev < p.need && next >= p.need; });
+      try {
+        localStorage.setItem("mathq_total_right", String(next));
+        if (unlocked) localStorage.setItem("mathq_pet_id", unlocked.id);
+      } catch (e) {}
+      syncPetAvatar();
+      hopEl($("playPet"));
+      if (unlocked) {
+        showEvolveToast(unlocked);
+        confetti(32);
+      }
+      return unlocked || null;
+    }
+
+    function numChoices(ans, wrongs, suffix) {
+      var unit = suffix || "";
+      var set = {};
+      set[String(ans)] = true;
+      var list = [String(ans)];
+      (wrongs || []).forEach(function (w) {
+        var n = Number(w);
+        if (!isNaN(n) && n >= 0 && !set[String(n)] && list.length < 4) {
+          set[String(n)] = true;
+          list.push(String(n));
+        }
+      });
+      var step = ans >= 100 ? 10 : (ans >= 20 ? 2 : 1);
+      var tries = 0;
+      while (list.length < 4 && tries < 40) {
+        tries++;
+        var cand = ans + pick([-3, -2, -1, 1, 2, 3]) * step;
+        if (cand >= 0 && !set[String(cand)]) {
+          set[String(cand)] = true;
+          list.push(String(cand));
+        }
+      }
+      return shuffle(list).map(function (v) { return { key: v, label: v + unit }; });
+    }
+
+    function genCalc(isG3) {
+      var type = isG3 ? pick(["add100", "sub100", "mul25", "dist"]) : pick(["add100", "sub100", "near100"]);
+      if (type === "add100") {
+        var a = rand(12, 88);
+        var c = 100 - a;
+        var b = rand(15, isG3 ? 89 : 59);
+        var ans = 100 + b;
+        return {
+          tag: "巧算凑整",
+          text: "巧算：" + a + " + " + b + " + " + c + " = ?",
+          hint: "先找能凑成 100 的两个好朋友相加！",
+          explain: a + " + " + c + " = 100，再加 " + b + "，得到 " + ans + "。",
+          answer: String(ans),
+          choices: numChoices(ans, [ans - 10, ans + 10, ans - 1, ans + 1])
+        };
+      }
+      if (type === "sub100") {
+        var x = rand(18, 62);
+        var y = 100 - x;
+        var total = rand(120, isG3 ? 280 : 195);
+        var ans = total - 100;
+        return {
+          tag: "巧算凑整",
+          text: "巧算：" + total + " - " + x + " - " + y + " = ?",
+          hint: "连续减两个数，等于减去这两个数的和。",
+          explain: x + " + " + y + " = 100，所以 " + total + " - 100 = " + ans + "。",
+          answer: String(ans),
+          choices: numChoices(ans, [ans + 10, ans - 10, total - x + y, ans + 2])
+        };
+      }
+      if (type === "near100") {
+        var base = pick([99, 98, 199]);
+        var add = rand(16, 68);
+        var ans = base + add;
+        var roundBase = base + (base === 98 ? 2 : 1);
+        var diff = roundBase - base;
+        return {
+          tag: "巧算凑整",
+          text: "巧算：" + base + " + " + add + " = ?",
+          hint: "把 " + base + " 看成 " + roundBase + "，多加了 " + diff + " 最后要减掉。",
+          explain: roundBase + " + " + add + " - " + diff + " = " + ans + "。",
+          answer: String(ans),
+          choices: numChoices(ans, [ans + diff, ans + 2 * diff, ans - 10, ans + 10])
+        };
+      }
+      if (type === "mul25") {
+        var pair = pick([[25, 4, 100], [125, 8, 1000], [5, 2, 10]]);
+        var k = rand(3, 9);
+        var ans = pair[2] * k;
+        return {
+          tag: "巧算凑整",
+          text: "巧算：" + pair[0] + " × " + k + " × " + pair[1] + " = ?",
+          hint: "先算好朋友 " + pair[0] + " × " + pair[1] + " = " + pair[2] + "。",
+          explain: pair[0] + " × " + pair[1] + " = " + pair[2] + "，再乘 " + k + " 得 " + ans + "。",
+          answer: String(ans),
+          choices: numChoices(ans, [ans + pair[2], ans - pair[2], pair[0] * k, ans + 10])
+        };
+      }
+      var m = rand(6, 18);
+      var p1 = rand(3, 7);
+      var p2 = 10 - p1;
+      var ans = m * 10;
+      return {
+        tag: "乘法分配律",
+        text: "巧算：" + m + " × " + p1 + " + " + m + " × " + p2 + " = ?",
+        hint: "两边都有相同的数 " + m + "，先把 " + p1 + " 和 " + p2 + " 合起来！",
+        explain: m + " × (" + p1 + " + " + p2 + ") = " + m + " × 10 = " + ans + "。",
+        answer: String(ans),
+        choices: numChoices(ans, [m * (p1 + p2 + 1), m * (p1 + p2 - 1), ans + 10, ans - 10])
+      };
+    }
+
+    function genSumDiff(isG3) {
+      var type = pick(isG3 ? ["move", "sumdiff", "summul", "diffmul"] : ["move", "sumdiff", "summul"]);
+      if (type === "move") {
+        var give = rand(3, isG3 ? 15 : 9);
+        var small = rand(8, isG3 ? 35 : 22);
+        var big = small + give * 2;
+        return {
+          tag: "移多补少",
+          text: "小明有 " + big + " 颗糖，小红有 " + small + " 颗糖。小明给小红几颗，两人就一样多？",
+          hint: "先算小明比小红多几颗，再把多出来的一半分给小红。",
+          explain: "多出 " + big + " - " + small + " = " + (give * 2) + " 颗，一半是 " + (give * 2) + " ÷ 2 = " + give + " 颗。",
+          answer: String(give),
+          choices: numChoices(give, [give * 2, give + 1, give - 1, give + 2], " 颗")
+        };
+      }
+      if (type === "sumdiff") {
+        var small = rand(6, isG3 ? 28 : 16);
+        var diff = rand(2, 7) * 2;
+        var big = small + diff;
+        var sum = big + small;
+        var askBig = Math.random() < 0.5;
+        var ans = askBig ? big : small;
+        return {
+          tag: "和差问题",
+          text: "两个数的和是 " + sum + "，差是 " + diff + "，其中" + (askBig ? "较大的数" : "较小的数") + "是多少？",
+          hint: askBig ? "大数 = (和 + 差) ÷ 2" : "小数 = (和 - 差) ÷ 2",
+          explain: askBig ? "(" + sum + " + " + diff + ") ÷ 2 = " + big + "。" : "(" + sum + " - " + diff + ") ÷ 2 = " + small + "。",
+          answer: String(ans),
+          choices: numChoices(ans, [askBig ? small : big, ans + 2, ans - 2, sum - diff])
+        };
+      }
+      if (type === "summul") {
+        var times = rand(2, isG3 ? 4 : 3);
+        var one = rand(4, isG3 ? 15 : 9);
+        var total = one * (times + 1);
+        return {
+          tag: "和倍问题",
+          text: "果篮里苹果的个数是梨的 " + times + " 倍，苹果和梨一共有 " + total + " 个。梨有多少个？",
+          hint: "把梨看成 1 份，苹果是 " + times + " 份，一共是几份？",
+          explain: "一共 1 + " + times + " = " + (times + 1) + " 份，梨有 " + total + " ÷ " + (times + 1) + " = " + one + " 个。",
+          answer: String(one),
+          choices: numChoices(one, [one * times, Math.round(total / times), one + 2, one - 1], " 个")
+        };
+      }
+      var times = rand(3, 5);
+      var one = rand(5, 14);
+      var diff = one * (times - 1);
+      return {
+        tag: "差倍问题",
+        text: "故事书的本数是绘本的 " + times + " 倍，故事书比绘本多 " + diff + " 本。绘本有多少本？",
+        hint: "故事书比绘本多 (" + times + " - 1) 份，对应 " + diff + " 本。",
+        explain: diff + " ÷ (" + times + " - 1) = " + diff + " ÷ " + (times - 1) + " = " + one + " 本。",
+        answer: String(one),
+        choices: numChoices(one, [one * times, Math.round(diff / times), one + 2, one - 1], " 本")
+      };
+    }
+
+    function genInterval(isG3) {
+      var type = pick(["queue", "saw", "stairs", "trees"]);
+      if (type === "queue") {
+        var front = rand(4, isG3 ? 16 : 10);
+        var back = rand(4, isG3 ? 16 : 10);
+        var ans = front + back - 1;
+        return {
+          tag: "排队问题",
+          text: "小朋友排成一队，从前面数乐乐排第 " + front + "，从后面数乐乐排第 " + back + "。这一队一共有多少人？",
+          hint: "从前数和从后数，乐乐自己被数了两次哦！",
+          explain: front + " + " + back + " - 1 = " + ans + " 人（减掉重复数的乐乐自己）。",
+          answer: String(ans),
+          choices: numChoices(ans, [front + back, front + back + 1, ans - 1, ans + 2], " 人")
+        };
+      }
+      if (type === "saw") {
+        var segs = rand(4, isG3 ? 9 : 6);
+        var mins = rand(2, isG3 ? 6 : 4);
+        var cuts = segs - 1;
+        var ans = cuts * mins;
+        return {
+          tag: "锯木头",
+          text: "把一根木头锯成 " + segs + " 段，每锯一次需要 " + mins + " 分钟，一共需要多少分钟？",
+          hint: "锯成 " + segs + " 段，只需要锯几次？（次数 = 段数 - 1）",
+          explain: "需要锯 " + segs + " - 1 = " + cuts + " 次，一共 " + cuts + " × " + mins + " = " + ans + " 分钟。",
+          answer: String(ans),
+          choices: numChoices(ans, [segs * mins, (segs + 1) * mins, ans + mins, ans - mins], " 分钟")
+        };
+      }
+      if (type === "stairs") {
+        var floor = rand(3, isG3 ? 7 : 5);
+        var per = rand(8, isG3 ? 18 : 12);
+        var ans = (floor - 1) * per;
+        return {
+          tag: "爬楼梯",
+          text: "每上一层楼要走 " + per + " 级台阶。从 1 楼走到 " + floor + " 楼，一共要走多少级台阶？",
+          hint: "从 1 楼到 " + floor + " 楼，实际只爬了 (" + floor + " - 1) 层楼梯。",
+          explain: "爬了 " + floor + " - 1 = " + (floor - 1) + " 层，共 " + (floor - 1) + " × " + per + " = " + ans + " 级台阶。",
+          answer: String(ans),
+          choices: numChoices(ans, [floor * per, (floor + 1) * per, ans - per, ans + 2], " 级")
+        };
+      }
+      var dist = pick([3, 4, 5]);
+      var gaps = rand(4, isG3 ? 10 : 7);
+      var len = dist * gaps;
+      var ans = gaps + 1;
+      return {
+        tag: "两端植树",
+        text: "一条长 " + len + " 米的小路一侧，每隔 " + dist + " 米种一棵树，两端都种，一共要种多少棵树？",
+        hint: "先算有几个间隔，两端都种时：棵数 = 间隔数 + 1。",
+        explain: "间隔数 = " + len + " ÷ " + dist + " = " + gaps + "，两端都种共 " + gaps + " + 1 = " + ans + " 棵。",
+        answer: String(ans),
+        choices: numChoices(ans, [gaps, gaps - 1, gaps + 2, len / dist + 2], " 棵")
+      };
+    }
+
+    function genPattern(isG3) {
+      var type = pick(["cycle", "diffinc", "fib"]);
+      if (type === "cycle") {
+        var colors = ["🔴红", "🟡黄", "🔵蓝", "🟢绿"];
+        var k = isG3 ? 4 : pick([3, 4]);
+        var group = colors.slice(0, k);
+        var n = rand(k * 3 + 1, isG3 ? k * 9 + k : k * 6 + k);
+        var rem = n % k;
+        var ans = group[rem === 0 ? k - 1 : rem - 1];
+        return {
+          tag: "周期问题",
+          text: "彩旗按「" + group.join("、") + "」的顺序循环排列，第 " + n + " 面彩旗是什么颜色？",
+          hint: "每 " + k + " 面为一组，用 " + n + " ÷ " + k + " 看余数（没有余数就是每组最后一个）。",
+          explain: n + " ÷ " + k + " = " + Math.floor(n / k) + " 组余 " + rem + "，所以第 " + n + " 面是" + ans + "。",
+          answer: ans,
+          choices: shuffle(colors.slice()).map(function (c) { return { key: c, label: c }; })
+        };
+      }
+      if (type === "diffinc") {
+        var start = rand(1, 6);
+        var step = rand(1, 2);
+        var seq = [start];
+        for (var i = 1; i <= 5; i++) {
+          seq.push(seq[i - 1] + step * i);
+        }
+        var ans = seq[5];
+        return {
+          tag: "数列找规律",
+          text: "找规律填数：" + seq.slice(0, 5).join("，") + "，( ? )",
+          hint: "算一算相邻两个数之间分别加了几？",
+          explain: "相邻两数依次多加 " + step + "、" + (step * 2) + "、" + (step * 3) + "、" + (step * 4) + "，接下来加 " + (step * 5) + "，得 " + ans + "。",
+          answer: String(ans),
+          choices: numChoices(ans, [ans - step, ans + step, seq[4] + step * 4, ans + 2])
+        };
+      }
+      var a = rand(1, 3), b = rand(2, 5);
+      var c = a + b, d = b + c, e = c + d, ans = d + e;
+      return {
+        tag: "数列找规律",
+        text: "找规律填数：" + [a, b, c, d, e].join("，") + "，( ? )",
+        hint: "看看前面两个数加起来，是不是等于第三个数？",
+        explain: "从第 3 个数起，每个数等于前两个数之和：" + d + " + " + e + " = " + ans + "。",
+        answer: String(ans),
+        choices: numChoices(ans, [e + c, ans + 2, ans - 2, e * 2])
+      };
+    }
+
+    function genTimeUnit(isG3) {
+      var type = pick(["elapsed", "meter", "hourmin"]);
+      if (type === "elapsed") {
+        var h = rand(8, 15);
+        var m = pick([15, 20, 25, 30, 35, 40, 45]);
+        var dur = pick(isG3 ? [35, 40, 45, 50, 55] : [20, 25, 30, 40]);
+        var totalM = h * 60 + m + dur;
+        var nh = Math.floor(totalM / 60);
+        var nm = totalM % 60;
+        function fmt(hh, mm) { return hh + ":" + (mm < 10 ? "0" + mm : mm); }
+        var ans = fmt(nh, nm);
+        var w1 = fmt(nh, (nm + 10) % 60);
+        var w2 = fmt(Math.floor((totalM - 10) / 60), (totalM - 10) % 60);
+        var w3 = fmt(nh + 1, nm);
+        var opts = [ans];
+        [w1, w2, w3].forEach(function (w) { if (opts.indexOf(w) < 0) opts.push(w); });
+        return {
+          tag: "时间推算",
+          text: "电影 " + fmt(h, m) + " 开始放映，经过 " + dur + " 分钟结束，结束时间是几点几分？",
+          hint: "满 60 分钟要向小时进 1 哦！",
+          explain: m + " + " + dur + " = " + (m + dur) + " 分，满 60 进 1 小时，结束时间是 " + ans + "。",
+          answer: ans,
+          choices: shuffle(opts).map(function (v) { return { key: v, label: v }; })
+        };
+      }
+      if (type === "meter") {
+        var m = rand(2, 6);
+        var cm = rand(3, 9);
+        var ans = m * 100 + cm;
+        return {
+          tag: "单位换算",
+          text: m + " 米 " + cm + " 厘米 = ( ? ) 厘米",
+          hint: "1 米 = 100 厘米，注意中间的 0 别漏掉！",
+          explain: m + " 米 = " + (m * 100) + " 厘米，加上 " + cm + " 厘米是 " + ans + " 厘米。",
+          answer: String(ans),
+          choices: numChoices(ans, [m * 10 + cm, m * 100 + cm * 10, ans + 10, ans - 10], " 厘米")
+        };
+      }
+      var h = rand(1, 3);
+      var m = pick([10, 15, 20, 25, 30, 45]);
+      var ans = h * 60 + m;
+      return {
+        tag: "时间换算",
+        text: h + " 小时 " + m + " 分 = ( ? ) 分",
+        hint: "1 小时 = 60 分，不是 100 分哦！",
+        explain: h + " 小时 = " + (h * 60) + " 分，加上 " + m + " 分是 " + ans + " 分。",
+        answer: String(ans),
+        choices: numChoices(ans, [h * 100 + m, ans + 10, ans - 10, h * 60 - m], " 分")
+      };
+    }
+
+    function genLogic(isG3) {
+      var type = pick(["reverse", "age", "chicken"]);
+      if (type === "reverse") {
+        var orig = rand(3, isG3 ? 15 : 9);
+        var add = rand(4, 12);
+        var mul = pick([2, 3]);
+        var res = (orig + add) * mul;
+        return {
+          tag: "倒推还原",
+          text: "一个数先加上 " + add + "，再乘 " + mul + "，结果是 " + res + "。这个数原来是多少？",
+          hint: "从结果倒着算回去：乘变除，加变减！",
+          explain: "先算 " + res + " ÷ " + mul + " = " + (orig + add) + "，再减 " + add + "，原来是 " + orig + "。",
+          answer: String(orig),
+          choices: numChoices(orig, [res / mul + add, orig + 2, orig - 1, orig + add])
+        };
+      }
+      if (type === "age") {
+        var kid = rand(7, 10);
+        var diff = rand(24, 30);
+        var mom = kid + diff;
+        var yrs = rand(3, 10);
+        return {
+          tag: "年龄问题",
+          text: "今年妈妈 " + mom + " 岁，小明 " + kid + " 岁。" + yrs + " 年后，妈妈比小明大几岁？",
+          hint: "每过一年，两人都长 1 岁，年龄差永远不变！",
+          explain: "年龄差不变：" + mom + " - " + kid + " = " + diff + " 岁。",
+          answer: String(diff),
+          choices: numChoices(diff, [diff + yrs, diff - yrs, mom + yrs, diff + 1], " 岁")
+        };
+      }
+      var rabbits = rand(2, isG3 ? 6 : 4);
+      var chickens = rand(2, isG3 ? 6 : 4);
+      var heads = rabbits + chickens;
+      var legs = rabbits * 4 + chickens * 2;
+      return {
+        tag: "鸡兔同笼",
+        text: "笼子里有鸡和兔共 " + heads + " 只，数一数共有 " + legs + " 条腿。笼子里有几只兔？",
+        hint: "假设全是鸡，共有 " + (heads * 2) + " 条腿，多出来的腿每 2 条就能把 1 只鸡变成兔！",
+        explain: "假设全是鸡有 " + (heads * 2) + " 条腿，多出 " + (legs - heads * 2) + " 条腿，兔有 " + (legs - heads * 2) + " ÷ 2 = " + rabbits + " 只。",
+        answer: String(rabbits),
+        choices: numChoices(rabbits, [chickens, rabbits + 1, rabbits - 1, rabbits + 2], " 只")
+      };
+    }
+
+    function makeQuestion(topic) {
+      var isG3 = state.grade === "g3";
+      var t = topic === "mix" ? pick(["calc", "sumdiff", "interval", "pattern", "timeunit", "logic"]) : topic;
+      if (t === "calc") return genCalc(isG3);
+      if (t === "sumdiff") return genSumDiff(isG3);
+      if (t === "interval") return genInterval(isG3);
+      if (t === "pattern") return genPattern(isG3);
+      if (t === "timeunit") return genTimeUnit(isG3);
+      return genLogic(isG3);
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(function (el) { el.classList.remove("active"); });
+      $(id).classList.add("active");
+    }
+    function updateStats() {
+      $("score").textContent = state.score;
+      $("streak").textContent = state.streak;
+      $("done").textContent = state.done + "/" + state.roundSize;
+      $("progressFill").style.width = Math.min(100, state.done / state.roundSize * 100) + "%";
+    }
+    function startTopic(topic) {
+      state.topic = topic;
+      state.done = 0; state.correct = 0; state.score = 0; state.streak = 0; state.maxStreak = 0; state.locked = false;
+      $("modeTitle").textContent = TOPIC_NAMES[topic] || "数学思维闯关";
+      $("gradeBadge").textContent = state.grade === "g3" ? "三年级（进阶）" : "二年级（基础）";
+      $("resultCard").classList.remove("show");
+      syncPetAvatar();
+      showScreen("screen-play");
+      nextQuestion();
+    }
+    function nextQuestion() {
+      state.locked = false;
+      var q = makeQuestion(state.topic);
+      state.current = q;
+      $("qTag").textContent = q.tag;
+      $("qText").textContent = q.text;
+      $("hintBox").textContent = "💡 " + q.hint;
+      $("hintBox").classList.remove("show");
+      $("feedback").className = "feedback";
+      $("feedback").textContent = "";
+      $("btnNext").hidden = true;
+      $("cheer").textContent = state.streak >= 3 ? (currentPet().emoji + " 连对 " + state.streak + " 题！") : "开动小脑筋！";
+      $("choiceGrid").innerHTML = q.choices.map(function (c) {
+        return '<button type="button" class="choice" data-key="' + esc(c.key) + '">' + esc(c.label) + '</button>';
+      }).join("");
+      updateStats();
+    }
+    function onChoose(e) {
+      var btn = e.target.closest(".choice");
+      if (!btn || state.locked || !state.current) return;
+      state.locked = true;
+      state.done += 1;
+      var q = state.current;
+      var ok = btn.getAttribute("data-key") === q.answer;
+      btn.classList.add(ok ? "ok" : "bad");
+      if (!ok) {
+        Array.prototype.forEach.call($("choiceGrid").children, function (el) {
+          if (el.getAttribute("data-key") === q.answer) el.classList.add("ok");
+        });
+      }
+      if (ok) {
+        state.correct += 1;
+        state.streak += 1;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        state.score += 10 + Math.min(state.streak, 5) * 2;
+        var newPet = recordCorrect();
+        var petNow = currentPet();
+        $("cheer").textContent = newPet ? ("变身 " + newPet.emoji + " " + newPet.name + "！") : (petNow.emoji + " " + pick(PRAISE));
+        if (state.streak === 3 || state.streak === 5) confetti(18);
+        $("feedback").className = "feedback show ok";
+        $("feedback").textContent = "✅ 答对了！解析：" + q.explain;
+      } else {
+        state.streak = 0;
+        $("cheer").textContent = "没关系，看看思路！";
+        $("feedback").className = "feedback show bad";
+        $("feedback").textContent = "❌ 再想想哦。解析：" + q.explain;
+      }
+      updateStats();
+      saveProgress();
+      if (state.done >= state.roundSize) {
+        var acc = state.correct / state.roundSize;
+        var stars = acc >= 0.85 ? 3 : acc >= 0.6 ? 2 : 1;
+        $("titleName").textContent = stars === 3 ? "数学思维小达人" : stars === 2 ? "解题小能手" : "继续加油";
+        $("stars").textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
+        $("resultText").innerHTML = "本轮得分 <b>" + state.score + "</b> · 答对 <b>" + state.correct + "/" + state.roundSize +
+          "</b> · 最长连对 <b>" + state.maxStreak + "</b>";
+        $("resultCard").classList.add("show");
+        $("btnNext").hidden = false;
+        $("btnNext").textContent = "再来一轮";
+        confetti(stars >= 3 ? 36 : 20);
+      } else {
+        $("btnNext").hidden = false;
+        $("btnNext").textContent = "下一题";
+      }
+    }
+
+    document.querySelectorAll("[data-grade]").forEach(function (btn) {
+      btn.onclick = function () {
+        state.grade = btn.getAttribute("data-grade");
+        document.querySelectorAll("[data-grade]").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+      };
+    });
+    document.querySelectorAll("[data-topic]").forEach(function (btn) {
+      btn.onclick = function () { startTopic(btn.getAttribute("data-topic")); };
+    });
+    $("choiceGrid").onclick = onChoose;
+    $("btnHint").onclick = function () { $("hintBox").classList.toggle("show"); };
+    $("btnNext").onclick = function () {
+      if (state.done >= state.roundSize) startTopic(state.topic);
+      else nextQuestion();
+    };
+    $("btnHome").onclick = function () {
+      showScreen("screen-home");
+      renderHome();
+    };
+    $("mascot").onclick = function () { hopEl($("mascot")); };
+
+    renderHome();
+  </script>
+</body>
+</html>
