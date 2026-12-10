@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="二三年级语文小闯关：成语典故、历史小故事、古诗填字、量词搭配，每题配小故事与解析。" />
+  <meta name="theme-color" content="#7a3b1e" />
+  <title>二三年级语文小闯关</title>
+  <style>
+    :root {
+      --ink: #3a2a1f;
+      --muted: #7a6558;
+      --bg: #fbf6ef;
+      --card: #ffffff;
+      --brand: #7a3b1e;
+      --brand-2: #b5562a;
+      --gold: #d89a1c;
+      --ok: #2d7a4f;
+      --bad: #c2453b;
+      --line: #eadccb;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top, #fdf0dc 0%, var(--bg) 60%, #f6eee4 100%);
+      min-height: 100vh;
+    }
+    .app { max-width: 720px; margin: 0 auto; padding: 14px 14px 28px; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .hero, .play-shell {
+      background: var(--card);
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(58, 42, 31, 0.08);
+      padding: 18px 16px 20px;
+    }
+    .hero { text-align: center; }
+    .mascot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #fff3dc;
+      border: 3px solid #e8b96a;
+      font-size: 38px;
+      cursor: pointer;
+      user-select: none;
+    }
+    h1 { margin: 8px 0 4px; font-size: 24px; color: var(--brand); }
+    .sub { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+    .best-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #fbf1e4;
+      border: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .best-pill strong { color: var(--brand); }
+    .grade-row { display: flex; justify-content: center; gap: 8px; margin: 12px 0 6px; }
+    .grade-btn {
+      border: 1.5px solid var(--line);
+      background: #fdf8f2;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .grade-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .pet-box {
+      margin: 12px auto 0;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #fffdf8 0%, #fbf3e8 100%);
+      border: 1px solid var(--line);
+      text-align: left;
+    }
+    .pet-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+    .pet-head strong { color: var(--brand); }
+    .pet-next { font-size: 12px; color: var(--muted); }
+    .pet-bar { height: 8px; margin: 7px 0 9px; border-radius: 999px; background: #f0e4d6; overflow: hidden; }
+    .pet-bar i {
+      display: block; height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #d89a1c, #b5562a);
+      transition: width .35s ease;
+    }
+    .pet-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .pet-item {
+      border: 1.5px solid #efe0cf;
+      border-radius: 12px;
+      background: #fff;
+      padding: 6px 4px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .pet-item:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--brand-2); }
+    .pet-item.active { border-color: var(--brand); background: #fdf1e3; box-shadow: 0 2px 8px rgba(122, 59, 30, 0.14); }
+    .pet-item.locked { opacity: .55; background: #f8f3ee; cursor: default; }
+    .pet-emoji { display: block; font-size: 22px; line-height: 1.15; }
+    .pet-name { display: block; font-size: 11px; color: var(--ink); margin-top: 2px; font-weight: 600; }
+    .pet-need { display: block; font-size: 10px; color: var(--muted); }
+
+    .topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; text-align: left; }
+    .topic-btn {
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      padding: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    .topic-btn:hover { transform: translateY(-2px); border-color: var(--brand-2); box-shadow: 0 6px 14px rgba(122,59,30,.09); }
+    .topic-btn b { display: block; font-size: 15px; color: var(--ink); margin-bottom: 3px; }
+    .topic-btn span { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; }
+    .topic-mix {
+      grid-column: 1 / -1;
+      background: linear-gradient(90deg, #7a3b1e, #d89a1c);
+      border-color: transparent;
+      text-align: center;
+    }
+    .topic-mix b, .topic-mix span { color: #fff; }
+    .topic-mix span { opacity: .92; }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .play-title-wrap { display: flex; align-items: center; gap: 8px; }
+    .play-pet {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #fff3dc; border: 2px solid #e8b96a; font-size: 22px; flex-shrink: 0;
+    }
+    .mode-name { font-size: 17px; font-weight: 800; color: var(--brand); }
+    .range-badge { display: inline-block; margin-top: 2px; font-size: 12px; color: var(--muted); background: #fbf1e4; padding: 2px 8px; border-radius: 999px; }
+    .stats { display: flex; gap: 10px; font-size: 13px; color: var(--muted); }
+    .stats strong { color: var(--ink); font-size: 15px; }
+    .progress { height: 8px; border-radius: 999px; background: #f0e4d6; overflow: hidden; margin: 12px 0 14px; }
+    .progress i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #d89a1c, #b5562a); transition: width .3s ease; }
+    .q-card { position: relative; background: #fffdf9; border: 1.5px solid var(--line); border-radius: 18px; padding: 16px 14px; margin-bottom: 14px; }
+    .q-tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--brand); background: #fbeee0; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .cheer { float: right; font-size: 13px; color: var(--gold); font-weight: 700; }
+    .q-story {
+      font-size: 15px; line-height: 1.75; color: #5a4636;
+      background: #fbf3e8; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+      display: none;
+    }
+    .q-story.show { display: block; }
+    .q-text { font-size: 20px; font-weight: 700; line-height: 1.6; color: var(--ink); margin: 4px 0 10px; word-break: break-word; }
+    .hint-btn {
+      border: 1px dashed #d7b48c; background: #fff; color: var(--brand);
+      border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .hint-box {
+      display: none; margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      background: #fff9e8; border: 1px solid #f3dc9d; font-size: 13px; color: #6b4e12; line-height: 1.5;
+    }
+    .hint-box.show { display: block; }
+    .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .choice-grid.long { grid-template-columns: 1fr; }
+    .choice {
+      border: 2px solid var(--line); border-radius: 14px; background: #fff; padding: 14px 10px;
+      font-size: 18px; font-weight: 700; color: var(--ink); cursor: pointer; font-family: inherit; line-height: 1.4;
+      transition: transform .12s ease, border-color .15s ease, background .15s ease;
+    }
+    .choice:hover:not(:disabled) { border-color: var(--brand-2); transform: translateY(-1px); }
+    .choice.ok { background: #e8f5ec; border-color: var(--ok); color: var(--ok); }
+    .choice.bad { background: #fbeceb; border-color: var(--bad); color: var(--bad); }
+    .feedback { min-height: 24px; margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.6; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: #eaf6ee; border: 1px solid #bfe2cb; color: #1f5e3a; }
+    .feedback.bad { background: #fdf0ef; border: 1px solid #f1c6c2; color: #8c2a22; }
+    .result-card {
+      display: none; text-align: center; padding: 18px 14px; margin-top: 12px; border-radius: 16px;
+      background: linear-gradient(180deg, #fffaf0 0%, #fbf1e4 100%); border: 1.5px solid #e6c896;
+    }
+    .result-card.show { display: block; }
+    .title-name { font-size: 20px; font-weight: 800; color: var(--brand); }
+    .stars { font-size: 28px; color: var(--gold); margin: 4px 0 6px; letter-spacing: 4px; }
+    .actions { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+    .btn { border: none; border-radius: 999px; padding: 10px 22px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .btn-main { background: var(--brand); color: #fff; }
+    .btn-muted { background: #f3ebe1; color: var(--ink); }
+    .foot-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+    .hop { animation: petHop .45s ease; }
+    @keyframes petHop {
+      0% { transform: scale(1) translateY(0); }
+      35% { transform: scale(1.18) translateY(-7px); }
+      70% { transform: scale(0.95) translateY(1px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    .fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+    .bit { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: 0.2; } }
+    .evolve-toast {
+      position: fixed; top: 16px; left: 50%; transform: translate(-50%, -120%); z-index: 60;
+      padding: 10px 18px; border-radius: 999px; background: linear-gradient(90deg, #7a3b1e, #d89a1c);
+      color: #fff; font-size: 15px; font-weight: 700; box-shadow: 0 8px 24px rgba(58, 42, 31, 0.28);
+      opacity: 0; pointer-events: none; white-space: nowrap;
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.2), opacity .3s ease;
+    }
+    .evolve-toast.show { transform: translate(-50%, 0); opacity: 1; }
+    @media (max-width: 480px) {
+      .q-text { font-size: 18px; }
+      .choice { font-size: 16px; padding: 12px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="fx" id="fx"></div>
+  <div class="evolve-toast" id="evolveToast"></div>
+  <div class="app">
+    <section id="screen-home" class="screen active">
+      <div class="hero">
+        <div class="mascot" id="mascot" title="点我跳一跳">🦊</div>
+        <h1>语文小闯关</h1>
+        <p class="sub">成语典故 · 历史小故事 · 古诗小课堂 · 词语量词</p>
+        <div class="best-pill">最高分 <strong id="bestScore">0</strong> · 最长连对 <strong id="bestStreak">0</strong> · 累计答对 <strong id="totalRight">0</strong> 题</div>
+        <div class="grade-row">
+          <button type="button" class="grade-btn active" data-grade="g2">二年级（基础）</button>
+          <button type="button" class="grade-btn" data-grade="g3">三年级（进阶）</button>
+        </div>
+        <div class="pet-box" id="petBox"></div>
+        <div class="topic-grid">
+          <button type="button" class="topic-btn" data-topic="idiom">
+            <b>🏮 成语与典故</b>
+            <span>看故事猜成语、成语含义、成语补字</span>
+          </button>
+          <button type="button" class="topic-btn" data-topic="history">
+            <b>📜 历史小故事</b>
+            <span>曹冲称象、司马光砸缸、囊萤夜读……</span>
+          </button>
+          <button type="button" class="topic-btn" data-topic="poem">
+            <b>🌸 古诗小课堂</b>
+            <span>静夜思、春晓、咏鹅等经典古诗填字</span>
+          </button>
+          <button type="button" class="topic-btn" data-topic="word">
+            <b>🔤 词语与量词</b>
+            <span>一（ ）小猫、一（ ）纸，量词搭配不出错</span>
+          </button>
+          <button type="button" class="topic-btn topic-mix" data-topic="mix">
+            <b>🏆 综合语文闯关（推荐）</b>
+            <span>四大专题随机混合，每轮 8 题，答对解锁小动物变身</span>
+          </button>
+        </div>
+      </div>
+      <p class="foot-note">玩法完全免费，进度只保存在本机浏览器。卡壳时可以点「💡 看思路提示」，答完会看到小故事和解析。</p>
+    </section>
+
+    <section id="screen-play" class="screen">
+      <div class="play-shell">
+        <div class="topbar">
+          <div class="play-title-wrap">
+            <span class="play-pet" id="playPet">🦊</span>
+            <div>
+              <div class="mode-name" id="modeTitle">综合语文闯关</div>
+              <span class="range-badge" id="gradeBadge">二年级（基础）</span>
+            </div>
+          </div>
+          <div class="stats">
+            <span>得分 <strong id="score">0</strong></span>
+            <span>连对 <strong id="streak">0</strong></span>
+            <span>题数 <strong id="done">0/8</strong></span>
+          </div>
+        </div>
+        <div class="progress"><i id="progressFill"></i></div>
+        <div class="q-card">
+          <span class="cheer" id="cheer">认真读一读！</span>
+          <span class="q-tag" id="qTag">成语</span>
+          <div class="q-story" id="qStory"></div>
+          <div class="q-text" id="qText">题目加载中…</div>
+          <button type="button" class="hint-btn" id="btnHint">💡 看思路提示</button>
+          <div class="hint-box" id="hintBox"></div>
+        </div>
+        <div class="choice-grid" id="choiceGrid"></div>
+        <div class="feedback" id="feedback"></div>
+        <div class="result-card" id="resultCard">
+          <div class="title-name" id="titleName">语文小达人</div>
+          <div class="stars" id="stars">★★★</div>
+          <div id="resultText"></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-main" id="btnNext" hidden>下一题</button>
+          <button type="button" class="btn btn-muted" id="btnHome">回首页</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function $(id) { return document.getElementById(id); }
+    function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function shuffle(arr) {
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+      }
+      return arr;
+    }
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+      });
+    }
+
+    var PETS = [
+      { id: "fox", emoji: "🦊", name: "小狐狸", need: 0 },
+      { id: "chick", emoji: "🐣", name: "小鸡仔", need: 5 },
+      { id: "rabbit", emoji: "🐰", name: "小兔子", need: 12 },
+      { id: "panda", emoji: "🐼", name: "大熊猫", need: 25 },
+      { id: "lion", emoji: "🦁", name: "小狮子", need: 40 },
+      { id: "dolphin", emoji: "🐬", name: "小海豚", need: 60 },
+      { id: "unicorn", emoji: "🦄", name: "独角兽", need: 85 },
+      { id: "dragon", emoji: "🐉", name: "小文豪", need: 120 }
+    ];
+    var TOPIC_NAMES = {
+      idiom: "🏮 成语与典故",
+      history: "📜 历史小故事",
+      poem: "🌸 古诗小课堂",
+      word: "🔤 词语与量词",
+      mix: "🏆 综合语文闯关"
+    };
+    var PRAISE = ["太棒啦！", "读得真仔细！", "你是小小文豪！", "知识又涨了！", "继续连击！"];
+
+    /* ---------- 题库 ---------- */
+
+    // 成语含义：meaning 为正确答案，wrong 为干扰项
+    var IDIOM_MEANING = [
+      { word: "守株待兔", meaning: "比喻不肯主动努力，存侥幸心理", wrong: ["比喻兔子跑得特别快", "比喻很会打猎", "比喻很有耐心地照顾动物"], lv: 1 },
+      { word: "亡羊补牢", meaning: "出了问题及时改正，还不算晚", wrong: ["羊丢了就再也找不回来了", "比喻养羊很赚钱", "比喻羊圈修得很漂亮"], lv: 1 },
+      { word: "掩耳盗铃", meaning: "自己欺骗自己，不顾事实", wrong: ["比喻铃铛声音很好听", "比喻很会保护东西", "比喻做事非常小心"], lv: 1 },
+      { word: "画蛇添足", meaning: "做了多余的事，反而弄巧成拙", wrong: ["比喻画画画得很像", "比喻蛇的脚很多", "比喻动物画得很可爱"], lv: 1 },
+      { word: "滥竽充数", meaning: "没有真本事，混在里面凑数", wrong: ["比喻吹竽吹得非常好听", "比喻乐器演奏很热闹", "比喻大家一起合作很快乐"], lv: 1 },
+      { word: "叶公好龙", meaning: "嘴上说喜欢，实际上很害怕", wrong: ["比喻非常喜欢龙", "比喻叶子长得像龙", "比喻很勇敢地去找龙"], lv: 1 },
+      { word: "刻舟求剑", meaning: "不懂变通，死守老办法", wrong: ["比喻在船上刻字很有趣", "比喻剑的样子很漂亮", "比喻做事很认真细致"], lv: 1 },
+      { word: "望梅止渴", meaning: "用想象来安慰自己", wrong: ["比喻梅子非常好吃", "比喻口渴的时候要多喝水", "比喻梅树长得很高"], lv: 1 },
+      { word: "东施效颦", meaning: "不加分析地模仿别人，反而更难看", wrong: ["比喻很爱笑的人", "比喻很会化妆打扮", "比喻跳舞跳得很好"], lv: 1 },
+      { word: "愚公移山", meaning: "只要坚持不懈，再大的困难也能克服", wrong: ["比喻山上的树很多", "比喻搬家非常辛苦", "比喻爬山的时候很累"], lv: 1 },
+      { word: "孔融让梨", meaning: "懂得谦让，把好的留给别人", wrong: ["比喻梨子非常甜", "比喻吃饭的时候要慢慢吃", "比喻水果要洗干净再吃"], lv: 1 },
+      { word: "完璧归赵", meaning: "把原物完好地归还原主", wrong: ["比喻把玉璧送给朋友", "比喻赵国的宝物被偷走了", "比喻玉器做得非常精美"], lv: 2 },
+      { word: "悬梁刺股", meaning: "形容刻苦学习，不怕辛苦", wrong: ["形容很会跳舞", "形容非常怕疼", "形容一个人特别懒"], lv: 2 },
+      { word: "负荆请罪", meaning: "主动向别人认错、赔礼道歉", wrong: ["比喻背着柴火去打仗", "比喻请别人帮忙搬东西", "比喻把荆条编成篮子"], lv: 2 }
+    ];
+
+    // 故事猜成语
+    var IDIOM_STORY = [
+      { story: "宋国有个农夫，看见一只兔子撞在树桩上死了。他捡起兔子，从此每天守在树桩旁等兔子，地里的庄稼都荒芜了。", ans: "守株待兔", wrong: ["亡羊补牢", "刻舟求剑", "画蛇添足"], lv: 1 },
+      { story: "有人家的羊圈破了个洞，羊跑了。邻居劝他赶紧把羊圈修好，他马上动手修补，后来就再也没有丢过羊。", ans: "亡羊补牢", wrong: ["守株待兔", "掩耳盗铃", "望梅止渴"], lv: 1 },
+      { story: "有个小偷想偷一口大钟，钟太重搬不走，他就用锤子去敲。钟声很响，他怕别人听见，就用手捂住自己的耳朵。", ans: "掩耳盗铃", wrong: ["滥竽充数", "东施效颦", "叶公好龙"], lv: 1 },
+      { story: "几个人比赛画蛇，谁先画完谁就赢。一个人画完后，觉得太慢了，又给蛇添上了几只脚，结果输了比赛。", ans: "画蛇添足", wrong: ["刻舟求剑", "守株待兔", "孔融让梨"], lv: 1 },
+      { story: "齐宣王喜欢听很多人一起吹竽。南郭先生不会吹竽，也混在乐队里，装模作样地吹着凑数。", ans: "滥竽充数", wrong: ["画蛇添足", "东施效颦", "愚公移山"], lv: 1 },
+      { story: "一个人在船上不小心把剑掉进河里。他赶紧在船边刻上记号，船靠岸后，他却从刻记号的地方跳下水去找剑。", ans: "刻舟求剑", wrong: ["亡羊补牢", "掩耳盗铃", "负荆请罪"], lv: 1 },
+      { story: "曹操带兵走路，士兵们又渴又累。曹操说前面有一大片梅林，士兵们一想到梅子的酸味，口里就流出了口水，不那么渴了。", ans: "望梅止渴", wrong: ["守株待兔", "叶公好龙", "孔融让梨"], lv: 1 },
+      { story: "秦王想用十五座城换赵国的和氏璧。蔺相如带着玉璧去秦国，最后把玉璧完好无损地带回了赵国。", ans: "完璧归赵", wrong: ["亡羊补牢", "悬梁刺股", "刻舟求剑"], lv: 2 },
+      { story: "战国时，苏秦读书很累，困了就用锥子扎自己的大腿，让自己清醒，继续读书。", ans: "悬梁刺股", wrong: ["滥竽充数", "掩耳盗铃", "望梅止渴"], lv: 2 }
+    ];
+
+    // 成语补字
+    var IDIOM_FILL = [
+      { pre: "守株待", ans: "兔", opts: ["兔", "猪", "狼", "鹿"], full: "守株待兔", lv: 1 },
+      { pre: "亡羊补", ans: "牢", opts: ["牢", "圈", "栏", "箱"], full: "亡羊补牢", lv: 1 },
+      { pre: "掩耳盗", ans: "铃", opts: ["铃", "匙", "盒", "壶"], full: "掩耳盗铃", lv: 1 },
+      { pre: "画蛇添", ans: "足", opts: ["足", "手", "尾", "头"], full: "画蛇添足", lv: 1 },
+      { pre: "精卫填", ans: "海", opts: ["海", "江", "湖", "河"], full: "精卫填海", lv: 1 },
+      { pre: "愚公移", ans: "山", opts: ["山", "石", "树", "路"], full: "愚公移山", lv: 1 },
+      { pre: "孔融让", ans: "梨", opts: ["梨", "桃", "枣", "瓜"], full: "孔融让梨", lv: 1 },
+      { pre: "草船借", ans: "箭", opts: ["箭", "弓", "剑", "刀"], full: "草船借箭", lv: 2 },
+      { pre: "一诺千", ans: "金", opts: ["金", "钱", "银", "宝"], full: "一诺千金", lv: 2 }
+    ];
+
+    // 历史小故事：story + 问题
+    var HISTORY = [
+      { story: "曹冲很小的时候，大家都不知道怎么称出大象的重量。曹冲想了一个办法：先把大象赶到大船上，在船身画记号；再把大象牵下来，往船上搬石头，直到船下沉到同样的记号处。", q: "曹冲用的办法是什么？", ans: "用船装石头代替大象，再称石头的重量", wrong: ["请很多人一起把大象抬起来", "用一根很长的绳子去量大象", "把大象切成小块再分别称"], explain: "船吃水到同样深度时，石头的重量就等于大象的重量。曹冲的办法叫「等量代换」。", lv: 1 },
+      { story: "宋朝的司马光小时候，有一次和小伙伴在院子里玩。一个小朋友不小心掉进了大水缸里，大家都慌了，有人跑开，有人急得大哭。", q: "司马光做了什么？", ans: "拿起石头砸破水缸，让水流出来救人", wrong: ["赶紧跑去叫大人帮忙搬缸", "拿绳子把小朋友拉上来", "把水缸里的水舀出来"], explain: "司马光遇到紧急情况，冷静想办法，用石头砸缸救人，这就是「遇事冷静、想办法」。", lv: 1 },
+      { story: "孔融小时候，家里拿来一盘梨，让孩子们自己挑。孔融没有挑大的，而是拿了一个最小的梨。", q: "孔融为什么拿最小的梨？", ans: "懂得谦让，把大的留给哥哥弟弟", wrong: ["他不喜欢吃大梨", "他觉得小梨更甜", "大梨已经坏了"], explain: "孔融把大梨让给别人，表现了礼让的好品德，所以被大家称赞。", lv: 1 },
+      { story: "古时候，车胤家里很穷，买不起灯油。他就抓来很多萤火虫，装在纱袋里，借着萤火虫的光来读书。", q: "车胤为什么用萤火虫照明？", ans: "家里穷，买不起灯油", wrong: ["萤火虫很好看，他喜欢观察", "萤火虫能帮他捉蚊子", "他想用萤火虫来做游戏"], explain: "车胤用萤火虫照明读书，体现了勤奋好学的精神。", lv: 1 },
+      { story: "西汉时有个叫匡衡的少年，家里穷得连蜡烛也点不起。邻居家的灯光从墙缝里透过来，他就在墙上凿了一个小洞，借着邻居家的光读书。", q: "匡衡为什么要在墙上凿洞？", ans: "借邻居家的灯光读书", wrong: ["想从墙洞里看邻居家的热闹", "想在墙上挂一幅画", "想让屋子里通风"], explain: "匡衡「凿壁偷光」，说明好学的人，困难再大也会想办法。", lv: 1 },
+      { story: "东晋时，祖逖和刘琨一起做官，他们都想为国家出一份力。半夜里，祖逖听见鸡叫，就叫醒刘琨一起起床练剑。", q: "祖逖半夜起来练剑是为了什么？", ans: "想为国家出力，勤奋练武", wrong: ["想去跟鸡比赛跑步", "练剑是为了晚上表演", "因为睡不着，练剑解闷"], explain: "祖逖和刘琨「闻鸡起舞」，体现了为国效力、勤奋努力的志向。", lv: 2 }
+    ];
+
+    // 古诗填字
+    var POEM = [
+      { title: "《静夜思》", line: "举头望明月，低头思（ ）", ans: "故乡", opts: ["故乡", "远方", "天空", "大地"], lv: 1, explain: "李白在异乡望着明月，想起了家乡，所以低头思念故乡。" },
+      { title: "《春晓》", line: "春眠不觉晓，处处闻（ ）", ans: "啼鸟", opts: ["啼鸟", "雨声", "花香", "风声"], lv: 1, explain: "春天清晨，到处都能听到鸟儿的叫声。" },
+      { title: "《登鹳雀楼》", line: "欲穷千里目，更上一（ ）楼", ans: "层", opts: ["层", "步", "阶", "座"], lv: 1, explain: "「更上一层楼」，意思是再登高一层，看得更远。" },
+      { title: "《咏鹅》", line: "白毛浮绿水，红掌拨清（ ）", ans: "波", opts: ["波", "水", "江", "流"], lv: 1, explain: "鹅在水里游，红掌拨动清澈的水波。" },
+      { title: "《悯农》", line: "锄禾日当午，汗滴禾下（ ）", ans: "土", opts: ["土", "地", "田", "泥"], lv: 1, explain: "农民在大太阳下锄地，汗水滴在禾苗下的土地上。" },
+      { title: "《赋得古原草送别》", line: "野火烧不尽，春风吹又（ ）", ans: "生", opts: ["生", "来", "至", "回"], lv: 2, explain: "野草被烧掉后，春风一吹，又从土里长出来了，很有生命力。" },
+      { title: "《望庐山瀑布》", line: "飞流直下三千尺，疑是银河落九（ ）", ans: "天", opts: ["天", "重", "州", "年"], lv: 2, explain: "诗人把瀑布比作从九天落下的银河，写出了瀑布的壮观。" }
+    ];
+
+    // 量词搭配：tpl 中用（ ）占位
+    var MEASURE = [
+      { tpl: "一（ ）小猫", ans: "只", opts: ["只", "条", "张", "朵"], lv: 1 },
+      { tpl: "一（ ）纸", ans: "张", opts: ["张", "只", "棵", "块"], lv: 1 },
+      { tpl: "一（ ）鱼", ans: "条", opts: ["条", "只", "片", "朵"], lv: 1 },
+      { tpl: "一（ ）树叶", ans: "片", opts: ["片", "张", "根", "个"], lv: 1 },
+      { tpl: "一（ ）花", ans: "朵", opts: ["朵", "棵", "片", "只"], lv: 1 },
+      { tpl: "一（ ）大树", ans: "棵", opts: ["棵", "朵", "根", "条"], lv: 1 },
+      { tpl: "一（ ）铅笔", ans: "支", opts: ["支", "张", "本", "只"], lv: 1 },
+      { tpl: "一（ ）椅子", ans: "把", opts: ["把", "张", "条", "个"], lv: 1 },
+      { tpl: "一（ ）白云", ans: "朵", opts: ["朵", "片", "棵", "只"], lv: 1 },
+      { tpl: "一（ ）牛", ans: "头", opts: ["头", "只", "条", "匹"], lv: 1 },
+      { tpl: "一（ ）马", ans: "匹", opts: ["匹", "头", "只", "条"], lv: 2 },
+      { tpl: "一（ ）山", ans: "座", opts: ["座", "条", "棵", "片"], lv: 2 },
+      { tpl: "一（ ）河", ans: "条", opts: ["条", "座", "片", "朵"], lv: 2 }
+    ];
+
+    /* ---------- 存档与宠物 ---------- */
+    function loadSave() {
+      try {
+        return {
+          score: Number(localStorage.getItem("cnq_best_score") || 0),
+          streak: Number(localStorage.getItem("cnq_best_streak") || 0),
+          totalRight: Number(localStorage.getItem("cnq_total_right") || 0),
+          petId: localStorage.getItem("cnq_pet_id") || ""
+        };
+      } catch (e) {
+        return { score: 0, streak: 0, totalRight: 0, petId: "" };
+      }
+    }
+    function saveProgress() {
+      var s = loadSave();
+      try {
+        if (state.score > s.score) localStorage.setItem("cnq_best_score", String(state.score));
+        if (state.maxStreak > s.streak) localStorage.setItem("cnq_best_streak", String(state.maxStreak));
+      } catch (e) {}
+    }
+    function highestUnlockedPet(totalRight) {
+      var best = PETS[0];
+      PETS.forEach(function (p) { if (totalRight >= p.need) best = p; });
+      return best;
+    }
+    function currentPet(s) {
+      var info = s || loadSave();
+      return PETS.find(function (p) { return p.id === info.petId && info.totalRight >= p.need; }) || highestUnlockedPet(info.totalRight);
+    }
+    function hopEl(el) {
+      if (!el) return;
+      el.classList.remove("hop");
+      void el.offsetWidth;
+      el.classList.add("hop");
+    }
+    function confetti(n) {
+      var box = $("fx");
+      var colors = ["#7a3b1e", "#b5562a", "#d89a1c", "#2d7a4f"];
+      for (var i = 0; i < n; i++) {
+        var bit = document.createElement("i");
+        bit.className = "bit";
+        bit.style.left = Math.random() * 100 + "vw";
+        bit.style.background = colors[i % colors.length];
+        bit.style.animationDuration = (0.9 + Math.random() * 0.6) + "s";
+        box.appendChild(bit);
+        setTimeout(function (el) { el.remove(); }.bind(null, bit), 1500);
+      }
+    }
+    function showEvolveToast(pet) {
+      var el = $("evolveToast");
+      el.textContent = "✨ 变身成功！解锁 " + pet.emoji + " " + pet.name;
+      el.classList.add("show");
+      if (window._evTimer) clearTimeout(window._evTimer);
+      window._evTimer = setTimeout(function () { el.classList.remove("show"); }, 2800);
+    }
+    function syncPetAvatar(s) {
+      var pet = currentPet(s);
+      $("mascot").textContent = pet.emoji;
+      $("playPet").textContent = pet.emoji;
+      return pet;
+    }
+    function renderHome() {
+      var s = loadSave();
+      $("bestScore").textContent = s.score;
+      $("bestStreak").textContent = s.streak;
+      $("totalRight").textContent = s.totalRight;
+      var pet = syncPetAvatar(s);
+      var nextPet = PETS.find(function (p) { return s.totalRight < p.need; });
+      var pct = 100;
+      var nextText = "已解锁全部小动物，太厉害啦！";
+      if (nextPet) {
+        var idx = PETS.indexOf(nextPet);
+        var prevNeed = idx > 0 ? PETS[idx - 1].need : 0;
+        pct = Math.max(0, Math.min(100, Math.round((s.totalRight - prevNeed) / Math.max(1, nextPet.need - prevNeed) * 100)));
+        nextText = "再答对 " + (nextPet.need - s.totalRight) + " 题变身 " + nextPet.emoji + " " + nextPet.name;
+      }
+      var gridHtml = PETS.map(function (p) {
+        var unlocked = s.totalRight >= p.need;
+        var active = unlocked && pet.id === p.id;
+        return '<button type="button" class="pet-item' + (active ? " active" : "") + (unlocked ? "" : " locked") +
+          '" data-pet="' + p.id + '"' + (unlocked ? "" : " disabled") + '>' +
+          '<span class="pet-emoji">' + (unlocked ? p.emoji : "🔒") + '</span>' +
+          '<span class="pet-name">' + esc(p.name) + '</span>' +
+          '<span class="pet-need">' + (unlocked ? (active ? "当前变身" : "点我切换") : (p.need + "题解锁")) + '</span>' +
+          '</button>';
+      }).join("");
+      $("petBox").innerHTML =
+        '<div class="pet-head"><span>当前伙伴：<strong>' + pet.emoji + ' ' + esc(pet.name) +
+        '</strong></span><span class="pet-next">' + esc(nextText) + '</span></div>' +
+        '<div class="pet-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="pet-grid">' + gridHtml + '</div>';
+      $("petBox").querySelectorAll("[data-pet]").forEach(function (btn) {
+        btn.onclick = function () {
+          try { localStorage.setItem("cnq_pet_id", btn.getAttribute("data-pet")); } catch (e) {}
+          renderHome();
+          hopEl($("mascot"));
+        };
+      });
+    }
+    function recordCorrect() {
+      var s = loadSave();
+      var prev = s.totalRight;
+      var next = prev + 1;
+      var unlocked = PETS.find(function (p) { return prev < p.need && next >= p.need; });
+      try {
+        localStorage.setItem("cnq_total_right", String(next));
+        if (unlocked) localStorage.setItem("cnq_pet_id", unlocked.id);
+      } catch (e) {}
+      syncPetAvatar();
+      hopEl($("playPet"));
+      if (unlocked) {
+        showEvolveToast(unlocked);
+        confetti(32);
+      }
+      return unlocked || null;
+    }
+
+    /* ---------- 出题 ---------- */
+    function isG3() { return state.grade === "g3"; }
+    function levelOK(item) { return (item.lv || 1) <= (isG3() ? 2 : 1); }
+    function makeChoices(correct, wrongs, pool) {
+      var list = [correct];
+      (wrongs || []).forEach(function (w) {
+        if (list.length < 4 && list.indexOf(w) < 0) list.push(w);
+      });
+      var guard = 0;
+      while (list.length < 4 && guard < 50 && pool) {
+        guard++;
+        var c = pick(pool);
+        if (list.indexOf(c) < 0) list.push(c);
+      }
+      return shuffle(list).map(function (v) { return { key: v, label: v }; });
+    }
+
+    function genIdiom() {
+      var t = pick(["meaning", "story", "fill"]);
+      if (t === "meaning") {
+        var items = IDIOM_MEANING.filter(levelOK);
+        var it = pick(items);
+        return {
+          tag: "成语含义",
+          text: "「" + it.word + "」是什么意思？",
+          hint: "想一想：这个成语讲的是哪种做法？是好是坏？",
+          explain: "「" + it.word + "」：" + it.meaning + "。",
+          answer: it.meaning,
+          choices: makeChoices(it.meaning, shuffle(it.wrong.slice()), IDIOM_MEANING.map(function (x) { return x.meaning; }))
+        };
+      }
+      if (t === "story") {
+        var s = pick(IDIOM_STORY.filter(levelOK));
+        return {
+          tag: "故事猜成语",
+          story: s.story,
+          text: "这个故事讲的是哪个成语？",
+          hint: "抓住故事里人物做了什么、结果怎么样。",
+          explain: "这个故事讲的是「" + s.ans + "」。",
+          answer: s.ans,
+          choices: makeChoices(s.ans, s.wrong, IDIOM_STORY.map(function (x) { return x.ans; })),
+          showStory: true
+        };
+      }
+      var f = pick(IDIOM_FILL.filter(levelOK));
+      return {
+        tag: "成语补字",
+        text: "成语补字：" + f.pre + "（ ）",
+        hint: "成语是固定的，想一想原来的词是什么？",
+        explain: "完整的成语是「" + f.full + "」。",
+        answer: f.ans,
+        choices: makeChoices(f.ans, f.opts.filter(function (o) { return o !== f.ans; }), f.opts)
+      };
+    }
+
+    function genHistory() {
+      var h = pick(HISTORY.filter(levelOK));
+      return {
+        tag: "历史小故事",
+        story: h.story,
+        text: h.q,
+        hint: "回到故事里找找：人物最关键的做法是什么？",
+        explain: h.explain + "（答案：" + h.ans + "）",
+        answer: h.ans,
+        choices: makeChoices(h.ans, h.wrong, HISTORY.map(function (x) { return x.ans; })),
+        showStory: true,
+        longChoices: true
+      };
+    }
+
+    function genPoem() {
+      var p = pick(POEM.filter(levelOK));
+      return {
+        tag: "古诗小课堂",
+        text: p.title + "：" + p.line,
+        hint: "读一读整句诗，想想意思最通顺的那个字。",
+        explain: p.explain + "（应填「" + p.ans + "」）",
+        answer: p.ans,
+        choices: makeChoices(p.ans, p.opts.filter(function (o) { return o !== p.ans; }), p.opts)
+      };
+    }
+
+    function genWord() {
+      var m = pick(MEASURE.filter(levelOK));
+      return {
+        tag: "量词搭配",
+        text: m.tpl.replace("（ ）", "（ ）"),
+        hint: "不同的东西用不同的量词，比如「一条鱼」「一朵花」。",
+        explain: "正确的量词是「" + m.ans + "」。",
+        answer: m.ans,
+        choices: makeChoices(m.ans, m.opts.filter(function (o) { return o !== m.ans; }), m.opts)
+      };
+    }
+
+    function makeQuestion(topic) {
+      var t = topic === "mix" ? pick(["idiom", "history", "poem", "word"]) : topic;
+      if (t === "idiom") return genIdiom();
+      if (t === "history") return genHistory();
+      if (t === "poem") return genPoem();
+      return genWord();
+    }
+
+    /* ---------- 流程 ---------- */
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(function (el) { el.classList.remove("active"); });
+      $(id).classList.add("active");
+    }
+    function updateStats() {
+      $("score").textContent = state.score;
+      $("streak").textContent = state.streak;
+      $("done").textContent = state.done + "/" + state.roundSize;
+      $("progressFill").style.width = Math.min(100, state.done / state.roundSize * 100) + "%";
+    }
+    function startTopic(topic) {
+      state.topic = topic;
+      state.done = 0; state.correct = 0; state.score = 0; state.streak = 0; state.maxStreak = 0; state.locked = false;
+      $("modeTitle").textContent = TOPIC_NAMES[topic] || "语文小闯关";
+      $("gradeBadge").textContent = isG3() ? "三年级（进阶）" : "二年级（基础）";
+      $("resultCard").classList.remove("show");
+      syncPetAvatar();
+      showScreen("screen-play");
+      nextQuestion();
+    }
+    function nextQuestion() {
+      state.locked = false;
+      var q = makeQuestion(state.topic);
+      state.current = q;
+      $("qTag").textContent = q.tag;
+      $("qText").textContent = q.text;
+      var storyEl = $("qStory");
+      if (q.story) {
+        storyEl.textContent = q.story;
+        storyEl.classList.add("show");
+      } else {
+        storyEl.textContent = "";
+        storyEl.classList.remove("show");
+      }
+      $("hintBox").textContent = "💡 " + q.hint;
+      $("hintBox").classList.remove("show");
+      $("feedback").className = "feedback";
+      $("feedback").textContent = "";
+      $("btnNext").hidden = true;
+      $("cheer").textContent = state.streak >= 3 ? (currentPet().emoji + " 连对 " + state.streak + " 题！") : "认真读一读！";
+      var grid = $("choiceGrid");
+      grid.className = "choice-grid" + (q.longChoices ? " long" : "");
+      grid.innerHTML = q.choices.map(function (c) {
+        return '<button type="button" class="choice" data-key="' + esc(c.key) + '">' + esc(c.label) + '</button>';
+      }).join("");
+      updateStats();
+    }
+    function onChoose(e) {
+      var btn = e.target.closest(".choice");
+      if (!btn || state.locked || !state.current) return;
+      state.locked = true;
+      state.done += 1;
+      var q = state.current;
+      var ok = btn.getAttribute("data-key") === q.answer;
+      btn.classList.add(ok ? "ok" : "bad");
+      if (!ok) {
+        Array.prototype.forEach.call($("choiceGrid").children, function (el) {
+          if (el.getAttribute("data-key") === q.answer) el.classList.add("ok");
+        });
+      }
+      if (ok) {
+        state.correct += 1;
+        state.streak += 1;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        state.score += 10 + Math.min(state.streak, 5) * 2;
+        var newPet = recordCorrect();
+        var petNow = currentPet();
+        $("cheer").textContent = newPet ? ("变身 " + newPet.emoji + " " + newPet.name + "！") : (petNow.emoji + " " + pick(PRAISE));
+        if (state.streak === 3 || state.streak === 5) confetti(18);
+        $("feedback").className = "feedback show ok";
+        $("feedback").textContent = "✅ 答对了！" + q.explain;
+      } else {
+        state.streak = 0;
+        $("cheer").textContent = "没关系，再读一读故事！";
+        $("feedback").className = "feedback show bad";
+        $("feedback").textContent = "❌ 再想想哦。" + q.explain;
+      }
+      updateStats();
+      saveProgress();
+      if (state.done >= state.roundSize) {
+        var acc = state.correct / state.roundSize;
+        var stars = acc >= 0.85 ? 3 : acc >= 0.6 ? 2 : 1;
+        $("titleName").textContent = stars === 3 ? "语文小达人" : stars === 2 ? "阅读小能手" : "继续加油";
+        $("stars").textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
+        $("resultText").innerHTML = "本轮得分 <b>" + state.score + "</b> · 答对 <b>" + state.correct + "/" + state.roundSize +
+          "</b> · 最长连对 <b>" + state.maxStreak + "</b>";
+        $("resultCard").classList.add("show");
+        $("btnNext").hidden = false;
+        $("btnNext").textContent = "再来一轮";
+        confetti(stars >= 3 ? 36 : 20);
+      } else {
+        $("btnNext").hidden = false;
+        $("btnNext").textContent = "下一题";
+      }
+    }
+
+    /* ---------- 事件绑定 ---------- */
+    var state = {
+      grade: "g2",
+      topic: "mix",
+      roundSize: 8,
+      done: 0,
+      correct: 0,
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      locked: false,
+      current: null
+    };
+
+    document.querySelectorAll("[data-grade]").forEach(function (btn) {
+      btn.onclick = function () {
+        state.grade = btn.getAttribute("data-grade");
+        document.querySelectorAll("[data-grade]").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+      };
+    });
+    document.querySelectorAll("[data-topic]").forEach(function (btn) {
+      btn.onclick = function () { startTopic(btn.getAttribute("data-topic")); };
+    });
+    $("choiceGrid").onclick = onChoose;
+    $("btnHint").onclick = function () { $("hintBox").classList.toggle("show"); };
+    $("btnNext").onclick = function () {
+      if (state.done >= state.roundSize) startTopic(state.topic);
+      else nextQuestion();
+    };
+    $("btnHome").onclick = function () {
+      showScreen("screen-home");
+      renderHome();
+    };
+    $("mascot").onclick = function () { hopEl($("mascot")); };
+
+    renderHome();
+  </script>
+</body>
+</html>
